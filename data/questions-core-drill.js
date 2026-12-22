@@ -208,15 +208,15 @@ window.EXAM_DATA.QUESTIONS_CORE = [
     coreGroup: 'ml-basic',
     topic: 'ML cơ bản: Linear Regression (MSE & MAE)',
     difficulty: 'Cơ bản',
-    question: 'Một mô hình hồi quy tuyến tính dự đoán trên 3 mẫu có giá trị thực y = [3, 5, 8] và giá trị dự đoán ŷ = [2, 7, 8]. Giá trị MAE và MSE của mô hình lần lượt là:',
+    question: 'Một mô hình hồi quy tuyến tính dự đoán trên 4 mẫu có giá trị thật `y = [2, 5, 7, 10]` và giá trị dự đoán `ŷ = [3, 3, 7, 9]`. Giá trị sai số tuyệt đối trung bình (MAE) và sai số bình phương trung bình (MSE) lần lượt là:',
     options: [
-      'MAE = 3.00 và MSE = 5.00',
-      'MAE = 1.00 và MSE ≈ 1.67',
-      'MAE = 1.67 và MSE = 1.00',
-      'MAE = 1.00 và MSE = 1.00'
+      'MAE = 4.0 và MSE = 6.0',
+      'MAE = 1.0 và MSE = 1.5',
+      'MAE = 1.5 và MSE = 1.0',
+      'MAE = 1.0 và MSE = 1.0'
     ],
     answer: 1,
-    explanation: 'Độ lệch tuyệt đối |y - ŷ| = [1, 2, 0]. MAE = (1 + 2 + 0)/3 = 1.00. MSE = (1² + 2² + 0²)/3 = 5/3 ≈ 1.67. Do bình phương sai số nên MSE phạt ngoại lai nặng hơn MAE.'
+    explanation: 'Tính tay siêu gọn trên 4 mẫu: Độ lệch `|y - ŷ| = [1, 2, 0, 1]` → `MAE = (1 + 2 + 0 + 1) / 4 = 4/4 = 1.0`. Bình phương độ lệch `(y - ŷ)² = [1, 4, 0, 1]` → `MSE = (1 + 4 + 0 + 1) / 4 = 6/4 = 1.5`. MSE phạt lỗi lớn mạnh hơn MAE vì có bình phương.'
   },
   {
     id: 'ML02',
@@ -272,15 +272,15 @@ window.EXAM_DATA.QUESTIONS_CORE = [
     coreGroup: 'ml-basic',
     topic: 'ML cơ bản: Decision Tree (Gini Impurity)',
     difficulty: 'Trung bình',
-    question: 'Một nút trong cây quyết định CART chứa 6 mẫu lớp 0 và 2 mẫu lớp 1 (tổng 8 mẫu). Giá trị độ vẩn đục Gini = 1 - ∑ pᵢ² của nút này bằng bao nhiêu?',
+    question: 'Một nút trong cây quyết định (Decision Tree) chứa 8 mẫu lớp 0 và 2 mẫu lớp 1 (tổng 10 mẫu). Độ lẫn lộn Gini (công thức `Gini = 1 - ∑ pᵢ²`) của nút này bằng bao nhiêu?',
     options: [
-      '0.625',
-      '0.375',
-      '0.500',
-      '0.250'
+      '0.68',
+      '0.32',
+      '0.50',
+      '0.20'
     ],
     answer: 1,
-    explanation: 'Tỷ lệ lớp: p₀ = 6/8 = 0.75, p₁ = 2/8 = 0.25. Gini = 1 - (0.75² + 0.25²) = 1 - (0.5625 + 0.0625) = 1 - 0.625 = 0.375. Khi chia nhánh, cây CART chọn điểm chia làm giảm Gini trung bình có trọng số nhiều nhất.'
+    explanation: 'Tính nhẩm nhanh trên 10 mẫu: tỷ lệ hai lớp là `p₀ = 8/10 = 0.8` và `p₁ = 2/10 = 0.2`. Suy ra `Gini = 1 - (0.8² + 0.2²) = 1 - (0.64 + 0.04) = 1 - 0.68 = 0.32`. Nút càng lẫn lộn (50/50) thì Gini càng lớn (tối đa 0.5); nút chỉ có 1 lớp thì Gini = 0.'
   },
   {
     id: 'ML06',

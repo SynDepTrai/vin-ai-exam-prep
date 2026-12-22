@@ -7,15 +7,15 @@ window.EXAM_DATA.QUESTIONS_AB = [
     module: 'A',
     topic: 'Định lý Bayes',
     difficulty: 'Trung bình',
-    question: 'Một loại bệnh hiếm gặp xuất hiện ở 1% dân số. Một bộ xét nghiệm cho kết quả dương tính đúng 90% với người mắc bệnh (Sensitivity) và dương tính giả 10% với người khỏe mạnh. Nếu một người ngẫu nhiên xét nghiệm cho kết quả dương tính, xác suất người đó thực sự mắc bệnh gần nhất với giá trị nào?',
+    question: 'Một loại bệnh hiếm gặp xuất hiện ở 1% dân số (tức 10 người trong 1.000 người). Bộ xét nghiệm báo dương tính đúng 90% với người mắc bệnh và báo nhầm (dương tính giả) 10% với người khỏe mạnh. Nếu một người đi xét nghiệm nhận kết quả dương tính, xác suất người đó THỰC SỰ mắc bệnh là bao nhiêu?',
     options: [
-      'Khoảng 8.3%',
-      'Khoảng 90.0%',
-      'Khoảng 81.0%',
-      'Khoảng 45.0%'
+      '1/12 (khoảng 8.3%)',
+      '9/10 (90%)',
+      '8/10 (80%)',
+      '1/2 (50%)'
     ],
     answer: 0,
-    explanation: 'Áp dụng định lý Bayes: P(Bệnh | +) = (0.90 × 0.01) / (0.90 × 0.01 + 0.10 × 0.99) = 0.009 / (0.009 + 0.099) = 0.009 / 0.108 ≈ 8.33%. Đây là ví dụ kinh điển của Base Rate Fallacy (bẫy tỷ lệ nền thấp).'
+    explanation: 'Mẹo tính nhẩm không cần máy tính — giả sử có 1.000 người: 10 người bệnh → xét nghiệm đúng 90% ra 9 ca dương tính thật; 990 người khỏe → báo nhầm 10% ra 99 ca dương tính giả. Tổng ca dương tính = 9 + 99 = 108. Xác suất mắc bệnh thật = 9 / 108 = 1/12 ≈ 8.3% (vì 9 × 12 = 108).'
   },
   {
     id: 'A02',
@@ -249,7 +249,7 @@ window.EXAM_DATA.QUESTIONS_AB = [
     module: 'A',
     topic: 'Ma trận: Phân rã SVD',
     difficulty: 'Trung bình',
-    question: 'Cho ma trận dữ liệu A kích thước (100 × 20) có hạng rank(A) = 5. Khi thực hiện phân rã SVD đầy đủ A = U Σ Vᵀ, kích thước của U, Σ, Vᵀ và số lượng giá trị kỳ dị khác 0 trong Σ lần lượt là:',
+    question: 'Cho ma trận dữ liệu A cỡ (100 × 20) có hạng rank(A) = 5. Khi tách ma trận theo phân rã giá trị kỳ dị (SVD) đầy đủ A = U · Σ · Vᵀ, kích thước của U, Σ, Vᵀ và số giá trị dương trên đường chéo Σ lần lượt là:',
     options: [
       'U(100×20), Σ(20×20), Vᵀ(100×100), có đúng 100 giá trị kỳ dị dương',
       'U(100×100), Σ(100×20), Vᵀ(20×20), có đúng 5 giá trị kỳ dị dương',
@@ -309,7 +309,7 @@ window.EXAM_DATA.QUESTIONS_AB = [
     module: 'A',
     topic: 'Giải tích cao cấp: Đạo hàm Sigmoid',
     difficulty: 'Trung bình',
-    question: 'Cho hàm kích hoạt Sigmoid σ(z) = 1 / (1 + e⁻ᶻ). Giá trị đạo hàm σ\'(z) tại điểm z = 0 bằng bao nhiêu?',
+    question: 'Cho hàm Sigmoid σ(z) = 1 / (1 + e⁻ᶻ) (biết tính chất đẹp: đạo hàm σ\'(z) = σ(z)·(1 - σ(z))). Giá trị đạo hàm σ\'(0) bằng bao nhiêu?',
     options: [
       '1.00',
       '0.00',
@@ -354,7 +354,7 @@ window.EXAM_DATA.QUESTIONS_AB = [
     module: 'A',
     topic: 'Giải tích cao cấp: Ma trận Hessian & Điểm yên ngựa',
     difficulty: 'Nâng cao',
-    question: 'Hàm khả vi bậc hai f(x, y) có điểm dừng (∇f = 0) tại điểm p. Biết rằng ma trận Hessian H(p) tại điểm đó có hai trị riêng là λ₁ = 4 và λ₂ = -2. Kết luận nào sau đây CHÍNH XÁC về điểm p?',
+    question: 'Hàm hai biến f(x, y) có điểm dừng (đạo hàm bằng 0) tại điểm p. Tương tự xét dấu đạo hàm bậc hai ở Toán lớp 12, ta tính ma trận đạo hàm bậc hai Hessian H(p) và được hai trị riêng λ₁ = 4 (dương) và λ₂ = -2 (âm). Kết luận nào ĐÚNG về điểm p?',
     options: [
       'p là cực tiểu toàn cục vì định thức det(H) = λ₁·λ₂ khác 0 nên H khả nghịch.',
       'p là cực đại cục bộ vì tồn tại ít nhất một trị riêng âm trong ma trận Hessian.',
@@ -369,7 +369,7 @@ window.EXAM_DATA.QUESTIONS_AB = [
     module: 'A',
     topic: 'Giải tích & Tối ưu: Log-Likelihood',
     difficulty: 'Cơ bản',
-    question: 'Trong ước lượng hợp lý cực đại (Maximum Likelihood Estimation), vì sao người ta tối đa hóa tổng Log-Likelihood ∑ ln P(xᵢ | θ) thay vì trực tiếp tối đa hóa tích Likelihood ∏ P(xᵢ | θ)?',
+    question: 'Khi tìm tham số tốt nhất cho mô hình xác suất, vì sao người ta lấy logarit tự nhiên ln để đổi tích nhiều xác suất nhỏ (∏ Pᵢ) thành tổng (∑ ln Pᵢ, gọi là Log-Likelihood) trước khi tìm cực đại?',
     options: [
       'Vì đạo hàm bậc nhất của tổng Log-Likelihood luôn là hằng số không phụ thuộc vào tham số θ.',
       'Vì xác suất có thể âm ở bước khởi tạo nên lấy ln(x) đảm bảo giá trị hàm mục tiêu luôn dương.',
@@ -402,7 +402,7 @@ window.EXAM_DATA.QUESTIONS_AB = [
     module: 'B',
     topic: 'NumPy Broadcasting',
     difficulty: 'Trung bình',
-    question: 'Trong NumPy, phép cộng `A + B` nào sau đây sẽ BÁO LỖI `ValueError` vì không tương thích quy tắc Broadcasting?',
+    question: 'Trong NumPy, phép cộng hai mảng khác kích thước hoạt động theo quy tắc tự kéo dãn chiều (Broadcasting: khớp từ chiều cuối lên đầu, hai chiều phải bằng nhau hoặc có một chiều bằng 1). Phép cộng `A + B` nào sau đây sẽ BÁO LỖI `ValueError`?',
     options: [
       'A.shape = (3, 4) và B.shape = (3, 1)',
       'A.shape = (3, 4) và B.shape = (3,)',

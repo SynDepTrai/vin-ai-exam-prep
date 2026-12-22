@@ -86,6 +86,16 @@ window.EXAM_DATA.SPRINT_PLAN = [
 window.EXAM_DATA.STUDY_NOTES = {
   A: [
     {
+      title: 'Mẹo tính nhẩm nhanh KHÔNG CẦN máy tính cầm tay (Toán cấp 3 – Năm nhất)',
+      points: [
+        '**Mẹo Bayes 10 giây (quy về 1.000 mẫu):** Gặp bài toán % như tỷ lệ bệnh 10%, xét nghiệm đúng 90%, báo nhầm 10% → đừng nhân số thập phân `0.9 × 0.1`! Hãy giả sử có **1.000 người**: 100 người bệnh → 90 ca đúng; 900 người khỏe → 90 ca báo nhầm → xác suất bệnh thật = `90 / (90 + 90) = 50%`.',
+        '**Mẹo Trị riêng 2×2 bằng Hệ thức Vi-ét (Toán lớp 9):** Ma trận `[[a, b], [c, d]]` có hai trị riêng `λ₁, λ₂` luôn thỏa: `λ₁ + λ₂ = a + d` (tổng đường chéo chính) và `λ₁ · λ₂ = ad - bc` (định thức). Thử nhanh 4 đáp án xem cặp nào khớp tổng và tích là ra trong 5 giây!',
+        '**Mẹo Logarit & Mũ lớp 12 cho AI:** Thuộc lòng `log₂(1) = 0`, `log₂(1/2) = -1`, `log₂(1/4) = -2`, `log₂(1/8) = -3`, `e⁰ = 1`, `e^(ln a) = a`, `ln(1) = 0`. Dùng trực tiếp cho Entropy, Cross-Entropy và Softmax.',
+        '**Mẹo Căn bậc hai (Bộ ba Py-ta-go) cho Chuẩn L2 / Khoảng cách:** Nhớ ngay `√(3² + 4²) = 5`, `√(6² + 8²) = 10`, `√(1² + 2² + 2²) = √9 = 3`. Khi so sánh khoảng cách KNN / K-Means, chỉ cần so sánh **bình phương khoảng cách** `dx² + dy²` — KHÔNG cần khai căn!',
+        '**Mẹo Định thức 3×3 & Ma trận tam giác:** Nếu toàn bộ số dưới (hoặc trên) đường chéo chính bằng 0, định thức bằng đúng tích đường chéo chính (`a₁₁ · a₂₂ · a₃₃`). Nếu có 2 hàng/cột tỷ lệ nhau thì `det = 0` ngay lập tức.'
+      ]
+    },
+    {
       title: 'Xác suất điều kiện, Định lý Bayes, Phân phối & Entropy',
       points: [
         'Công thức Bayes: `P(A|B) = [P(B|A) × P(A)] / P(B)`, với xác suất toàn phần `P(B) = P(B|A)P(A) + P(B|¬A)P(¬A)`.',

@@ -22,7 +22,7 @@ window.EXAM_DATA.QUESTIONS_CD = [
     module: 'C',
     topic: 'Regularization (L1 vs L2)',
     difficulty: 'Trung bình',
-    question: 'Bạn có một mô hình hồi quy với 500 đặc trưng nhưng nghi ngờ phần lớn là nhiễu và muốn tự động loại bỏ các đặc trưng không quan trọng (đưa trọng số về đúng 0). Loại Regularization nào phù hợp nhất?',
+    question: 'Bạn có mô hình hồi quy với 500 biến đầu vào nhưng nghi ngờ phần lớn là biến thừa/nhiễu và muốn tự động loại bỏ chúng (ép trọng số về đúng 0). Cách phạt chống học vẹt (Regularization) nào phù hợp nhất?',
     options: [
       'L1 Regularization (Lasso)',
       'Bỏ qua hoàn toàn Regularization',
@@ -187,7 +187,7 @@ window.EXAM_DATA.QUESTIONS_CD = [
     module: 'C',
     topic: 'Tư duy sản phẩm AI: Business vs Model Metric',
     difficulty: 'Trung bình',
-    question: 'Đội kỹ thuật đề xuất thay thế mô hình gợi ý hiện tại bằng mô hình Transformer nặng hơn: điểm offline NDCG tăng nhẹ từ 0.71 lên 0.72 (+1.4%), nhưng thời gian phản hồi trang tăng từ 120ms lên 1.800ms và chi phí GPU tăng gấp 8 lần. Theo tư duy sản phẩm, bạn nên quyết định thế nào?',
+    question: 'Đội kỹ thuật đề xuất thay mô hình gợi ý cũ bằng mô hình Transformer nặng hơn: điểm đánh giá trên máy (offline NDCG) chỉ tăng nhẹ +1.4% (từ 0.71 lên 0.72), nhưng thời gian tải trang chậm vọt từ 0.12 giây lên 1.8 giây và tiền thuê GPU tăng gấp 8 lần. Theo tư duy sản phẩm, bạn nên quyết định thế nào?',
     options: [
       'Chạy bản nặng này cho toàn bộ người dùng nhưng tắt các khối giao diện phụ để bù lại thời gian tải 1.8 giây.',
       'Chưa triển khai bản nặng này; cần tối ưu độ trễ (caching/distillation) và A/B test chứng minh ROI online trước.',
@@ -247,7 +247,7 @@ window.EXAM_DATA.QUESTIONS_CD = [
     module: 'C',
     topic: 'Tư duy sản phẩm AI: Chọn North Star Metric',
     difficulty: 'Trung bình',
-    question: 'Công ty xây Chatbot AI hỗ trợ CSKH để giảm tải tổng đài viên nhưng vẫn giữ trải nghiệm khách tốt. Chỉ số nào dưới đây thích hợp nhất làm North Star / Business Metric chính?',
+    question: 'Công ty xây Chatbot AI chăm sóc khách hàng để giảm tải cho tổng đài viên nhưng vẫn phải giữ khách hài lòng. Chỉ số mục tiêu chính (North Star Metric) nào dưới đây phản ánh đúng hiệu quả nhất?',
     options: [
       'Số lượng token trung bình mỗi câu trả lời và tốc độ phản hồi TTFT trên máy chủ LLM.',
       'Điểm BLEU và ROUGE đo độ trùng khớp câu trả lời trên bộ dữ liệu kiểm thử tĩnh ban đầu.',
@@ -262,7 +262,7 @@ window.EXAM_DATA.QUESTIONS_CD = [
     module: 'C',
     topic: 'Tư duy sản phẩm AI: Data Flywheel',
     difficulty: 'Cơ bản',
-    question: 'Cơ chế "Vòng lặp dữ liệu" (Data Flywheel) trong sản phẩm AI nghĩa là gì?',
+    question: 'Cơ chế "Vòng lặp tự cải thiện bằng dữ liệu" (Data Flywheel) trong sản phẩm AI nghĩa là gì?',
     options: [
       'Tự động sao lưu đồng bộ kho dữ liệu huấn luyện sang nhiều trung tâm dữ liệu để đảm bảo khả năng phục hồi.',
       'Tương tác và chỉnh sửa tự nhiên của người dùng liên tục tạo dữ liệu chất lượng cải thiện mô hình, thu hút thêm user.',

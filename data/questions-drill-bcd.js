@@ -39,15 +39,15 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'B',
     topic: 'NumPy: Reshape với -1 (Batching Tensor)',
     difficulty: 'Cơ bản',
-    question: 'Một batch ảnh có kích thước tensor `X.shape = (32, 28, 28)` (32 ảnh xám 28×28). Khi cần trải phẳng mỗi ảnh thành vector để đưa vào tầng MLP bằng lệnh `X.reshape(32, -1)`, kích thước mới của `X` là:',
+    question: 'Một lô ảnh gồm 16 ảnh xám cỡ 20×20 điểm ảnh được lưu trong mảng 3 chiều `X.shape = (16, 20, 20)`. Khi cần duỗi phẳng mỗi ảnh thành 1 hàng số bằng lệnh `X.reshape(16, -1)`, kích thước mới của `X` là:',
     options: [
-      '(784, 32)',
-      '(32, 56)',
+      '(400, 16)',
+      '(16, 40)',
       'Lỗi ValueError vì không được truyền số âm -1',
-      '(32, 784)'
+      '(16, 400)'
     ],
     answer: 3,
-    explanation: 'Tham số `-1` yêu cầu NumPy/PyTorch tự suy ra chiều còn lại sao cho tổng số phần tử không đổi: 28 × 28 = 784 → shape mới là `(32, 784)`.'
+    explanation: 'Số `-1` bảo NumPy tự tính chiều còn lại sao cho tổng số phần tử không đổi: mỗi ảnh `20 × 20 = 400` điểm ảnh → kích thước mới là `(16, 400)`.'
   },
   {
     id: 'BA04',
@@ -114,7 +114,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'B',
     topic: 'Pandas: Xử lý Outliers bằng quy tắc IQR',
     difficulty: 'Cơ bản',
-    question: 'Theo quy tắc thống kê IQR (Interquartile Range = Q3 - Q1), một giá trị thường bị gắn cờ là ngoại lai (outlier) khi nằm ngoài khoảng nào?',
+    question: 'Trong thống kê (Toán lớp 10), khoảng tứ phân vị `IQR = Q3 - Q1` (hiệu giữa tứ phân vị thứ 3 và thứ 1). Một số liệu thường bị coi là giá trị bất thường (ngoại lai / outlier) khi nằm ngoài khoảng nào?',
     options: [
       '[Q1 - 1.5 × IQR,  Q3 + 1.5 × IQR]',
       '[Q1 - 0.5 × IQR,  Q3 + 0.5 × IQR]',
@@ -129,7 +129,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'B',
     topic: 'NLP Tokenization: Subword (BPE) vs Word-level',
     difficulty: 'Trung bình',
-    question: 'Vì sao các mô hình LLM hiện đại (GPT, Gemini, Llama) dùng bộ tách từ cấp đơn vị con (Subword Tokenization như BPE / SentencePiece) thay vì tách theo từng từ hoàn chỉnh (Word-level)?',
+    question: 'Vì sao các mô hình ngôn ngữ lớn (GPT, Gemini, Llama) tách văn bản theo từng mảnh từ nhỏ (Subword Tokenization như BPE) thay vì tách theo từng từ nguyên vẹn?',
     options: [
       'Chuyển toàn bộ câu đầu vào thành đúng một token cố định giúp giảm độ dài chuỗi xuống O(1).',
       'Cho phép tách từ hoàn toàn theo ranh giới khoảng trắng để giữ nguyên nghĩa từng từ đơn độc lập.',
@@ -159,7 +159,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'B',
     topic: 'MLOps: Training–Serving Skew & Feature Store',
     difficulty: 'Trung bình',
-    question: 'Hiện tượng "Training–Serving Skew" trong hệ thống ML production là gì và Feature Store giúp giảm thiểu nó như thế nào?',
+    question: 'Hiện tượng "lệch cách tính dữ liệu giữa lúc huấn luyện và lúc chạy thật" (Training–Serving Skew) là gì, và kho lưu đặc trưng dùng chung (Feature Store) giúp giảm thiểu lỗi này thế nào?',
     options: [
       'Sai lệch công thức tính đặc trưng giữa lúc train offline và lúc serving online; Feature Store cung cấp nguồn đồng nhất.',
       'Sự khác biệt phiên bản thư viện Python giữa các máy chủ; Feature Store đóng gói mã nguồn tương tự Docker container.',
@@ -236,7 +236,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'B',
     topic: 'NumPy: keepdims=True khi chuẩn hóa theo hàng',
     difficulty: 'Trung bình',
-    question: 'Cho ma trận đặc trưng `X` có `X.shape = (10, 4)` (10 mẫu, 4 đặc trưng). Muốn trừ mỗi hàng cho giá trị trung bình của chính hàng đó (dùng trong LayerNorm / Softmax ổn định số học), biểu thức nào ĐÚNG theo quy tắc Broadcasting?',
+    question: 'Cho bảng số liệu NumPy `X` có kích thước `(10, 4)` (10 mẫu là 10 hàng, 4 đặc trưng là 4 cột). Muốn lấy từng hàng trừ đi giá trị trung bình của chính hàng đó mà không bị lỗi lệch kích thước (Broadcasting), biểu thức nào ĐÚNG?',
     options: [
       'X - X.mean(axis=1, keepdims=True)',
       'X - X.mean(axis=1)',
@@ -423,7 +423,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'B',
     topic: 'NumPy / PyTorch: transpose vs reshape cho Tensor ảnh',
     difficulty: 'Trung bình',
-    question: 'Một batch ảnh có kích thước `(16, 3, 32, 32)` theo chuẩn NCHW (Batch, Channels, Height, Width). Lệnh nào chuyển đúng sang chuẩn NHWC `(16, 32, 32, 3)` mà KHÔNG làm xáo trộn điểm ảnh?',
+    question: 'Một tập 16 ảnh màu cỡ 32×32 (3 kênh màu R, G, B) đang có kích thước mảng `(16, 3, 32, 32)` theo thứ tự (số ảnh, kênh màu, cao, rộng — chuẩn NCHW). Lệnh nào đổi sang `(16, 32, 32, 3)` (đưa kênh màu ra cuối — NHWC) mà KHÔNG làm hỏng/xáo trộn ảnh?',
     options: [
       'X.reshape(16, 32, 32, 3)',
       'np.swapaxes(X, 0, 1)',
@@ -473,7 +473,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     coreGroup: 'ml-basic',
     topic: 'ML cơ bản: Logistic Regression & Log-Odds',
     difficulty: 'Trung bình',
-    question: 'Trong Logistic Regression, tổ hợp tuyến tính z = wᵀx + b có ý nghĩa thống kê là Log-Odds `ln(p / (1 - p))`. Nếu xác suất sự kiện p = 0.8 thì tỷ số Odds `p / (1 - p)` bằng bao nhiêu, và khi p = 0.5 thì Log-Odds bằng bao nhiêu?',
+    question: 'Trong hồi quy Logistic, tỷ lệ giữa khả năng xảy ra và không xảy ra gọi là tỷ số `Odds = p / (1 - p)`, còn `Log-Odds = ln(Odds)`. Tính nhẩm: nếu xác suất `p = 0.8` thì `Odds` bằng bao nhiêu, và khi `p = 0.5` thì `Log-Odds` bằng bao nhiêu?',
     options: [
       'Odds = 0.25 và Log-Odds tại p = 0.5 bằng -1',
       'Odds = 0.8 và Log-Odds tại p = 0.5 bằng 0.5',
@@ -521,7 +521,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     coreGroup: 'ml-basic',
     topic: 'ML cơ bản: ElasticNet (L1 + L2)',
     difficulty: 'Cơ bản',
-    question: 'Vì sao trong hồi quy có nhiều đặc trưng tương quan mạnh với nhau (correlated features), người ta thường ưu tiên **ElasticNet** thay vì chỉ dùng Lasso (L1)?',
+    question: 'Khi bài toán hồi quy có nhiều biến đầu vào tương quan rất mạnh với nhau (biến này tăng thì biến kia cũng tăng theo), vì sao thường chọn **ElasticNet** (kết hợp phạt L1 + L2) thay vì chỉ dùng Lasso (chỉ phạt L1)?',
     options: [
       'Lasso hay chọn tùy ý 1 biến trong nhóm tương quan; ElasticNet kết hợp L1+L2 vừa chọn biến vừa ổn định nhóm.',
       'Lasso không hội tụ khi có đa cộng tuyến; ElasticNet bỏ hoàn toàn chuẩn L1 và chỉ dùng bình phương L2.',
@@ -553,7 +553,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     coreGroup: 'ml-basic',
     topic: 'ML cơ bản: Softmax Temperature Scaling',
     difficulty: 'Trung bình',
-    question: 'Trong phân phối Softmax có nhiệt độ `Softmax(z / T)`, điều gì xảy ra với phân phối xác suất khi T → 0⁺ và khi T → +∞?',
+    question: 'Trong hàm Softmax có hệ số "nhiệt độ" `T` (công thức `Softmax(z / T)` dùng để chỉnh độ sáng tạo của LLM), điều gì xảy ra với xác suất đầu ra khi `T` tiến gần về `0⁺` (rất nhỏ) và khi `T` rất lớn (`T → +∞`)?',
     options: [
       'Thay đổi T chỉ dịch chuyển giá trị tuyệt đối của logits mà giữ nguyên tỷ lệ xác suất giữa các lớp đầu ra.',
       'Khi T > 1 tổng xác suất các lớp nhỏ hơn 1; khi 0 < T < 1 tổng xác suất các lớp vượt quá 1.',
@@ -738,15 +738,15 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     coreGroup: 'ml-basic',
     topic: 'ML cơ bản: Tính Precision & Recall khi đổi ngưỡng Threshold',
     difficulty: 'Trung bình',
-    question: 'Cho 5 mẫu kiểm thử với nhãn thật `y_true = [1, 0, 1, 1, 0]` và xác suất dự đoán `y_prob = [0.9, 0.6, 0.8, 0.4, 0.2]`. Khi nâng ngưỡng phân loại từ `0.5` lên `0.7`, cặp `(Precision, Recall)` thay đổi như thế nào?',
+    question: 'Cho 6 mẫu kiểm thử có nhãn thật `y_true = [1, 1, 0, 0, 1, 1]` và xác suất dự đoán `y_prob = [0.9, 0.8, 0.6, 0.55, 0.65, 0.3]`. Khi nâng ngưỡng quyết định (threshold) từ `0.5` lên `0.7`, cặp `(Precision, Recall)` thay đổi như thế nào?',
     options: [
-      'Từ (66.7%, 66.7%) thành (100%, 33.3%)',
-      'Từ (100%, 66.7%) thành (66.7%, 100%)',
-      'Từ (60.0%, 66.7%) thành (80.0%, 66.7%)',
-      'Từ (66.7%, 66.7%) thành (100%, 66.7%)'
+      'Từ (75%, 60%) thành (50%, 100%)',
+      'Từ (60%, 75%) thành (100%, 75%)',
+      'Từ (50%, 75%) thành (100%, 50%)',
+      'Từ (60%, 75%) thành (100%, 50%)'
     ],
     answer: 3,
-    explanation: 'Tại ngưỡng `0.5`: `y_pred = [1, 1, 1, 0, 0]` → `TP = 2, FP = 1, FN = 1` → `Precision = 2/3 ≈ 66.7%`, `Recall = 2/3 ≈ 66.7%`. Nâng ngưỡng lên `0.7`: `y_pred = [1, 0, 1, 0, 0]` → `TP = 2, FP = 0, FN = 1` → `Precision = 2/2 = 100%`, `Recall = 2/3 ≈ 66.7%` (loại được ca báo nhầm `0.6` mà không mất ca đúng nào).'
+    explanation: 'Tính tay siêu gọn (có 4 nhãn thật bằng 1): Ở ngưỡng `0.5`, đoán nhãn 1 cho 5 mẫu đầu (`TP=3, FP=2, FN=1`) → `Precision = 3/5 = 60%`, `Recall = 3/4 = 75%`. Nâng lên `0.7`, chỉ đoán nhãn 1 cho 2 mẫu đầu (`TP=2, FP=0, FN=2`) → `Precision = 2/2 = 100%`, `Recall = 2/4 = 50%` (nâng ngưỡng làm Precision tăng, Recall giảm).'
   },
 
   // ==================== MODULE D: +15 BÀI TẬP TƯ DUY LOGIC, ĐẠO ĐỨC & BẢO MẬT AI ====================
@@ -770,7 +770,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'D',
     topic: 'Đạo đức AI: Automation Bias trong Human-in-the-loop',
     difficulty: 'Trung bình',
-    question: 'Khi triển khai hệ thống AI gợi ý chẩn đoán/duyệt hồ sơ theo mô hình Human-in-the-loop, hiện tượng tâm lý "Automation Bias" là gì và thiết kế UX nào giúp giảm thiểu nó?',
+    question: 'Khi dùng AI gợi ý để con người bấm duyệt cuối (Human-in-the-loop), hiện tượng tâm lý "quá ỷ lại vào máy móc" (Automation Bias) là gì và giao diện cần thiết kế ra sao để giảm thiểu nó?',
     options: [
       'Người duyệt mất niềm tin vào tự động hóa nên bác bỏ cả gợi ý đúng; giảm thiểu bằng ẩn độ tin cậy mô hình.',
       'Sai lệch độ trễ khi người duyệt xử lý hồ sơ theo lô lớn; giảm thiểu bằng tự động phê duyệt các ca có điểm trên 0.5.',
@@ -785,22 +785,22 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'D',
     topic: 'Đạo đức AI: Thực tính Disparate Impact (Quy tắc 80%)',
     difficulty: 'Trung bình',
-    question: 'Kiểm toán công bằng một hệ thống AI duyệt hồ sơ cho thấy: tỷ lệ được duyệt của Nhóm A là 60%, còn Nhóm B là 40%. Tỷ số Disparate Impact (DI = Tỷ lệ nhóm yếu thế / Tỷ lệ nhóm tham chiếu) bằng bao nhiêu và có vượt ngưỡng an toàn phổ biến (≥ 0.80 — quy tắc 4/5) không?',
+    question: 'Kiểm tra tính công bằng của hệ thống AI duyệt hồ sơ cho thấy: tỷ lệ được duyệt của Nhóm A là 80%, còn Nhóm B là 60%. Tỷ số công bằng giữa hai nhóm (Disparate Impact = Tỷ lệ nhóm thấp hơn / Tỷ lệ nhóm cao hơn) bằng bao nhiêu và có đạt mức an toàn phổ biến (tối thiểu 0.80 — quy tắc 4/5) không?',
     options: [
-      'DI = 1.50 (≥ 0.80) — Đạt chuẩn an toàn vì tỷ lệ vượt ngưỡng tối thiểu 0.80.',
+      'DI = 1.33 (≥ 0.80) — Đạt chuẩn an toàn vì tỷ lệ vượt ngưỡng tối thiểu 0.80.',
       'DI = 0.20 (< 0.80) — Không đạt vì hiệu tỷ lệ giữa hai nhóm là 20 điểm phần trăm.',
-      'DI ≈ 0.667 (< 0.80) — Không đạt, xuất hiện dấu hiệu chênh lệch bất lợi cần điều tra.',
+      'DI = 0.75 (< 0.80) — Không đạt, xuất hiện dấu hiệu chênh lệch bất lợi cần kiểm tra.',
       'DI = 0.80 (≥ 0.80) — Đạt chuẩn an toàn vì chênh lệch nằm đúng trên biên giới 4/5.'
     ],
     answer: 2,
-    explanation: 'DI = 0.40 / 0.60 = 2/3 ≈ 0.667 < 0.80. Theo quy tắc 4/5 (80% rule) trong kiểm toán công bằng AI, DI < 0.80 là cờ đỏ cho thấy có khả năng xảy ra tác động phân biệt đối xử.'
+    explanation: 'Tính nhẩm nhanh: `DI = 60% / 80% = 6/8 = 3/4 = 0.75 < 0.80`. Theo quy tắc 4/5 (80%), khi tỷ lệ duyệt của một nhóm dưới 80% so với nhóm kia là dấu hiệu cảnh báo thiên vị cần kiểm tra lại dữ liệu.'
   },
   {
     id: 'DA04',
     module: 'D',
     topic: 'Bảo mật LLM: Jailbreaking vs Prompt Injection',
     difficulty: 'Trung bình',
-    question: 'Sự khác biệt phổ biến giữa "Jailbreaking" và "Indirect Prompt Injection" trong bảo mật LLM là gì?',
+    question: 'Trong bảo mật Chatbot AI (LLM), sự khác nhau giữa "bẻ khóa vượt rào kiểm duyệt" (Jailbreaking) và "cài lệnh ẩn qua tài liệu ngoài" (Indirect Prompt Injection) là gì?',
     options: [
       'Jailbreaking vượt rào kiểm duyệt để ép sinh nội dung cấm; Indirect Injection giấu lệnh trong dữ liệu ngoài chiếm quyền Agent.',
       'Jailbreaking chỉ xảy ra trên mô hình mã nguồn mở tự vận hành; Indirect Injection chỉ ảnh hưởng tới các API đám mây.',
@@ -890,7 +890,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'D',
     topic: 'Đạo đức AI: Tối thiểu hóa dữ liệu (Data Minimization)',
     difficulty: 'Cơ bản',
-    question: 'Nhóm làm tính năng AI gợi ý bài hát trên ứng dụng di động đề xuất xin thêm quyền truy cập Danh bạ, Tin nhắn SMS và Vị trí GPS chính xác 24/7 "để nhỡ sau này cần train model". Theo nguyên tắc Đạo đức & Bảo mật dữ liệu (Data Minimization), quyết định nào đúng?',
+    question: 'Nhóm làm tính năng AI gợi ý bài hát trên điện thoại đề xuất xin thêm quyền đọc Danh bạ, Tin nhắn SMS và Vị trí GPS 24/7 "để nhỡ sau này cần dạy AI". Theo nguyên tắc "chỉ thu thập dữ liệu tối thiểu cần thiết" (Data Minimization), quyết định nào đúng?',
     options: [
       'Đồng ý xin toàn bộ quyền trên để xây kho đặc trưng phong phú, cam kết chỉ dùng nội bộ và không bán ra ngoài.',
       'Chỉ xin quyền đọc Danh bạ và Vị trí GPS, bỏ qua SMS để cân bằng giữa độ chính xác gợi ý và quyền riêng tư.',
@@ -965,7 +965,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     module: 'D',
     topic: 'Đạo đức AI: Demographic Parity vs Equal Opportunity',
     difficulty: 'Nâng cao',
-    question: 'Trong hệ thống AI sàng lọc hồ sơ học bổng có hai nhóm ứng viên với tỷ lệ thực sự đạt chuẩn khác nhau. Để thỏa mãn tiêu chí công bằng **Equal Opportunity** (Cơ hội bình đẳng), mô hình cần cân bằng đại lượng nào giữa hai nhóm?',
+    question: 'Trong hệ thống AI lọc hồ sơ học bổng có hai nhóm ứng viên với tỷ lệ thực sự đạt chuẩn khác nhau. Để đảm bảo tiêu chí công bằng **Cơ hội bình đẳng (Equal Opportunity)**, mô hình cần giữ bằng nhau chỉ số nào giữa hai nhóm?',
     options: [
       'Cân bằng độ chính xác tổng thể (Accuracy) trên cả những ứng viên đạt chuẩn lẫn không đạt chuẩn.',
       'Cân bằng tỷ lệ dương tính thật (True Positive Rate / Recall) cho các ứng viên thực sự đủ chuẩn.',

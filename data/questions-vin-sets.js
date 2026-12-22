@@ -10,15 +10,15 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Đề mẫu Vin: Định lý Bayes',
     difficulty: 'Trung bình',
-    question: 'Tỷ lệ mắc một căn bệnh hiếm trong cộng đồng là 1%. Bộ xét nghiệm có độ nhạy (True Positive Rate) là 95% và tỷ lệ dương tính giả (False Positive Rate) là 2%. Nếu một người xét nghiệm cho kết quả dương tính, xác suất thực sự người đó mắc bệnh gần nhất với giá trị nào?',
+    question: 'Trong một đợt kiểm tra, tỷ lệ sản phẩm bị lỗi là 10% (90% đạt chuẩn). Máy quét AI phát hiện đúng 90% sản phẩm lỗi và báo nhầm (dương tính giả) 10% sản phẩm đạt chuẩn. Nếu máy báo một sản phẩm bị lỗi, xác suất sản phẩm đó THỰC SỰ bị lỗi bằng bao nhiêu?',
     options: [
-      'Khoảng 95.0%',
-      'Khoảng 47.5%',
-      'Khoảng 32.4%',
-      'Khoảng 16.2%'
+      '90%',
+      '81%',
+      '50%',
+      '10%'
     ],
     answer: 2,
-    explanation: 'Áp dụng Bayes: P(Bệnh | +) = (0.95 × 0.01) / (0.95 × 0.01 + 0.02 × 0.99) = 0.0095 / (0.0095 + 0.0198) = 0.0095 / 0.0293 ≈ 32.42%. Dù xét nghiệm chính xác 95%, vì tỷ lệ nền chỉ 1% nên gần 2/3 số ca dương tính vẫn là dương tính giả.'
+    explanation: 'Mẹo tính nhẩm nhanh — chọn mốc 1.000 sản phẩm: có 100 chiếc lỗi → máy bắt đúng 90% là 90 chiếc; có 900 chiếc đạt → máy báo nhầm 10% là 90 chiếc. Trong tổng 90 + 90 = 180 chiếc bị máy báo lỗi, chỉ có 90 chiếc lỗi thật → 90/180 = 50%!'
   },
   {
     id: 'VA02',
@@ -26,15 +26,15 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Đề mẫu Vin: Confusion Matrix',
     difficulty: 'Cơ bản',
-    question: 'Một mô hình phân loại đánh giá trên 900 mẫu thu được: TP = 50, FP = 10, FN = 5, TN = 835. Giá trị Accuracy, Precision và Recall lần lượt xấp xỉ bằng:',
+    question: 'Một mô hình phân loại kiểm thử trên 500 mẫu thu được bảng kết quả: đoán đúng ca dương TP = 30, báo nhầm FP = 10, bỏ sót FN = 20, đoán đúng ca âm TN = 440. Giá trị Độ chính xác chung (Accuracy), Độ chính xác dự đoán dương (Precision) và Độ phủ bắt trúng (Recall) lần lượt là:',
     options: [
-      'Accuracy = 98.3%, Precision = 95.0%, Recall = 80.0%',
-      'Accuracy = 92.8%, Precision = 83.3%, Recall = 90.9%',
-      'Accuracy = 98.3%, Precision = 83.3%, Recall = 90.9%',
-      'Accuracy = 98.3%, Precision = 90.9%, Recall = 83.3%'
+      'Accuracy = 94%, Precision = 60%, Recall = 75%',
+      'Accuracy = 88%, Precision = 75%, Recall = 60%',
+      'Accuracy = 94%, Precision = 75%, Recall = 60%',
+      'Accuracy = 94%, Precision = 80%, Recall = 60%'
     ],
     answer: 2,
-    explanation: 'Tổng mẫu = 900. Accuracy = (50 + 835)/900 = 885/900 ≈ 98.33%. Precision = 50/(50 + 10) = 50/60 ≈ 83.33%. Recall = 50/(50 + 5) = 50/55 ≈ 90.91%.'
+    explanation: 'Tính nhẩm nhanh trên 500 mẫu: Accuracy = (TP + TN)/500 = 470/500 = 94% (nhân cả tử và mẫu với 2 là 940/1000). Precision = TP/(TP + FP) = 30/40 = 75%. Recall = TP/(TP + FN) = 30/50 = 60%.'
   },
   {
     id: 'VA03',
@@ -42,7 +42,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Hàm mất mát: Focal Loss',
     difficulty: 'Nâng cao',
-    question: 'Trong các bài toán thị giác máy tính hoặc dữ liệu mất cân bằng cực độ, vì sao Focal Loss — công thức FL(pₜ) = -αₜ(1 - pₜ)^γ log(pₜ) với γ > 0 — hiệu quả hơn Cross-Entropy chuẩn?',
+    question: 'Khi dữ liệu phân loại bị lệch rất nặng (quá nhiều mẫu dễ, rất ít mẫu hiếm), vì sao hàm mất mát Focal Loss — có nhân thêm hệ số `(1 - pₜ)^γ` (với `γ > 0`, `pₜ` là xác suất đoán đúng) vào Cross-Entropy — lại hiệu quả hơn Cross-Entropy thường?',
     options: [
       'Hàm mất mát tự động nhân bản số mẫu của lớp thiểu số trong mỗi mini-batch theo hệ số mũ γ.',
       'Đạo hàm của Focal Loss giữ giá trị hằng số không phụ thuộc vào pₜ giúp tránh tràn số khi lan truyền ngược.',
@@ -74,15 +74,15 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Thống kê: Mean, Median & Variance',
     difficulty: 'Cơ bản',
-    question: 'Cho tập số liệu `data = [4, 8, 6, 5, 3, 7]`. Giá trị trung bình (mean), trung vị (median) và phương sai tổng thể (population variance) lần lượt gần nhất với:',
+    question: 'Cho dãy số liệu `data = [2, 8, 6, 4, 10]`. Giá trị trung bình cộng (Mean), trung vị (Median — số ở giữa sau khi xếp tăng dần) và phương sai (Variance) của dãy số này lần lượt là:',
     options: [
-      'Mean = 6.0, Median = 5.5, Variance ≈ 2.92',
-      'Mean = 5.5, Median = 5.0, Variance ≈ 3.50',
-      'Mean = 5.5, Median = 5.5, Variance ≈ 2.92',
-      'Mean = 5.5, Median = 5.5, Variance ≈ 17.5'
+      'Mean = 6, Median = 6, Variance = 10',
+      'Mean = 6, Median = 5, Variance = 8',
+      'Mean = 6, Median = 6, Variance = 8',
+      'Mean = 6, Median = 6, Variance = 40'
     ],
     answer: 2,
-    explanation: 'Sắp xếp: [3, 4, 5, 6, 7, 8]. Mean = 33/6 = 5.5; Median = (5+6)/2 = 5.5. Tổng bình phương độ lệch = (-2.5)² + (-1.5)² + (-0.5)² + 0.5² + 1.5² + 2.5² = 17.5 → Variance = 17.5 / 6 ≈ 2.917.'
+    explanation: 'Xếp tăng dần: [2, 4, 6, 8, 10]. Mean = (2+4+6+8+10)/5 = 30/5 = 6; số chính giữa Median = 6. Độ lệch so với 6 là [-4, -2, 0, 2, 4] → bình phương là [16, 4, 0, 4, 16], tổng = 40 → Phương sai = 40 / 5 = 8 (nhẩm rất gọn không cần máy tính).'
   },
   {
     id: 'VA07',
@@ -124,7 +124,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Data Engineering: Idempotency',
     difficulty: 'Trung bình',
-    question: 'Trong thiết kế Data Pipeline (ETL) và API cho hệ thống AI, tính chất "Idempotency" (bất biến / độc đẳng) có nghĩa là gì và vì sao cực kỳ quan trọng?',
+    question: 'Khi thiết kế đường ống xử lý dữ liệu (Data Pipeline) và API cho AI, lúc mạng chập chờn hệ thống phải tự chạy lại (retry) cùng một lệnh nhiều lần. Tính chất "chạy lặp lại không gây trùng lặp hay sai lệch dữ liệu" (Idempotency) có nghĩa là gì?',
     options: [
       'Đảm bảo mỗi job ETL chỉ được kích hoạt đúng một lần duy nhất và tự động hủy nếu xảy ra lỗi mạng tạm thời.',
       'Mã hóa bất biến toàn bộ tập dữ liệu đầu vào trước khi ghi vào kho lưu trữ để ngăn mọi thao tác sửa đổi về sau.',
@@ -204,7 +204,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'System Design: Circuit Breaker & Rate Limit',
     difficulty: 'Trung bình',
-    question: 'Mẫu thiết kế "Circuit Breaker" (cầu dao ngắt mạch) trong hệ thống gọi dịch vụ AI bên ngoài có tác dụng chính là gì?',
+    question: 'Trong hệ thống gọi API mô hình AI bên ngoài, mẫu thiết kế "cầu dao ngắt mạch" (Circuit Breaker) có tác dụng chính là gì?',
     options: [
       'Tự động tăng gấp đôi số luồng kết nối song song khi phát hiện API AI phản hồi chậm hơn ngưỡng SLA.',
       'Gom các yêu cầu rời rạc thành từng lô lớn (dynamic batching) để tối ưu hiệu suất sử dụng bộ nhớ GPU.',
@@ -270,7 +270,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Đề mẫu Vin: Chẩn đoán lỗi RAG Triad',
     difficulty: 'Nâng cao',
-    question: 'Khi đánh giá hệ thống RAG nội bộ theo RAG Triad, bạn đo được: Context Relevance = 0.92 (rất cao), nhưng Groundedness = 0.45 (rất thấp). Nguyên nhân chính và hướng xử lý ưu tiên nhất là gì?',
+    question: 'Khi chấm chất lượng hệ thống hỏi đáp tài liệu (RAG) theo bộ 3 tiêu chí RAG Triad, bạn đo được: điểm tìm đúng tài liệu liên quan (Context Relevance) rất cao là `0.92`, nhưng điểm trả lời bám sát nguồn không bịa (Groundedness) rất thấp là `0.45`. Nguyên nhân chính và hướng sửa ưu tiên nhất là gì?',
     options: [
       'Cần tăng `temperature` lên trên 1.2 để mô hình diễn đạt linh hoạt và tổng hợp sát hơn với đoạn ngữ cảnh truy xuất.',
       'Kho tài liệu nội bộ thiếu kiến thức nền — cần cho phép LLM tự bổ sung thông tin từ tri thức huấn luyện bên ngoài.',
@@ -334,7 +334,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'LLM Serving & UX: TTFT vs Throughput',
     difficulty: 'Trung bình',
-    question: 'Trong sản phẩm Chatbot AI hỗ trợ khách hàng thời gian thực, vì sao việc bật chế độ truyền từng phần (Streaming) và tối ưu TTFT (Time To First Token) lại cải thiện trải nghiệm rõ rệt dù tổng thời gian sinh toàn bộ câu trả lời gần như không đổi?',
+    question: 'Khi làm Chatbot AI trò chuyện trực tiếp với khách hàng, vì sao cho câu trả lời hiện dần từng chữ (Streaming) để chữ đầu tiên hiện thật nhanh (giảm thời gian chờ chữ đầu TTFT) lại cải thiện trải nghiệm rõ rệt dù tổng thời gian viết xong cả đoạn gần như không đổi?',
     options: [
       'Chế độ Streaming bỏ qua bước tính ngữ cảnh đầu vào nên giảm đáng kể tổng số token phải tính phí mỗi lượt gọi.',
       'Người dùng thấy chữ đầu tiên hiện sau dưới 1 giây thay vì chờ màn hình trắng, giảm mạnh độ trễ cảm nhận.',
@@ -350,7 +350,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Model Serving: Quantization',
     difficulty: 'Cơ bản',
-    question: 'Lượng tử hóa mô hình (Quantization, ví dụ chuyển trọng số từ FP16 sang INT8 hoặc INT4) trước khi triển khai production nhằm mục đích gì?',
+    question: 'Kỹ thuật nén trọng số mô hình AI từ số thực 16-bit (FP16) xuống số nguyên 8-bit hoặc 4-bit (gọi là lượng tử hóa — Quantization) trước khi đưa lên máy chủ chạy thật nhằm mục đích gì?',
     options: [
       'Giảm dung lượng VRAM, giảm chi phí phần cứng và tăng tốc suy luận với đánh đổi là có thể giảm rất nhẹ độ chính xác.',
       'Mã hóa không đảo ngược các ma trận trọng số để ngăn đối thủ trích xuất hoặc sao chép mô hình qua API.',
@@ -448,7 +448,7 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     source: 'vin-sfia',
     topic: 'Đề mẫu Vin: Privacy & DP-SGD',
     difficulty: 'Nâng cao',
-    question: 'Trong huấn luyện mô hình AI trên dữ liệu y tế/tài chính nhạy cảm, kỹ thuật Differential Privacy (cụ thể là DP-SGD) bảo vệ quyền riêng tư người dùng bằng cách nào?',
+    question: 'Khi huấn luyện AI trên dữ liệu y tế/tài chính nhạy cảm, kỹ thuật bảo vệ quyền riêng tư DP-SGD (Differential Privacy) ngăn không cho mô hình "học thuộc" và làm lộ thông tin của từng cá nhân bằng cách nào?',
     options: [
       'Trộn ngẫu nhiên nhãn của 10% mẫu huấn luyện nhằm ngăn kẻ tấn công khôi phục chính xác dữ liệu y tế gốc.',
       'Cắt ngưỡng chuẩn gradient từng mẫu (clipping) và cộng nhiễu ngẫu nhiên có kiểm soát để không làm lộ dữ liệu cá nhân.',

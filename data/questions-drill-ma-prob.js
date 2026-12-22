@@ -109,7 +109,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'matrix',
     topic: 'Chuẩn ma trận: Frobenius Norm',
     difficulty: 'Cơ bản',
-    question: 'Trong Deep Learning (Weight Decay / chuẩn hóa ma trận trọng số), chuẩn Frobenius của ma trận W được định nghĩa là ||W||_F = √(∑ᵢ∑ⱼ Wᵢⱼ²). Với W = [[1, -2], [2, 0]], giá trị ||W||_F bằng bao nhiêu?',
+    question: 'Chuẩn Frobenius của ma trận W được tính đơn giản bằng căn bậc hai tổng bình phương tất cả các phần tử: `||W||_F = √(∑ Wᵢⱼ²)`. Với `W = [[1, -2], [2, 0]]`, giá trị `||W||_F` bằng bao nhiêu?',
     options: [
       '9',
       '√5',
@@ -125,7 +125,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'matrix',
     topic: 'Phép chiếu vector (Vector Projection)',
     difficulty: 'Trung bình',
-    question: 'Hình chiếu trực giao (orthogonal projection) của vector dữ liệu u = (4, 2) lên hướng của vector trục chính v = (1, 1) là vector nào?',
+    question: 'Trong mặt phẳng tọa độ Oxy (Toán lớp 10), hình chiếu vuông góc của vector `u = (4, 2)` lên phương của vector `v = (1, 1)` (công thức `[(u·v) / (v·v)] × v`) là vector nào?',
     options: [
       '(6, 6)',
       '(3, 3)',
@@ -157,7 +157,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'matrix',
     topic: 'Trị riêng ma trận đối xứng (Hiệp phương sai)',
     difficulty: 'Trung bình',
-    question: 'Cho ma trận đối xứng S = [[2, 2], [2, 5]]. Hai trị riêng của S là bao nhiêu và ma trận S có xác định dương (Positive Definite) không?',
+    question: 'Cho ma trận đối xứng `S = [[2, 2], [2, 5]]`. Nhẩm hai trị riêng của S (nhớ mẹo Vi-ét: tổng bằng đường chéo chính, tích bằng định thức) và cho biết S có xác định dương (cả hai trị riêng đều dương) không?',
     options: [
       'λ₁ = 6, λ₂ = 0 — Nửa xác định dương vì định thức ma trận bằng 0.',
       'λ₁ = 7, λ₂ = -1 — Không xác định vì hai trị riêng trái dấu nhau.',
@@ -207,15 +207,15 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'prob',
     topic: 'Xác suất: Ensemble 3 mô hình biểu quyết đa số',
     difficulty: 'Trung bình',
-    question: 'Một hệ thống Ensemble kết hợp 3 mô hình phân loại hoạt động độc lập, mỗi mô hình có xác suất đoán đúng là p = 0.7. Hệ thống lấy kết quả theo biểu quyết đa số (ít nhất 2 trong 3 mô hình đúng). Xác suất Ensemble đoán đúng bằng bao nhiêu?',
+    question: 'Một hệ thống gộp 3 mô hình AI chạy độc lập (Ensemble), mỗi mô hình có xác suất đoán đúng là p = 0.8 (80%). Hệ thống lấy kết quả theo số đông (chỉ cần ít nhất 2 trong 3 mô hình đoán đúng). Xác suất cả hệ thống đoán đúng là bao nhiêu?',
     options: [
-      '70.0%',
-      '78.4%',
-      '84.3%',
-      '65.7%'
+      '80.0%',
+      '89.6%',
+      '92.0%',
+      '76.8%'
     ],
     answer: 1,
-    explanation: 'P(đúng ≥ 2) = P(đúng đúng 2) + P(đúng cả 3) = C(3,2)·(0.7)²·(0.3) + (0.7)³ = 3×0.49×0.3 + 0.343 = 0.441 + 0.343 = 0.784 (78.4%). Đây chính là lý thuyết giải thích vì sao Ensemble (Bagging/Voting) vượt trội từng mô hình đơn lẻ!'
+    explanation: 'Tính tay nhanh: P(đúng đúng 2) = 3 × (0.8)² × 0.2 = 3 × 0.64 × 0.2 = 0.384. P(đúng cả 3) = (0.8)³ = 0.64 × 0.8 = 0.512. Cộng lại: 0.384 + 0.512 = 0.896 (89.6%), cao hơn hẳn 80% của từng mô hình lẻ!'
   },
   {
     id: 'PA02',
@@ -255,15 +255,15 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'prob',
     topic: 'Xác suất: Định lý Bayes nhiều nhánh (3 mô hình)',
     difficulty: 'Nâng cao',
-    question: 'Hệ thống AI phân bổ lưu lượng vào 3 mô hình: Mô hình A xử lý 50% (tỷ lệ lỗi 2%), Mô hình B xử lý 30% (tỷ lệ lỗi 5%), Mô hình C xử lý 20% (tỷ lệ lỗi 10%). Khi phát hiện một ca trả lời bị lỗi, xác suất lỗi đó xuất phát từ Mô hình C gần nhất với:',
+    question: 'Hệ thống AI chia câu hỏi cho 3 mô hình: Mô hình A nhận 50% (tỷ lệ lỗi 2%), Mô hình B nhận 30% (tỷ lệ lỗi 10%), Mô hình C nhận 20% (tỷ lệ lỗi 5%). Khi gặp một câu trả lời bị lỗi, xác suất lỗi đó do Mô hình B gây ra bằng bao nhiêu?',
     options: [
-      '10.0%',
-      '20.0%',
-      '44.4%',
-      '33.3%'
+      '30%',
+      '40%',
+      '60%',
+      '20%'
     ],
     answer: 2,
-    explanation: 'Xác suất lỗi chung P(Lỗi) = 0.5×0.02 + 0.3×0.05 + 0.2×0.10 = 0.010 + 0.015 + 0.020 = 0.045. Theo Bayes: P(C | Lỗi) = 0.020 / 0.045 ≈ 44.44%.'
+    explanation: 'Mẹo nhẩm nhanh trên 100 câu hỏi: A nhận 50 câu → 1 câu lỗi (2% của 50); B nhận 30 câu → 3 câu lỗi (10% của 30); C nhận 20 câu → 1 câu lỗi (5% của 20). Tổng số lỗi = 1 + 3 + 1 = 5 câu → xác suất lỗi thuộc B là 3/5 = 60%!'
   },
   {
     id: 'PA05',
@@ -303,7 +303,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'prob',
     topic: 'Xác suất đầu ra: Tính tay hàm Softmax',
     difficulty: 'Trung bình',
-    question: 'Tầng đầu ra của một mạng phân loại 2 lớp cho vector logits z = [0, ln(3)]. Sau khi đi qua hàm Softmax(zᵢ) = e^(zᵢ) / ∑ e^(zⱼ), vector xác suất đầu ra bằng bao nhiêu?',
+    question: 'Tầng đầu ra của mạng phân loại 2 lớp cho 2 điểm số (logits) `z = [0, ln(3)]`. Khi đưa qua hàm Softmax `pᵢ = e^(zᵢ) / (e^(z₁) + e^(z₂))` (nhớ kiến thức lớp 12: `e⁰ = 1` và `e^(ln 3) = 3`), cặp xác suất đầu ra là:',
     options: [
       '[0.25, 0.75]',
       '[0.10, 0.90]',
@@ -351,7 +351,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'prob',
     topic: 'Xác suất hợp biến cố & KL Divergence',
     difficulty: 'Trung bình',
-    question: 'Khi huấn luyện mô hình tạo sinh hoặc chưng cất tri thức (Knowledge Distillation), độ đo KL Divergence D_KL(P || Q) dùng để đo sự sai khác giữa phân phối mục tiêu P và phân phối dự đoán Q. Tính chất nào sau đây ĐÚNG về KL Divergence?',
+    question: 'Trong học máy, độ đo KL Divergence `D_KL(P || Q)` dùng để đo mức độ khác nhau giữa phân phối xác suất thật `P` và phân phối dự đoán `Q`. Tính chất nào sau đây ĐÚNG về `D_KL(P || Q)`?',
     options: [
       'D_KL(P || Q) ≥ 0, luôn đối xứng (D_KL(P || Q) = D_KL(Q || P)) giống khoảng cách Euclid.',
       'D_KL(P || Q) ≥ 0, bằng 0 khi P = Q, và không đối xứng (D_KL(P || Q) ≠ D_KL(Q || P)).',
@@ -417,7 +417,7 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     coreGroup: 'calculus',
     topic: 'Đạo hàm hàm mất mát: MSE vs Cross-Entropy',
     difficulty: 'Trung bình',
-    question: 'Với bài toán phân loại nhị phân dùng tầng đầu ra Sigmoid p̂ = σ(z), vì sao hàm mất mát Binary Cross-Entropy (BCE) vượt trội hơn Mean Squared Error (MSE)?',
+    question: 'Với bài toán phân loại 2 lớp dùng hàm đầu ra Sigmoid `p̂ = σ(z)` (trả về xác suất từ 0 đến 1), vì sao dùng hàm mất mát Binary Cross-Entropy (BCE) lại hiệu quả hơn hẳn sai số bình phương trung bình (MSE)?',
     options: [
       'BCE + Sigmoid là hàm lồi và đạo hàm ∂L/∂z = p̂ - y không bị nhân thừa số σ\'(z) gây bão hòa chậm học.',
       'MSE tạo hàm mất mát lồi nhưng không phân biệt được chiều sai số giữa lớp dương và lớp âm.',
