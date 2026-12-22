@@ -273,97 +273,7 @@ window.EXAM_DATA.QUESTIONS_CD = [
     explanation: 'Data Flywheel là lợi thế cạnh tranh dài hạn của sản phẩm AI: sản phẩm tốt → nhiều user dùng → thu thập phản hồi/chỉnh sửa thật (implicit & explicit feedback) → model thông minh hơn → sản phẩm càng tốt hơn.'
   },
 
-  // ==================== MODULE D: 15 CÂU (LOGIC + ĐẠO ĐỨC + HÀNH VI) ====================
-  {
-    id: 'D01',
-    module: 'D',
-    topic: 'Logic mệnh đề (Phản đảo)',
-    difficulty: 'Cơ bản',
-    question: 'Biết rằng phát biểu "Nếu một ứng viên vượt qua vòng đánh giá kỹ thuật thì ứng viên đó sẽ nhận được email mời phỏng vấn" là ĐÚNG. Kết luận nào sau đây CHẮC CHẮN ĐÚNG?',
-    options: [
-      'Nếu ứng viên nhận được email mời phỏng vấn thì ứng viên đó đã vượt qua vòng kỹ thuật.',
-      'Nếu ứng viên KHÔNG vượt qua vòng kỹ thuật thì ứng viên đó không nhận được email mời phỏng vấn.',
-      'Nếu ứng viên KHÔNG nhận được email mời phỏng vấn thì ứng viên đó đã KHÔNG vượt qua vòng kỹ thuật.',
-      'Mọi ứng viên tham gia thi đều nhận được email mời phỏng vấn.'
-    ],
-    answer: 2,
-    explanation: 'Từ P → Q đúng, mệnh đề duy nhất chắc chắn suy ra là phản đảo ¬Q → ¬P ("Không nhận email → không qua vòng kỹ thuật"). Hai đáp án đầu là mệnh đề đảo (Q → P) và nghịch (¬P → ¬Q), đều không chắc đúng.'
-  },
-  {
-    id: 'D02',
-    module: 'D',
-    topic: 'Điều kiện cần và đủ',
-    difficulty: 'Trung bình',
-    question: 'Quy định của dự án ghi: "Một tính năng AI chỉ được đưa lên môi trường thật khi đã vượt qua bài kiểm tra bảo mật." Phát biểu nào tương đương về mặt logic?',
-    options: [
-      'Nếu tính năng đã vượt qua bài kiểm tra bảo mật thì nó chắc chắn được đưa lên môi trường thật.',
-      'Nếu tính năng đã được đưa lên môi trường thật thì chắc chắn nó đã vượt qua bài kiểm tra bảo mật.',
-      'Vượt qua bài kiểm tra bảo mật là điều kiện ĐỦ để đưa lên môi trường thật.',
-      'Đưa lên môi trường thật là điều kiện CẦN để kiểm tra bảo mật.'
-    ],
-    answer: 1,
-    explanation: '"A chỉ xảy ra khi B" có nghĩa là A → B (B là điều kiện CẦN của A). Do đó nếu tính năng đã lên môi trường thật (A đúng) thì chắc chắn nó đã qua kiểm tra bảo mật (B đúng). Ngược lại, qua kiểm tra bảo mật chưa chắc đã được lên ngay vì còn cần các tiêu chí khác.'
-  },
-  {
-    id: 'D03',
-    module: 'D',
-    topic: 'Phủ định lượng từ',
-    difficulty: 'Cơ bản',
-    question: 'Phủ định logic chính xác của câu "Tất cả các mô hình AI trong công ty đều đã được kiểm thử thiên vị" là:',
-    options: [
-      'Không có mô hình AI nào trong công ty được kiểm thử thiên vị.',
-      'Có ít nhất một mô hình AI trong công ty chưa được kiểm thử thiên vị.',
-      'Phần lớn các mô hình AI trong công ty chưa được kiểm thử thiên vị.',
-      'Chỉ có đúng một mô hình AI chưa được kiểm thử thiên vị.'
-    ],
-    answer: 1,
-    explanation: 'Phủ định của "Mọi x đều có P(x)" là "Tồn tại ít nhất một x không có P(x)". Rất nhiều người bị bẫy chọn "Không có mô hình nào".'
-  },
-  {
-    id: 'D04',
-    module: 'D',
-    topic: 'Suy luận tập hợp (Tam đoạn luận)',
-    difficulty: 'Trung bình',
-    question: 'Giả sử cả hai tiền đề sau đều ĐÚNG:\n(1) Mọi kỹ sư nhóm Hạ tầng AI đều biết lập trình Python.\n(2) Một số người biết lập trình Python là thành viên câu lạc bộ Cờ vua.\nKết luận nào CHẮC CHẮN ĐÚNG?',
-    options: [
-      'Một số kỹ sư nhóm Hạ tầng AI là thành viên câu lạc bộ Cờ vua.',
-      'Mọi thành viên câu lạc bộ Cờ vua đều là kỹ sư Hạ tầng AI.',
-      'Một người không biết lập trình Python chắc chắn không thuộc nhóm Hạ tầng AI.',
-      'Không có kỹ sư Hạ tầng AI nào chơi cờ vua.'
-    ],
-    answer: 2,
-    explanation: 'Từ (1): Hạ tầng AI ⊂ Biết Python → người không biết Python chắc chắn không thuộc nhóm Hạ tầng AI. Tập "Hạ tầng AI" và tập "CLB Cờ vua" cùng giao với "Biết Python" nhưng chưa chắc giao nhau.'
-  },
-  {
-    id: 'D05',
-    module: 'D',
-    topic: 'Quy luật dãy số',
-    difficulty: 'Cơ bản',
-    question: 'Tìm số tiếp theo hợp lý nhất trong dãy số sau: 2, 6, 12, 20, 30, 42, ?',
-    options: [
-      '52',
-      '54',
-      '56',
-      '60'
-    ],
-    answer: 2,
-    explanation: 'Hiệu giữa các số liên tiếp là 4, 6, 8, 10, 12 → hiệu tiếp theo là 14 → 42 + 14 = 56. (Hoặc theo công thức tổng quát: n(n+1): 1×2, 2×3, 3×4, 4×5, 5×6, 6×7, 7×8 = 56).'
-  },
-  {
-    id: 'D06',
-    module: 'D',
-    topic: 'Suy luận sắp xếp',
-    difficulty: 'Trung bình',
-    question: 'Năm thành viên An, Bình, Chi, Dũng, Em nộp bài theo thứ tự từng người một:\n• An nộp trước Bình nhưng sau Chi.\n• Dũng nộp ngay sau Bình.\n• Em không nộp đầu tiên và không nộp cuối cùng.\nAi chắc chắn là người nộp bài ĐẦU TIÊN?',
-    options: [
-      'An',
-      'Chi',
-      'Bình',
-      'Không đủ dữ kiện xác định'
-    ],
-    answer: 1,
-    explanation: 'Ta có thứ tự tương đối: Chi → An → Bình → Dũng (4 người). Vì Em không thể đứng đầu tiên (và không đứng cuối), nên đứng trước An chỉ có thể là Chi ở vị trí số 1. Vậy Chi chắc chắn nộp đầu tiên.'
-  },
+  // ==================== MODULE D: ĐẠO ĐỨC AI, BẢO MẬT & VẬN HÀNH ====================
   {
     id: 'D07',
     module: 'D',
@@ -468,21 +378,6 @@ window.EXAM_DATA.QUESTIONS_CD = [
     ],
     answer: 2,
     explanation: 'Kỹ sư AI thực chiến cần khả năng dịch bài toán kỹ thuật sang ngôn ngữ kinh doanh, quản lý kỳ vọng thực tế (không hứa hão 100%) và tập trung vào giải pháp tổng thể giúp tạo giá trị thật.'
-  },
-  {
-    id: 'D14',
-    module: 'D',
-    topic: 'Tình huống hành vi (SJT): Làm việc nhóm',
-    difficulty: 'Cơ bản',
-    question: 'Trong tuần làm dự án thực chiến 12 tuần, một thành viên cùng nhóm bị chậm tiến độ phần làm sạch dữ liệu 2 ngày khiến phần huấn luyện mô hình của bạn bị tắc. Bạn nên xử lý thế nào?',
-    options: [
-      'Đợi đến buổi báo cáo cuối tuần với mentor mới phản ánh để tách bạch trách nhiệm cá nhân.',
-      'Chủ động trao đổi riêng sớm với bạn đó để hiểu xem đang vướng kỹ thuật hay quá tải, cùng chia nhỏ đầu việc (hoặc thống nhất tạm dùng tập mẫu nhỏ để bạn dựng pipeline song song) và cập nhật tiến độ minh bạch cho trưởng nhóm/mentor nếu ảnh hưởng mốc giao hàng.',
-      'Tự làm lại toàn bộ phần của bạn đó mà không báo trước rồi ghi đè code của bạn ấy.',
-      'Ngừng làm việc hoàn toàn và nghỉ ngơi cho đến khi nhận được dữ liệu sạch.'
-    ],
-    answer: 1,
-    explanation: 'Trong môi trường thực chiến cường độ cao, cần tinh thần sở hữu kết quả chung (ownership): tháo gỡ nút thắt sớm bằng cách làm việc song song (mock/sample data), hỗ trợ đồng đội và báo cáo minh bạch sớm thay vì đổ lỗi vào phút chót.'
   },
   {
     id: 'D15',

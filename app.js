@@ -31,8 +31,23 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return { ...defaultState(), ...parsed };
+      const parsed = { ...defaultState(), ...JSON.parse(raw) };
+      // Prune stale IDs if question/case bank was updated
+      Object.keys(parsed.answers).forEach((id) => {
+        if (!QUESTIONS_BY_ID[id]) delete parsed.answers[id];
+      });
+      Object.keys(parsed.flagged).forEach((id) => {
+        if (!QUESTIONS_BY_ID[id]) delete parsed.flagged[id];
+      });
+      Object.keys(parsed.caseDrafts).forEach((id) => {
+        if (!CASES_BY_ID[id]) delete parsed.caseDrafts[id];
+      });
+      if (parsed.activeExam) {
+        const badMcq = (parsed.activeExam.mcqIds || []).some((id) => !QUESTIONS_BY_ID[id]);
+        const badCase = (parsed.activeExam.caseIds || []).some((id) => !CASES_BY_ID[id]);
+        if (badMcq || badCase) parsed.activeExam = null;
+      }
+      return parsed;
     } catch {
       return defaultState();
     }
@@ -293,7 +308,7 @@
     const adviceEl = document.getElementById('readiness-advice');
     if (adviceEl) {
       if (answered === 0) {
-        adviceEl.textContent = 'Bắt đầu từ Module A hoặc thử ngay bộ 36 câu sát đề Vin SFIA để đo trình độ nền.';
+        adviceEl.textContent = 'Bắt đầu từ Module A hoặc thử ngay bộ 32 câu sát đề Vin SFIA để đo trình độ nền.';
       } else if (pct >= 80) {
         adviceEl.textContent = 'Nền tảng đã rất vững. Hãy chạy thêm 1 đề thi thử 90 phút để quen nhịp thời gian.';
       } else {
@@ -714,7 +729,7 @@
   const ADV_MATH_IDS = new Set([
     'A04', 'A05', 'A06', 'A07', 'A08', 'A09',
     'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24', 'A25', 'A26', 'A27', 'A28', 'A29', 'A30',
-    'VA03', 'VA04', 'VA05', 'VA07'
+    'VA03', 'VA04', 'VA07'
   ]);
 
   function getPracticeList() {
@@ -1171,12 +1186,12 @@
 
     let pickedCases;
     if (mode === 'vin-sfia') {
-      const vinPool = shuffleArray(['CASE07', 'CASE08', 'CASE09'].filter((id) => CASES_BY_ID[id]));
+      const vinPool = shuffleArray(['CASE07', 'CASE08', 'CASE03', 'CASE01'].filter((id) => CASES_BY_ID[id]));
       pickedCases = vinPool.slice(0, 2);
     } else {
       const cCases = shuffleArray(CASES.filter((c) => c.module === 'C'));
-      const bdCases = shuffleArray(CASES.filter((c) => c.module === 'D' || c.module === 'B'));
-      pickedCases = [cCases[0].id, bdCases[0].id];
+      const dCases = shuffleArray(CASES.filter((c) => c.module === 'D'));
+      pickedCases = [cCases[0].id, dCases[0].id];
     }
 
     const now = Date.now();
@@ -1307,7 +1322,7 @@
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="start-mock-vin-btn">Thi đề sát chuẩn VinUni SFIA (90 phút)</button>
-          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 115 câu (90 phút)</button>
+          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 92 câu AI (90 phút)</button>
           <button class="btn btn-ghost" data-nav="practice">Quay lại luyện từng câu</button>
         </div>
 
@@ -1801,8 +1816,8 @@
       ui.studyMode = 'labs';
       navigate('study');
     });
-    document.getElementById('quick-code-case').addEventListener('click', () => {
-      ui.caseId = 'CASE09';
+    document.getElementById('quick-vinsoc-case').addEventListener('click', () => {
+      ui.caseId = 'CASE07';
       ui.caseShowModel = false;
       navigate('cases');
     });

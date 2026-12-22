@@ -1,22 +1,15 @@
-# Vin AI Thực chiến — Phòng Ôn Thi 4 Module (90 Phút)
+# Vin AI Thực chiến — Phòng Ôn Thi 4 Module Chuyên Sâu AI (90 Phút)
 
 **Truy cập bản web trực tuyến:** https://syndeptrai.github.io/vin-ai-exam-prep/
 
-Ứng dụng web tĩnh (không cần cài đặt, chạy trực tiếp trên trình duyệt hoặc GitHub Pages) hỗ trợ ôn luyện bài kiểm tra năng lực đầu vào **Chương trình Đào tạo Nhân tài AI Thực chiến (Vingroup – VinUni)** theo chuẩn khung năng lực **SFIA L3/L4**.
+Ứng dụng web tĩnh tập trung **100% kiến thức & tình huống liên quan trực tiếp đến AI** (đã lược bỏ các bài đố IQ/logic rời rạc, SQL/DSA thuần không gắn với AI) để ôn luyện vòng kiểm tra năng lực đầu vào **Chương trình Đào tạo Nhân tài AI Thực chiến (Vingroup – VinUni)** chuẩn **SFIA L3/L4**.
 
-## Nội dung ôn tập
-- **115 câu hỏi trắc nghiệm & tình huống** có lời giải chi tiết theo 4 module:
-  - **Module A (38 câu):** Toán học, Ma trận, Định thức, Hạng, Trị riêng, SVD, Giải tích nhiều biến, Chain Rule, Tích phân PDF, Hessian, Bayes, Focal Loss, Confusion Matrix.
-  - **Module B (26 câu):** Python, Big-O, NumPy, Pandas, SQL, Data Leakage, BoW/TF-IDF, Idempotency, PySpark, Clean Code, Docker, SRE cho AI (Exponential Backoff, Circuit Breaker).
-  - **Module C (28 câu):** Machine Learning kinh điển, Recommender Systems, Transformer, PEFT/LoRA/QLoRA, RAG Triad, KV-Cache/TTFT, Hybrid Search và Tư duy sản phẩm AI.
-  - **Module D (23 câu):** Logic mệnh đề (phản đảo, điều kiện cần/đủ, De Morgan), AI Ethics, Direct/Indirect Prompt Injection, DP-SGD, Verifier, Right to be Informed và Tình huống doanh nghiệp.
-- **9 đề tự luận tình huống & viết code ngắn** (kèm đồng hồ 7 phút, gợi ý khung 5 bước, bảng Rubric tự chấm 10 điểm và bài mẫu chuẩn).
-- **32 thẻ Flashcard** ghi nhớ nhanh và **3 phòng thí nghiệm tương tác** (Confusion Matrix & Bẫy Accuracy, Bộ quyết định kiến trúc LLM, Phòng thí nghiệm Ma trận 2×2).
-- **Chế độ Thi thử Full 90 phút** (thang 100 điểm: 40 câu trắc nghiệm ngẫu nhiên 10 câu/module + 2 tình huống tự luận) với 2 chế độ: *Đề sát chuẩn VinUni SFIA* và *Đề ngẫu nhiên từ 115 câu*.
-
-## Chạy cục bộ
-Chỉ cần mở trực tiếp tệp `index.html` trên trình duyệt, hoặc chạy:
-```bash
-python -m http.server 8765
-```
-Mọi tiến độ học tập được lưu tự động trên `localStorage` của trình duyệt.
+## Nội dung ôn tập (100% trọng tâm AI)
+- **92 câu hỏi trắc nghiệm & tình huống AI** có lời giải chi tiết theo 4 module:
+  - **Module A (32 câu):** Toán cao cấp & Ma trận cho AI (nhân ma trận, định thức, hạng, trị riêng, SVD, chuẩn L1/L2, Normal Equation + Ridge, đạo hàm riêng, Chain Rule/Backprop, Sigmoid, PDF, Hessian/Saddle Point, Log-Likelihood), Bayes, Confusion Matrix, Focal Loss, Matrix Factorization, PR-AUC và A/B testing mô hình AI.
+  - **Module B (17 câu):** NumPy, Pandas tiền xử lý dữ liệu AI, Scikit-Learn Pipeline chống Data Leakage, One-Hot Encoding, SMOTE, BoW/TF-IDF, PySpark cho Big Data AI, Idempotency, Docker/CUDA và SRE/Mocking cho hệ thống LLM API.
+  - **Module C (28 câu):** Machine Learning kinh điển, Overfitting/L1–L2, Recommender Systems, Transformer, Prompting vs RAG vs Fine-tuning, PEFT/LoRA/QLoRA, RAG Triad, Model Serving (KV-Cache, Quantization, TTFT), Hybrid Search, Multi-Agent vs Workflow và Tư duy sản phẩm AI.
+  - **Module D (15 câu):** Đạo đức AI (Bias/Proxy, PII, Explainability, Bản quyền, Human-in-the-loop), Bảo mật LLM (Direct/Indirect Prompt Injection, DP-SGD, Verifier, Right to be Informed, Shadow AI) và xử lý sự cố mô hình AI thực tế.
+- **8 đề tự luận tình huống AI thực chiến** (Chatbot RAG CSKH, Phát hiện gian lận, Bảo trì dự đoán xe điện, Sàng lọc CV & Bias, Gợi ý Cold-start, Drift ngoài thực tế, Camera AI đô thị VinSOC, Khắc phục Bias tín dụng) kèm đồng hồ 7 phút, gợi ý 5 bước, Rubric 10 điểm và bài mẫu chuẩn.
+- **38 thẻ Flashcard AI** và **3 phòng thí nghiệm tương tác** (Confusion Matrix & Bẫy Accuracy, Bộ chọn kiến trúc LLM, Phòng thí nghiệm Ma trận 2×2).
+- **Chế độ Thi thử Full 90 phút** (thang 100 điểm: 40 câu ngẫu nhiên 10 câu/module + 2 tình huống AI).

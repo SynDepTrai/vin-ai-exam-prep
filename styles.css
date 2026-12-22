@@ -179,6 +179,7 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   line-height: 1.22;
+  white-space: nowrap;
 }
 
 .brand-text strong {
@@ -250,6 +251,7 @@ select:focus-visible {
   border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 0.79rem;
+  white-space: nowrap;
 }
 
 .pulse-dot {
@@ -1873,7 +1875,7 @@ select:focus-visible {
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .topbar-inner {
     flex-wrap: wrap;
     padding: 8px 16px;

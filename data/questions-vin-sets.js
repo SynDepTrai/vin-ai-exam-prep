@@ -69,22 +69,6 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     explanation: 'Để P · Qᵀ khớp kích thước (m × n) = (100.000 × 10.000) qua không gian ẩn k = 50, ma trận biểu diễn người dùng P phải là (100.000 × 50) và Qᵀ là (50 × 10.000). Số tham số giảm từ 1 tỷ xuống còn 5.5 triệu.'
   },
   {
-    id: 'VA05',
-    module: 'A',
-    source: 'vin-sfia',
-    topic: 'Vector: Dot Product vs Cross Product',
-    difficulty: 'Cơ bản',
-    question: 'Cho hai vector trong không gian 3 chiều u = (1, 0, 0) và v = (0, 1, 0). Nhận xét nào ĐÚNG về tích vô hướng (u · v) và tích có hướng (u × v)?',
-    options: [
-      'u · v = 0 (số vô hướng) và u × v = (0, 0, 1) (vector vuông góc với cả u và v).',
-      'u · v = (0, 0, 1) và u × v = 0.',
-      'Cả u · v và u × v đều là các số thực bằng 1.',
-      'u × v = (1, 1, 0) và có tính giao hoán u × v = v × u.'
-    ],
-    answer: 0,
-    explanation: 'Tích vô hướng trả về một số (0 vì u ⊥ v). Tích có hướng trong 3D trả về một vector vuông góc với mặt phẳng chứa u, v (theo quy tắc bàn tay phải: i × j = k = (0, 0, 1)) và phản giao hoán: v × u = -(u × v).'
-  },
-  {
     id: 'VA06',
     module: 'A',
     source: 'vin-sfia',
@@ -167,22 +151,6 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     explanation: '`pd.merge(left_df, right_df, on="customer_id", how="left")` giữ toàn bộ dòng ở `df_customers` và điền `NaN` ở các cột giao dịch đối với khách hàng chưa có bản ghi khớp.'
   },
   {
-    id: 'VB03',
-    module: 'B',
-    source: 'vin-sfia',
-    topic: 'Đề mẫu Vin: SQL lọc & sắp xếp',
-    difficulty: 'Cơ bản',
-    question: 'Từ bảng `transactions(id, user_id, amount, status)`, câu truy vấn SQL nào lấy đúng danh sách giao dịch có số tiền lớn hơn 1.000.000 và trạng thái thành công (`status = \'success\'`), sắp xếp theo số tiền giảm dần?',
-    options: [
-      'SELECT * FROM transactions WHERE amount > 1000000 AND status = \'success\' ORDER BY amount DESC;',
-      'SELECT * FROM transactions WHERE amount > 1000000 OR status = \'success\' ORDER BY amount ASC;',
-      'SELECT * FROM transactions HAVING amount > 1000000 AND status = \'success\' SORT BY amount DESC;',
-      'SELECT * FROM transactions ORDER BY amount DESC WHERE amount > 1000000 AND status = \'success\';'
-    ],
-    answer: 0,
-    explanation: 'Lọc điều kiện đồng thời dùng `WHERE ... AND ...`, sắp xếp giảm dần dùng `ORDER BY amount DESC` đặt sau mệnh đề `WHERE`.'
-  },
-  {
     id: 'VB04',
     module: 'B',
     source: 'vin-sfia',
@@ -213,22 +181,6 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     ],
     answer: 1,
     explanation: 'Trong Spark, các phép biến đổi (filter, select, groupBy) là lazy và chạy phân tán trên các Worker nodes; riêng `.collect()` kéo TOÀN BỘ dữ liệu từ cụm về RAM của duy nhất máy Driver → tràn bộ nhớ ngay lập tức với dữ liệu lớn.'
-  },
-  {
-    id: 'VB06',
-    module: 'B',
-    source: 'vin-sfia',
-    topic: 'Clean Code & Thiết kế phần mềm',
-    difficulty: 'Cơ bản',
-    question: 'Trong kỹ thuật phần mềm thực chiến (Clean Code / SOLID), nguyên tắc Single Responsibility Principle (SRP) khuyên điều gì khi viết pipeline xử lý dữ liệu và huấn luyện mô hình?',
-    options: [
-      'Viết toàn bộ tải dữ liệu, làm sạch, huấn luyện và xuất báo cáo vào chung một hàm duy nhất để đỡ phải truyền tham số.',
-      'Mỗi hàm/module chỉ nên đảm nhiệm một trách nhiệm rõ ràng (VD: tách riêng nạp dữ liệu, tiền xử lý, huấn luyện, đánh giá) để dễ đọc, tái sử dụng và viết unit test.',
-      'Mỗi file code chỉ được chứa đúng 1 dòng lệnh.',
-      'Cấm sử dụng hàm con vì làm chậm tốc độ chạy Python.'
-    ],
-    answer: 1,
-    explanation: 'Tách biệt trách nhiệm (SRP) giúp khoanh vùng lỗi nhanh, thay đổi từng bước (VD đổi nguồn dữ liệu hay đổi mô hình) mà không phá vỡ phần còn lại, và viết được unit test độc lập.'
   },
   {
     id: 'VB07',
@@ -553,22 +505,6 @@ window.EXAM_DATA.QUESTIONS_VIN = [
     ],
     answer: 1,
     explanation: 'Cấm đoán suông mà không có công cụ thay thế an toàn thường chỉ đẩy Shadow AI vào hoạt động ngầm. Quản trị AI tốt kết hợp Chính sách + Đào tạo + Hạ tầng AI doanh nghiệp an toàn.'
-  },
-  {
-    id: 'VD07',
-    module: 'D',
-    source: 'vin-sfia',
-    topic: 'Logic mệnh đề: Luật De Morgan',
-    difficulty: 'Cơ bản',
-    question: 'Hệ thống phê duyệt tự động chỉ duyệt hồ sơ khi đồng thời thỏa mãn: "(Điểm tín dụng ≥ 700) VÀ (Không có nợ xấu)". Vậy hệ thống sẽ KHÔNG duyệt tự động khi và chỉ khi:',
-    options: [
-      '(Điểm tín dụng < 700) VÀ (Có nợ xấu)',
-      '(Điểm tín dụng < 700) HOẶC (Có nợ xấu)',
-      '(Điểm tín dụng ≤ 700) VÀ (Không có nợ xấu)',
-      '(Điểm tín dụng ≥ 700) HOẶC (Có nợ xấu)'
-    ],
-    answer: 1,
-    explanation: 'Theo luật De Morgan: ¬(A ∧ B) ≡ (¬A ∨ ¬B). Phủ định của "Điểm ≥ 700" là "Điểm < 700"; phủ định của "Không có nợ xấu" là "Có nợ xấu"; phép VÀ đổi thành phép HOẶC.'
   },
   {
     id: 'VD08',

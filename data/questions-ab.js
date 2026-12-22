@@ -140,107 +140,32 @@ window.EXAM_DATA.QUESTIONS_AB = [
   {
     id: 'A10',
     module: 'A',
-    topic: 'Thống kê & Ngoại lai',
+    topic: 'Thống kê cho ML & Ngoại lai',
     difficulty: 'Cơ bản',
-    question: 'Thu nhập tháng (triệu đồng) của 5 nhân viên trong một nhóm lần lượt là: [12, 14, 15, 19, 140]. Nhận xét nào chính xác nhất về độ đo xu hướng trung tâm của tập dữ liệu này?',
+    question: 'Cột đặc trưng `thu_nhap` (triệu đồng) trước khi điền giá trị thiếu (imputation) cho mô hình chấm điểm tín dụng có mẫu [12, 14, 15, 19, 140]. Nên chọn Mean hay Median để điền giá trị thiếu và vì sao?',
     options: [
-      'Mean = 40 và Median = 15; nên dùng Median để phản ánh thu nhập điển hình vì có ngoại lai 140.',
+      'Mean = 40 và Median = 15; nên dùng Median để điền vì phân phối lệch phải mạnh do ngoại lai 140.',
       'Mean = 40 và Median = 15; nên dùng Mean vì Mean sử dụng đầy đủ mọi điểm dữ liệu.',
       'Mean = 15 và Median = 40; phân phối này bị lệch trái.',
       'Mean và Median đều bằng 15 vì 140 tự động bị loại bỏ.'
     ],
     answer: 0,
-    explanation: 'Tổng = 200 → Mean = 200/5 = 40. Khi sắp xếp tăng dần, giá trị ở giữa là Median = 15. Ngoại lai 140 kéo Mean lên rất cao (lệch phải), nên Median phản ánh trung thực thu nhập phổ biến hơn.'
+    explanation: 'Tổng = 200 → Mean = 40; Median = 15. Khi tiền xử lý dữ liệu cho ML, điền giá trị thiếu bằng Median giúp tránh việc một vài điểm ngoại lai làm lệch phân phối đặc trưng.'
   },
   {
     id: 'A11',
     module: 'A',
-    topic: 'A/B Testing & p-value',
+    topic: 'A/B Testing mô hình AI & p-value',
     difficulty: 'Trung bình',
-    question: 'Nhóm sản phẩm chạy A/B test giữa nút "Mua ngay" màu xanh (A) và màu cam (B). Kết quả cho thấy B có tỷ lệ chuyển đổi cao hơn A với p-value = 0.02 (mức ý nghĩa α = 0.05). Kết luận nào sau đây CHÍNH XÁC về mặt thống kê?',
+    question: 'Nhóm sản phẩm chạy A/B test giữa mô hình gợi ý cũ (A) và mô hình AI mới (B). Kết quả cho thấy B có tỷ lệ chuyển đổi cao hơn A với p-value = 0.02 (mức ý nghĩa α = 0.05). Kết luận nào sau đây CHÍNH XÁC về mặt thống kê?',
     options: [
-      'Chắc chắn 98% rằng nút màu cam tốt hơn nút màu xanh.',
-      'Xác suất giả thuyết "hai nút không khác nhau" là đúng bằng 2%.',
-      'Nếu thực tế hai nút không khác nhau, xác suất quan sát được chênh lệch ít nhất lớn như hiện tại chỉ là 2%, nên đủ bằng chứng bác bỏ giả thuyết không khác biệt ở mức α = 0.05.',
+      'Chắc chắn 98% rằng mô hình AI mới tốt hơn mô hình cũ.',
+      'Xác suất giả thuyết "hai mô hình không khác nhau" là đúng bằng 2%.',
+      'Nếu thực tế hai mô hình không khác nhau, xác suất quan sát được chênh lệch ít nhất lớn như hiện tại chỉ là 2%, nên đủ bằng chứng bác bỏ giả thuyết không khác biệt ở mức α = 0.05.',
       'Không thể kết luận gì vì p-value phải lớn hơn 0.05 mới có ý nghĩa thống kê.'
     ],
     answer: 2,
     explanation: 'p-value = P(quan sát dữ liệu cực đoan như vậy hoặc hơn | H0 đúng). Vì 0.02 < α = 0.05, ta bác bỏ H0. Hai phương án đầu là hiểu nhầm kinh điển khi đánh đồng p-value với P(H0 | dữ liệu).'
-  },
-  {
-    id: 'A12',
-    module: 'A',
-    topic: 'Xác suất độc lập',
-    difficulty: 'Cơ bản',
-    question: 'Một hệ thống có 2 máy chủ độc lập chạy dự phòng song song. Xác suất mỗi máy chủ gặp sự cố trong một ngày là 0.1. Hệ thống chỉ ngừng hoạt động khi CẢ HAI máy chủ cùng gặp sự cố. Xác suất hệ thống hoạt động bình thường trong một ngày là bao nhiêu?',
-    options: [
-      '0.80',
-      '0.81',
-      '0.99',
-      '0.90'
-    ],
-    answer: 2,
-    explanation: 'Xác suất cả hai máy cùng hỏng (độc lập) = 0.1 × 0.1 = 0.01. Do đó xác suất hệ thống vẫn hoạt động bình thường (ít nhất 1 máy chạy) = 1 - 0.01 = 0.99.'
-  },
-  {
-    id: 'A13',
-    module: 'A',
-    topic: 'Tư duy định lượng',
-    difficulty: 'Trung bình',
-    question: 'Doanh thu một ứng dụng tăng 25% trong Quý 1, sau đó giảm 20% trong Quý 2. So với thời điểm ban đầu trước Quý 1, doanh thu cuối Quý 2 thay đổi thế nào?',
-    options: [
-      'Tăng 5%',
-      'Giữ nguyên không đổi (0%)',
-      'Giảm 5%',
-      'Tăng 2.5%'
-    ],
-    answer: 1,
-    explanation: 'Giả sử ban đầu là 100. Sau khi tăng 25%: 100 × 1.25 = 125. Sau khi giảm 20% trên nền 125: 125 × 0.80 = 100. Kết quả giữ nguyên 0% (bẫy cộng trừ phần trăm cơ học: +25% - 20% ≠ +5%).'
-  },
-  {
-    id: 'A14',
-    module: 'A',
-    topic: 'Tương quan & Nhân quả',
-    difficulty: 'Cơ bản',
-    question: 'Dữ liệu thành phố cho thấy hệ số tương quan Pearson giữa "lượng kem bán ra" và "số vụ đuối nước" là r = +0.85. Nhận định nào sau đây hợp lý nhất?',
-    options: [
-      'Ăn kem làm tăng nguy cơ đuối nước nên cần hạn chế bán kem gần hồ bơi.',
-      'Có tương quan dương mạnh, nhưng nhiều khả năng tồn tại biến nhiễu chung (ví dụ: nhiệt độ mùa hè) tác động lên cả hai.',
-      'Hệ số r = +0.85 chứng tỏ 85% nguyên nhân đuối nước là do ăn kem.',
-      'Dữ liệu chắc chắn bị lỗi vì hai hiện tượng này phải có r = 0.'
-    ],
-    answer: 1,
-    explanation: 'Correlation ≠ Causation. Mùa hè nóng (confounding variable) khiến cả nhu cầu ăn kem lẫn tần suất đi bơi (kéo theo số vụ đuối nước) cùng tăng.'
-  },
-  {
-    id: 'A15',
-    module: 'A',
-    topic: 'Phân phối chuẩn',
-    difficulty: 'Cơ bản',
-    question: 'Thời gian phản hồi của một API tuân theo phân phối chuẩn với trung bình μ = 200ms và độ lệch chuẩn σ = 20ms. Theo quy tắc 68–95–99.7, khoảng bao nhiêu phần trăm yêu cầu có thời gian phản hồi vượt quá 240ms?',
-    options: [
-      'Khoảng 2.5%',
-      'Khoảng 5%',
-      'Khoảng 16%',
-      'Khoảng 0.15%'
-    ],
-    answer: 0,
-    explanation: '240ms = μ + 2σ. Khoảng [μ - 2σ, μ + 2σ] chiếm 95% dữ liệu, nên 2 đuôi ngoài chiếm 5%. Do phân phối chuẩn đối xứng, riêng phần đuôi trên (> 240ms) chiếm 5% / 2 = 2.5%.'
-  },
-  {
-    id: 'A16',
-    module: 'A',
-    topic: 'Tư duy định lượng & Simpson’s Paradox',
-    difficulty: 'Nâng cao',
-    question: 'Ở phòng khám A và B: với nhóm bệnh nhẹ, phác đồ X có tỷ lệ khỏi cao hơn Y; với nhóm bệnh nặng, phác đồ X cũng có tỷ lệ khỏi cao hơn Y. Tuy nhiên khi gộp chung dữ liệu toàn viện, tỷ lệ khỏi tổng của Y lại cao hơn X. Hiện tượng này có thể xảy ra không và vì sao?',
-    options: [
-      'Không thể xảy ra, chắc chắn tính sai số học.',
-      'Có thể xảy ra (Nghịch lý Simpson) nếu phác đồ X chủ yếu được chỉ định cho các ca bệnh nặng còn Y chủ yếu dùng cho ca bệnh nhẹ.',
-      'Chỉ xảy ra khi tổng số bệnh nhân nhỏ hơn 30.',
-      'Chỉ xảy ra khi có sai số đo lường ngẫu nhiên.'
-    ],
-    answer: 1,
-    explanation: 'Đây là Nghịch lý Simpson: nếu X nhận tỷ trọng lớn các ca bệnh nặng (vốn khó khỏi hơn), tỷ lệ trung bình cộng có trọng số của X sẽ bị kéo xuống thấp hơn Y dù X thắng Y ở từng phân nhóm.'
   },
   {
     id: 'A17',
@@ -455,85 +380,7 @@ window.EXAM_DATA.QUESTIONS_AB = [
     explanation: 'Nhân hàng nghìn xác suất nhỏ hơn 1 trên máy tính sẽ nhanh chóng bị làm tròn về 0 (underflow). Lấy log giữ nguyên điểm cực đại (do ln đồng biến nghiêm ngặt trên (0, +∞)), đổi tích thành tổng và giúp đạo hàm tách rời từng mẫu rất gọn.'
   },
 
-  // ==================== MODULE B: 16 CÂU ====================
-  {
-    id: 'B01',
-    module: 'B',
-    topic: 'Python Mutable Trap',
-    difficulty: 'Cơ bản',
-    question: 'Đoạn mã Python sau in ra kết quả gì?',
-    code: 'a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a), a is b)',
-    options: [
-      '3 False',
-      '4 True',
-      '4 False',
-      '3 True'
-    ],
-    answer: 1,
-    explanation: 'Phép gán `b = a` không tạo bản sao mới mà chỉ trỏ `b` vào cùng đối tượng list trong bộ nhớ với `a`. Do đó `b.append(4)` làm thay đổi cả `a`, `len(a)` thành 4 và `a is b` là `True`. Muốn sao chép nông phải dùng `a.copy()` hoặc `a[:]`.'
-  },
-  {
-    id: 'B02',
-    module: 'B',
-    topic: 'Python Default Argument',
-    difficulty: 'Trung bình',
-    question: 'Đoạn mã Python sau in ra kết quả nào?',
-    code: 'def add_item(x, bucket=[]):\n    bucket.append(x)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))',
-    options: [
-      '[1] rồi [2]',
-      '[1] rồi [1, 2]',
-      'Lỗi TypeError vì bucket là list',
-      '[1, 2] rồi [1, 2]'
-    ],
-    answer: 1,
-    explanation: 'Giá trị mặc định `bucket=[]` chỉ được khởi tạo MỘT lần duy nhất khi định nghĩa hàm, không tạo lại mỗi lần gọi. Vì list có thể thay đổi (mutable), lần gọi thứ hai vẫn dùng lại list `[1]` và nối thêm `2` thành `[1, 2]`. Cách chuẩn là đặt `bucket=None`.'
-  },
-  {
-    id: 'B03',
-    module: 'B',
-    topic: 'Độ phức tạp Big-O',
-    difficulty: 'Cơ bản',
-    question: 'Cho một danh sách `nums` gồm n = 100.000 số nguyên và cần kiểm tra xem có tồn tại 2 số nào có tổng bằng `target` không. Cách tiếp cận dùng HashSet (`set`) duyệt một vòng lặp có độ phức tạp thời gian trung bình là:',
-    options: [
-      'O(n²)',
-      'O(n log n)',
-      'O(n)',
-      'O(1)'
-    ],
-    answer: 2,
-    explanation: 'Duyệt qua n phần tử, ở mỗi bước kiểm tra `(target - x) in seen` và thêm `x` vào `seen` (kiểu `set`) mất trung bình O(1) → tổng thời gian là O(n), nhanh hơn nhiều so với 2 vòng lặp lồng nhau O(n²).'
-  },
-  {
-    id: 'B04',
-    module: 'B',
-    topic: 'Độ phức tạp Big-O',
-    difficulty: 'Trung bình',
-    question: 'Đoạn mã Python sau có độ phức tạp thời gian theo n là bao nhiêu?',
-    code: 'i = 1\nwhile i < n:\n    for j in range(n):\n        pass\n    i *= 2',
-    options: [
-      'O(n)',
-      'O(n log n)',
-      'O(n²)',
-      'O(log n)'
-    ],
-    answer: 1,
-    explanation: 'Vòng `while` nhân đôi `i` mỗi bước nên chạy khoảng log₂(n) lần. Mỗi lần vòng `while` thực thi, vòng `for` bên trong chạy n bước → tổng độ phức tạp là O(n log n).'
-  },
-  {
-    id: 'B05',
-    module: 'B',
-    topic: 'Cấu trúc dữ liệu',
-    difficulty: 'Cơ bản',
-    question: 'Khi cần xử lý hàng đợi tác vụ theo nguyên tắc FIFO (vào trước ra trước) với hàng triệu thao tác thêm vào cuối và lấy ra từ đầu, cấu trúc nào trong Python cho hiệu năng tối ưu nhất?',
-    options: [
-      'Dùng list với `append()` và `pop(0)`',
-      'Dùng `collections.deque` với `append()` và `popleft()`',
-      'Dùng `set` với `add()` và `pop()`',
-      'Dùng `tuple` và nối mảng mới mỗi lần thêm'
-    ],
-    answer: 1,
-    explanation: '`list.pop(0)` tốn O(n) vì phải dịch chuyển toàn bộ phần tử còn lại sang trái. `collections.deque` được cài đặt bằng danh sách liên kết hai chiều theo khối nên cả `append()` và `popleft()` đều là O(1).'
-  },
+  // ==================== MODULE B: XỬ LÝ DỮ LIỆU & TIỀN XỬ LÝ AI ====================
   {
     id: 'B06',
     module: 'B',
@@ -594,37 +441,6 @@ window.EXAM_DATA.QUESTIONS_AB = [
     ],
     answer: 2,
     explanation: 'Theo chuẩn IEEE 754, `np.nan == np.nan` luôn trả về `False` nên không thể so sánh bằng `==`. Trong Pandas phải dùng `.isna()` hoặc `.isnull()`.'
-  },
-  {
-    id: 'B10',
-    module: 'B',
-    topic: 'SQL HAVING vs WHERE',
-    difficulty: 'Cơ bản',
-    question: 'Muốn lấy danh sách các `user_id` có tổng số đơn hàng thành công (`status = \'paid\'`) lớn hơn 5 từ bảng `orders`, câu truy vấn SQL nào viết ĐÚNG?',
-    code: '-- Bảng orders(order_id, user_id, status, amount)',
-    options: [
-      'SELECT user_id FROM orders WHERE status = \'paid\' AND COUNT(*) > 5 GROUP BY user_id;',
-      'SELECT user_id FROM orders WHERE status = \'paid\' GROUP BY user_id HAVING COUNT(*) > 5;',
-      'SELECT user_id FROM orders GROUP BY user_id HAVING status = \'paid\' AND COUNT(*) > 5;',
-      'SELECT user_id FROM orders HAVING COUNT(*) > 5 WHERE status = \'paid\' GROUP BY user_id;'
-    ],
-    answer: 1,
-    explanation: '`WHERE` lọc dòng theo `status = \'paid\'` trước khi gom nhóm; sau `GROUP BY user_id` mới dùng `HAVING COUNT(*) > 5` để lọc điều kiện trên hàm tổng hợp.'
-  },
-  {
-    id: 'B11',
-    module: 'B',
-    topic: 'SQL LEFT JOIN & NULL',
-    difficulty: 'Trung bình',
-    question: 'Bảng `users` có 100 người dùng, bảng `orders` lưu các đơn hàng (chỉ 60 người từng mua hàng). Để tìm danh sách 40 người CHƯA từng đặt đơn nào, câu truy vấn nào chính xác?',
-    options: [
-      'SELECT u.id FROM users u INNER JOIN orders o ON u.id = o.user_id WHERE o.order_id IS NULL;',
-      'SELECT u.id FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.order_id IS NULL;',
-      'SELECT u.id FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.order_id = NULL;',
-      'SELECT u.id FROM users u RIGHT JOIN orders o ON u.id = o.user_id WHERE o.order_id IS NULL;'
-    ],
-    answer: 1,
-    explanation: '`LEFT JOIN` giữ lại toàn bộ 100 người dùng ở bảng `users`; những người chưa có đơn sẽ có `o.order_id` mang giá trị `NULL`. Kiểm tra giá trị rỗng trong SQL bắt buộc dùng `IS NULL`, không dùng `= NULL`.'
   },
   {
     id: 'B12',

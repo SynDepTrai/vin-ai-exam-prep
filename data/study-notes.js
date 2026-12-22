@@ -12,10 +12,10 @@ window.EXAM_DATA.MODULES = [
   {
     id: 'B',
     code: 'Module B',
-    title: 'Kỹ thuật Lập trình & Xử lý dữ liệu',
-    shortTitle: 'Lập trình & Dữ liệu',
+    title: 'Xử lý dữ liệu & Kỹ thuật hệ thống AI',
+    shortTitle: 'Dữ liệu & Hệ thống AI',
     examMinutes: 20,
-    summary: 'Python, cấu trúc dữ liệu, Big-O, NumPy, Pandas, SQL, Scikit-Learn API, phòng tránh Data Leakage và tiền xử lý văn bản.'
+    summary: 'NumPy, Pandas, Scikit-Learn API, phòng tránh Data Leakage, xử lý mất cân bằng (SMOTE), TF-IDF/NLP, PySpark, Idempotency, Docker và SRE cho hệ thống AI/LLM.'
   },
   {
     id: 'C',
@@ -23,15 +23,15 @@ window.EXAM_DATA.MODULES = [
     title: 'Kiến thức AI & Tư duy sản phẩm AI',
     shortTitle: 'AI & Sản phẩm AI',
     examMinutes: 25,
-    summary: 'Machine Learning kinh điển, Recommender Systems, Deep Learning, LLM/RAG và khung 5 bước thiết kế sản phẩm AI thực chiến.'
+    summary: 'Machine Learning kinh điển, Recommender Systems, Deep Learning, LLM/RAG, PEFT/QLoRA, Model Serving và khung 5 bước thiết kế sản phẩm AI thực chiến.'
   },
   {
     id: 'D',
     code: 'Module D',
-    title: 'Tư duy Logic, Đạo đức & Hành vi',
-    shortTitle: 'Logic & Đạo đức AI',
+    title: 'Đạo đức AI, Bảo mật LLM & Vận hành',
+    shortTitle: 'Đạo đức & Bảo mật AI',
     examMinutes: 15,
-    summary: 'Suy luận mệnh đề, điều kiện cần và đủ, dãy quy luật, AI Ethics (Bias, Privacy, Bản quyền, Human-in-the-loop) và tình huống doanh nghiệp.'
+    summary: 'AI Ethics (Bias, Proxy, Explainability, Bản quyền, Human-in-the-loop), Bảo mật LLM (Direct/Indirect Prompt Injection, DP-SGD, Verifier) và xử lý sự cố mô hình AI thực tế.'
   }
 ];
 
@@ -40,35 +40,35 @@ window.EXAM_DATA.SPRINT_PLAN = [
     day: 'Ngày 1 (Thứ 3, 22/12)',
     focus: 'Module A — Toán & Tư duy Định lượng',
     tasks: [
-      { id: 'd1-t1', text: 'Ôn xác suất điều kiện, định lý Bayes, Confusion Matrix (Precision/Recall/F1) và A/B test / p-value' },
-      { id: 'd1-t2', text: 'Ôn Toán cao cấp & Ma trận: nhân ma trận, định thức, hạng, trị riêng/vector riêng, SVD, chuẩn L1/L2, đạo hàm riêng, Chain Rule, tích phân PDF và Hessian' },
-      { id: 'd1-t3', text: 'Luyện trọn bộ 30 câu Module A (kèm 14 câu Toán cao cấp – Ma trận) và dùng Lab Ma trận 2×2 để kiểm tra lại bản chất' }
+      { id: 'd1-t1', text: 'Ôn Xác suất Bayes, Confusion Matrix (Precision/Recall/F1/PR-AUC), Focal Loss và A/B testing mô hình AI' },
+      { id: 'd1-t2', text: 'Ôn Toán cao cấp & Ma trận cho AI: nhân ma trận, định thức, hạng, trị riêng, SVD, chuẩn L1/L2, đạo hàm riêng, Chain Rule, PDF và Hessian' },
+      { id: 'd1-t3', text: 'Luyện trọn bộ 32 câu Module A và dùng Lab Ma trận 2×2 + Confusion Matrix để nắm chắc bản chất' }
     ]
   },
   {
     day: 'Ngày 2 (Thứ 4, 23/12)',
-    focus: 'Module B — Lập trình & Xử lý dữ liệu',
+    focus: 'Module B — Xử lý dữ liệu & Kỹ thuật hệ thống AI',
     tasks: [
-      { id: 'd2-t1', text: 'Ôn Python (list/dict/set), Big-O và tập đọc trace output các đoạn code ngắn' },
-      { id: 'd2-t2', text: 'Ôn NumPy (axis, broadcasting), Pandas (groupby/merge/NaN), SQL (JOIN/HAVING), Data Leakage và BoW/TF-IDF' },
-      { id: 'd2-t3', text: 'Luyện trọn bộ 16 câu Module B cho tới khi đạt trên 85%' }
+      { id: 'd2-t1', text: 'Ôn NumPy (axis, broadcasting), Pandas (loc/iloc, merge, NaN, trùng lặp) và xử lý văn bản NLP (BoW, TF-IDF)' },
+      { id: 'd2-t2', text: 'Ôn Scikit-Learn Pipeline chống Data Leakage, One-Hot Encoding, SMOTE, PySpark, Idempotency, Docker và SRE cho LLM API' },
+      { id: 'd2-t3', text: 'Luyện trọn bộ 17 câu Module B cho tới khi đạt trên 85%' }
     ]
   },
   {
     day: 'Ngày 3 (Thứ 5, 24/12)',
-    focus: 'Module C (Phần 1) — Machine Learning & LLM',
+    focus: 'Module C (Phần 1) — Machine Learning, Deep Learning & LLM',
     tasks: [
-      { id: 'd3-t1', text: 'Nắm bảng so sánh các thuật toán ML (Linear/Logistic/Softmax, KNN, Naive Bayes, SVM, RF/XGBoost, K-Means, MLP)' },
-      { id: 'd3-t2', text: 'Ôn Overfitting/Regularization (L1 vs L2), Recommender Systems, Transformer và Prompting vs RAG vs Fine-tuning' },
-      { id: 'd3-t3', text: 'Luyện trọn bộ 18 câu Module C và lật hết flashcard nhóm C' }
+      { id: 'd3-t1', text: 'Nắm bảng so sánh các thuật toán ML (Linear/Logistic/Softmax, KNN, Naive Bayes, SVM, RF/XGBoost, K-Means, MLP) và Regularization L1/L2' },
+      { id: 'd3-t2', text: 'Ôn Recommender Systems, Transformer, Prompting vs RAG vs Fine-tuning, PEFT/QLoRA, RAG Triad và Model Serving (KV-Cache/TTFT)' },
+      { id: 'd3-t3', text: 'Luyện trọn bộ 28 câu Module C và lật hết flashcard nhóm C' }
     ]
   },
   {
     day: 'Ngày 4 (Thứ 6, 25/12)',
-    focus: 'Module C (Tư duy sản phẩm) + Module D',
+    focus: 'Module C (Tư duy sản phẩm AI) + Module D (Đạo đức & Bảo mật AI)',
     tasks: [
-      { id: 'd4-t1', text: 'Thuộc khung 5 bước Tư duy sản phẩm AI và tự bấm giờ 7 phút viết ít nhất 3 bài tình huống trong mục Tự luận' },
-      { id: 'd4-t2', text: 'Ôn mệnh đề phản đảo, điều kiện cần/đủ, AI Ethics (Bias, PII, Bản quyền, Human-in-the-loop) và luyện 15 câu Module D' },
+      { id: 'd4-t1', text: 'Thuộc khung 5 bước Tư duy sản phẩm AI và bấm giờ 7 phút viết ít nhất 3 bài tình huống trong 8 đề Tự luận AI' },
+      { id: 'd4-t2', text: 'Ôn AI Ethics (Bias/Proxy, PII, Explainability, Bản quyền, Human-in-the-loop), Prompt Injection, DP-SGD, Verifier và luyện 15 câu Module D' },
       { id: 'd4-t3', text: 'Lọc lại toàn bộ câu từng làm sai trên web và làm lại cho sạch lỗi' }
     ]
   },
@@ -94,12 +94,11 @@ window.EXAM_DATA.STUDY_NOTES = {
       ]
     },
     {
-      title: 'Thống kê mô tả, A/B Testing & Bẫy định lượng',
+      title: 'Thống kê cho dữ liệu AI & A/B Testing mô hình',
       points: [
-        'Mean (trung bình) nhạy với ngoại lai (outliers); Median (trung vị) bền vững hơn. Thu nhập hoặc thời gian truy cập thường lệch phải (Mean > Median).',
-        'p-value là xác suất quan sát được kết quả ít nhất cực đoan như dữ liệu hiện tại nếu giả thuyết H0 đúng — KHÔNG phải xác suất H0 đúng.',
-        'Tương quan (Correlation) không suy ra nhân quả (Causation) vì có thể tồn tại biến nhiễu (confounding variable).',
-        'Nghịch lý Simpson (Simpson’s Paradox): Xu hướng xuất hiện ở từng nhóm nhỏ có thể bị đảo ngược khi gộp chung tất cả nhóm lại.'
+        'Mean (trung bình) nhạy với ngoại lai (outliers); Median (trung vị) bền vững hơn — rất quan trọng khi chọn phương pháp điền giá trị thiếu (imputation) cho đặc trưng lệch phân phối trước khi đưa vào mô hình ML.',
+        'p-value trong A/B testing mô hình AI là xác suất quan sát được chênh lệch lớn ít nhất như thực tế nếu hai mô hình thực chất như nhau (H0 đúng) — KHÔNG phải xác suất H0 đúng.',
+        'PR-AUC vs ROC-AUC: trên dữ liệu mất cân bằng cực độ (gian lận, lỗi hiếm), PR-AUC phản ánh trung thực hơn vì không bị làm mờ bởi số lượng TN khổng lồ.'
       ]
     },
     {
@@ -144,46 +143,30 @@ window.EXAM_DATA.STUDY_NOTES = {
   ],
   B: [
     {
-      title: 'Python, Cấu trúc dữ liệu & Độ phức tạp Big-O',
-      points: [
-        'Tra cứu phần tử (`x in container`): `list` là O(n), còn `dict` và `set` (bảng băm) trung bình là O(1).',
-        'Thêm/xóa cuối `list` (`append`/`pop()`) là O(1); chèn/xóa đầu `list` (`insert(0, x)`/`pop(0)`) là O(n) — nếu cần hàng đợi FIFO chuẩn dùng `collections.deque` để đạt O(1).',
-        'Bẫy tham chiếu (Mutable trap): `b = a` trên list/dict chỉ sao chép tham chiếu; tham số mặc định dạng `def f(x=[])` bị dùng chung giữa các lần gọi hàm.',
-        'Sắp xếp chuẩn (`sorted`, MergeSort, TimSort): O(n log n); Tìm kiếm nhị phân (trên mảng đã sắp xếp): O(log n).'
-      ]
-    },
-    {
-      title: 'NumPy & Pandas thực chiến',
+      title: 'NumPy & Pandas tiền xử lý dữ liệu cho AI',
       points: [
         'NumPy `axis=0` tính dọc theo từng cột (nén hàng); `axis=1` tính ngang theo từng hàng (nén cột).',
-        'Broadcasting: Hai chiều tương thích nếu bằng nhau hoặc một trong hai bằng 1 (so khớp từ chiều cuối lên đầu). VD: `(3, 4)` cộng `(4,)` hoặc `(3, 1)` đều hợp lệ.',
-        'Pandas `loc` truy cập theo nhãn (inclusive cả 2 đầu khi slice), còn `iloc` truy cập theo chỉ số nguyên (exclusive đầu cuối giống Python list).',
-        'Xử lý `NaN`: `dropna()` xóa dòng/cột thiếu, `fillna()` điền giá trị (mean/median/mode). Lưu ý trong Pandas/NumPy: `np.nan == np.nan` trả về `False`, phải kiểm tra bằng `isna()`.'
+        'Broadcasting: Hai chiều tương thích nếu bằng nhau hoặc một trong hai bằng 1 (so khớp từ chiều cuối lên đầu). VD: `(3, 4)` cộng `(4,)` hoặc `(3, 1)` đều hợp lệ — nền tảng tính toán tensor trong ML/DL.',
+        'Pandas `loc` truy cập theo nhãn (inclusive cả 2 đầu), còn `iloc` truy cập theo vị trí nguyên (exclusive đầu cuối). Ghép bảng đặc trưng dùng `pd.merge(..., how="left")`, lọc trùng bản ghi mới nhất bằng `drop_duplicates(subset=[...], keep="last")`.',
+        'Xử lý `NaN`: `dropna()` xóa dòng/cột thiếu, `fillna()` điền giá trị (mean/median/mode). Lưu ý: `np.nan == np.nan` trả về `False`, phải kiểm tra bằng `isna()`.'
       ]
     },
     {
-      title: 'SQL trọng tâm hay bẫy',
+      title: 'Scikit-Learn, Data Leakage, Mất cân bằng & NLP cơ bản',
       points: [
-        'Thứ tự thực thi SQL: `FROM/JOIN` → `WHERE` (lọc từng dòng trước khi gom) → `GROUP BY` → `HAVING` (lọc nhóm sau hàm tổng hợp như `COUNT`, `SUM`) → `SELECT` → `ORDER BY` → `LIMIT`.',
-        '`INNER JOIN` chỉ giữ dòng khớp ở cả 2 bảng; `LEFT JOIN` giữ toàn bộ bảng trái, phần không khớp bên phải nhận `NULL`.',
-        'Bẫy `NULL`: `COUNT(*)` đếm cả dòng `NULL`, còn `COUNT(col)` bỏ qua `NULL`. So sánh với `NULL` phải dùng `IS NULL` / `IS NOT NULL`, không dùng `= NULL`.'
+        'Data Leakage: Tuyệt đối KHÔNG gọi `fit()` (của Scaler, Imputer, Vectorizer, PCA) trên toàn bộ tập dữ liệu trước khi chia `train_test_split`. Quy tắc vàng: `fit_transform(X_train)` rồi chỉ `transform(X_test)` (gói trong `sklearn.pipeline.Pipeline`).',
+        'Mã hóa & Mất cân bằng: Biến phân loại không có thứ tự dùng **One-Hot Encoding** cho mô hình tuyến tính/KNN (tránh áp đặt thứ tự giả của Label Encoding). Kỹ thuật sinh mẫu **SMOTE** chỉ được áp dụng trên tập `train` SAU khi tách `test`.',
+        'Bag-of-Words (BoW / `CountVectorizer`) chỉ đếm tần suất từ; **TF-IDF** giảm trọng số các từ phổ biến ở hầu hết tài liệu và tăng trọng số từ đặc trưng.',
+        'Cả BoW và TF-IDF đều bỏ qua thứ tự từ và ngữ nghĩa sâu — muốn hiểu ngữ cảnh cần Embedding / Transformer.'
       ]
     },
     {
-      title: 'Scikit-Learn, Data Leakage & Tiền xử lý văn bản',
+      title: 'Kỹ thuật hệ thống AI: Idempotency, PySpark, Docker & SRE cho LLM',
       points: [
-        'Data Leakage: Tuyệt đối KHÔNG gọi `fit()` (của Scaler, Imputer, Vectorizer, PCA) trên toàn bộ tập dữ liệu trước khi chia `train_test_split`. Quy tắc vàng: `fit_transform(X_train)` rồi chỉ `transform(X_test)` (tốt nhất gói trong `sklearn.pipeline.Pipeline`).',
-        'Bag-of-Words (BoW / `CountVectorizer`) chỉ đếm tần suất từ; TF-IDF giảm trọng số các từ xuất hiện phổ biến ở hầu hết tài liệu và tăng trọng số từ đặc trưng.',
-        'Cả BoW và TF-IDF đều bỏ qua thứ tự từ và ngữ nghĩa sâu (VD: "chó cắn người" giống "người cắn chó") — muốn hiểu ngữ cảnh cần Embedding / Transformer.'
-      ]
-    },
-    {
-      title: 'Chuẩn thực chiến SFIA: Clean Code, Idempotency, PySpark & SRE cho AI',
-      points: [
-        'Idempotency (Tính bất biến/độc đẳng): Chạy lại pipeline ETL hoặc retry API nhiều lần vẫn cho đúng 1 trạng thái dữ liệu, không tạo bản ghi trùng (dùng `UPSERT/MERGE`, overwrite partition hoặc `idempotency_key`).',
-        'PySpark & Big Data: Các phép biến đổi (`filter`, `groupBy`, `join`) là Lazy Evaluation; TUYỆT ĐỐI tránh gọi `.collect()` trên bảng hàng chục triệu dòng vì sẽ kéo hết về RAM Driver gây OutOfMemoryError.',
-        'SRE cho AI API: Khi gặp `429 Rate Limit` / `503`, dùng Retry theo **Exponential Backoff + Jitter** (tránh hiệu ứng bầy đàn Thundering Herd); dùng **Circuit Breaker** để ngắt tạm thời và chuyển sang fallback khi dịch vụ AI đích bị treo.',
-        'Clean Code, Docker & Testing: Tách hàm theo Single Responsibility (SRP); đóng gói **Docker** + khóa phiên bản để đảm bảo môi trường nhất quán; dùng **Mock** giả lập phản hồi LLM trong Unit Test CI/CD.'
+        'Idempotency (Tính bất biến/độc đẳng): Chạy lại pipeline ETL nạp dữ liệu huấn luyện hoặc retry API nhiều lần vẫn cho đúng 1 trạng thái dữ liệu, không tạo bản ghi trùng (dùng `UPSERT/MERGE`, overwrite partition hoặc `idempotency_key`).',
+        'PySpark cho Big Data AI: Các phép biến đổi (`filter`, `groupBy`, `join`) là Lazy Evaluation; TUYỆT ĐỐI tránh gọi `.collect()` trên bảng hàng chục triệu dòng vì sẽ kéo hết về RAM Driver gây OutOfMemoryError.',
+        'SRE cho LLM API: Khi gặp `429 Rate Limit` / `503`, dùng Retry theo **Exponential Backoff + Jitter** (tránh hiệu ứng bầy đàn Thundering Herd); dùng **Circuit Breaker** để ngắt tạm thời và chuyển sang fallback khi dịch vụ AI đích bị treo.',
+        'MLOps & Testing: Đóng gói **Docker** + khóa phiên bản CUDA/thư viện để tái lập môi trường huấn luyện/serving; dùng **Mock** giả lập phản hồi LLM API trong Unit Test CI/CD và tách riêng bộ LLM Eval.'
       ]
     }
   ],
@@ -237,16 +220,7 @@ window.EXAM_DATA.STUDY_NOTES = {
   ],
   D: [
     {
-      title: 'Tư duy Logic & Mệnh đề hay ra thi',
-      points: [
-        'Nếu P → Q đúng thì mệnh đề PHẢN ĐẢO (¬Q → ¬P) CHẮC CHẮN ĐÚNG. Ngược lại, đảo (Q → P) và nghịch (¬P → ¬Q) KHÔNG chắc đúng.',
-        'Điều kiện ĐỦ vs CẦN: Trong "Nếu P thì Q", P là điều kiện ĐỦ của Q, còn Q là điều kiện CẦN của P. Cụm "Chỉ khi Q thì mới P" tương đương "Nếu P thì Q" (P → Q).',
-        'Phủ định lượng từ: Phủ định của "Mọi X đều có tính chất A" là "Tồn tại ít nhất một X KHÔNG có tính chất A" (không phải "Không X nào có A").',
-        'Phủ định của (A và B) là (¬A hoặc ¬B); phủ định của (A hoặc B) là (¬A và ¬B) — Luật De Morgan.'
-      ]
-    },
-    {
-      title: 'Đạo đức AI (AI Ethics) & Pháp lý',
+      title: 'Đạo đức AI (AI Ethics), Bảo mật LLM & Pháp lý',
       points: [
         'Thiên vị thuật toán (Bias & Fairness): Ngay cả khi xóa cột "giới tính/độ tuổi", model vẫn có thể học gián tiếp qua biến đại diện (proxy variables như mã vùng, tên trường). Phải kiểm tra công bằng theo từng nhóm con (subgroup metrics).',
         'Quyền riêng tư (Privacy, PII & DP-SGD): Không gửi PII thẳng qua API công cộng. Khi huấn luyện trên dữ liệu nhạy cảm, **Differential Privacy (DP-SGD)** cắt ngưỡng gradient + cộng nhiễu có kiểm soát để ngăn suy ngược thông tin cá nhân.',
@@ -255,11 +229,11 @@ window.EXAM_DATA.STUDY_NOTES = {
       ]
     },
     {
-      title: 'Tư duy Hành vi & Tình huống doanh nghiệp (SJT)',
+      title: 'Xử lý sự cố & Quản trị mô hình AI thực chiến',
       points: [
-        'Khi model chưa đạt ngưỡng an toàn sát ngày ra mắt: Minh bạch báo cáo rủi ro kèm số liệu định lượng, đề xuất phương án giảm rủi ro (ra mắt giới hạn/shadow mode/human review) thay vì im lặng đẩy lên production.',
-        'Khi phát hiện lỗi dữ liệu hoặc lỗ hổng bảo mật: Dừng luồng bị ảnh hưởng hoặc cô lập phạm vi, thông báo ngay cho quản lý/các bên liên quan kèm phương án khắc phục.',
-        'Giao tiếp với Stakeholder không rành kỹ thuật: Dịch chỉ số kỹ thuật (F1, Recall, Latency) sang tác động kinh doanh (số khách bị ảnh hưởng, chi phí, doanh thu, thời gian chờ).'
+        'Khi mô hình AI chưa đạt ngưỡng an toàn sát ngày ra mắt (VD: chatbot ảo giác 12%): Minh bạch báo cáo rủi ro kèm số liệu định lượng, đề xuất phương án giảm rủi ro (fallback luồng nhạy cảm sang nhân viên / shadow mode / human review) thay vì đẩy ẩu lên production.',
+        'Khi phát hiện lỗi Data Leakage hoặc rò rỉ dữ liệu sau khi báo cáo: Chủ động đính chính con số trung thực ngay lập tức kèm nguyên nhân gốc và kế hoạch khắc phục.',
+        'Giao tiếp với Stakeholder không rành kỹ thuật: Dịch chỉ số kỹ thuật (F1, Recall, Latency) sang tác động kinh doanh và thiết kế quy trình xử lý phần sai số thay vì hứa hẹn AI đạt 100%.'
       ]
     }
   ]
@@ -284,13 +258,11 @@ window.EXAM_DATA.FLASHCARDS = [
   { id: 'fc-a15', module: 'A', front: 'Focal Loss giải quyết vấn đề gì và cơ chế hoạt động ra sao?', back: 'Giải quyết dữ liệu mất cân bằng cực độ bằng cách nhân Cross-Entropy với hệ số `(1 - pₜ)^γ` (γ > 0): hạ mạnh trọng số của hàng loạt mẫu dễ phân loại (`pₜ → 1`) để mô hình tập trung vào các mẫu khó.' },
   { id: 'fc-a16', module: 'A', front: 'Vì sao PR-AUC trung thực hơn ROC-AUC khi lớp dương tính chỉ chiếm 0.1%?', back: 'ROC-AUC dùng `FPR = FP / (FP + TN)` nên khi `TN` cực lớn, số `FP` tăng mạnh vẫn bị che mờ; còn PR-AUC hoàn toàn không dùng `TN` nên phản ánh đúng chất lượng dự đoán lớp hiếm.' },
   // Module B
-  { id: 'fc-b1', module: 'B', front: 'Độ phức tạp tra cứu `x in container` của list, set và dict trong Python?', back: 'list: O(n) (duyệt tuần tự). set và dict: trung bình O(1) nhờ bảng băm (hash table), trường hợp xấu nhất là O(n).' },
   { id: 'fc-b2', module: 'B', front: 'Trong NumPy, `arr.mean(axis=0)` và `arr.mean(axis=1)` trên mảng 2D (m hàng, n cột) khác nhau thế nào?', back: 'axis=0 tính trung bình theo từng CỘT (kết quả dài n). axis=1 tính trung bình theo từng HÀNG (kết quả dài m).' },
-  { id: 'fc-b3', module: 'B', front: 'Khác nhau giữa WHERE và HAVING trong SQL?', back: 'WHERE lọc từng bản ghi TRƯỚC khi GROUP BY (không dùng trực tiếp với COUNT/SUM). HAVING lọc các nhóm SAU khi đã GROUP BY và dùng được với các hàm tổng hợp.' },
   { id: 'fc-b4', module: 'B', front: 'Data Leakage khi chuẩn hóa dữ liệu xảy ra như thế nào và cách phòng tránh?', back: 'Xảy ra khi gọi `scaler.fit(X)` trên toàn bộ tập dữ liệu trước khi chia train/test, làm thông tin mean/std của tập test rò rỉ vào quá trình huấn luyện. Cách tránh: chia train/test trước, dùng `Pipeline` để `fit_transform` trên train và chỉ `transform` trên test.' },
   { id: 'fc-b5', module: 'B', front: 'Pandas: `df.loc[0:2]` và `df.iloc[0:2]` trả về bao nhiêu dòng (khi index là 0,1,2,3)?', back: '`df.loc[0:2]` lấy theo NHÃN và bao gồm cả đầu cuối → 3 dòng (0, 1, 2). `df.iloc[0:2]` lấy theo VỊ TRÍ giống slicing Python → 2 dòng (vị trí 0 và 1).' },
   { id: 'fc-b6', module: 'B', front: 'Ưu điểm của TF-IDF so với Bag-of-Words (BoW) là gì, và hạn chế chung của cả hai?', back: 'TF-IDF giảm trọng số các từ phổ biến ít mang thông tin phân biệt (như "của", "và", "là"). Hạn chế chung: bỏ qua thứ tự từ và không nắm bắt được đồng nghĩa/ngữ cảnh.' },
-  { id: 'fc-b7', module: 'B', front: 'Tính chất Idempotency trong Data Pipeline / API có ý nghĩa gì?', back: 'Thực thi lặp lại cùng một tác vụ nhiều lần (khi retry do lỗi mạng/crash) vẫn tạo ra đúng một kết quả/trạng thái duy nhất, không làm nhân đôi dữ liệu hay cộng dồn sai lệch.' },
+  { id: 'fc-b7', module: 'B', front: 'Tính chất Idempotency trong Data Pipeline / API AI có ý nghĩa gì?', back: 'Thực thi lặp lại cùng một tác vụ nhiều lần (khi retry do lỗi mạng/crash) vẫn tạo ra đúng một kết quả/trạng thái duy nhất, không làm nhân đôi dữ liệu hay cộng dồn sai lệch.' },
   { id: 'fc-b8', module: 'B', front: 'Trong SRE cho LLM API, Exponential Backoff + Jitter và Circuit Breaker khác nhau thế nào?', back: 'Exponential Backoff + Jitter giãn tăng thời gian chờ ngẫu nhiên khi retry lỗi tạm thời (429/503) tránh Thundering Herd. Circuit Breaker ngắt tạm thời toàn bộ luồng gọi khi dịch vụ đích liên tục lỗi để chuyển sang fallback, chống sập dây chuyền.' },
   { id: 'fc-b9', module: 'B', front: 'Tại sao gọi `.collect()` trên DataFrame PySpark hàng trăm triệu dòng lại nguy hiểm?', back: 'Vì các phép lọc/biến đổi chạy phân tán trên các Worker, nhưng `.collect()` kéo TOÀN BỘ dữ liệu về RAM của một mình máy Driver, gây lỗi tràn bộ nhớ (OutOfMemoryError).' },
   // Module C
@@ -304,10 +276,10 @@ window.EXAM_DATA.FLASHCARDS = [
   { id: 'fc-c8', module: 'C', front: 'QLoRA kết hợp hai kỹ thuật nào để fine-tune LLM lớn trên GPU nhỏ?', back: 'Kết hợp lượng tử hóa trọng số mô hình nền xuống 4-bit (NF4) và chỉ huấn luyện các ma trận adapter hạng thấp LoRA (`ΔW = B·A`), tiết kiệm cực lớn VRAM mà vẫn giữ sát chất lượng 16-bit.' },
   { id: 'fc-c9', module: 'C', front: 'KV-Cache và TTFT trong Model Serving LLM là gì?', back: 'KV-Cache lưu vector Key/Value của token cũ để không phải tính lại khi sinh token mới (tăng tốc độ sinh, tốn thêm VRAM). TTFT (Time To First Token) là thời gian chờ tới chữ đầu tiên — tối ưu TTFT + streaming giảm mạnh cảm giác chờ của người dùng.' },
   // Module D
-  { id: 'fc-d1', module: 'D', front: 'Cho mệnh đề "Nếu trời mưa thì đường ướt" là ĐÚNG. Mệnh đề nào chắc chắn đúng theo logic?', back: 'Mệnh đề phản đảo: "Nếu đường KHÔNG ướt thì trời KHÔNG mưa" (¬Q → ¬P). Còn "Đường ướt → trời mưa" hoặc "Không mưa → không ướt" đều KHÔNG chắc đúng.' },
-  { id: 'fc-d2', module: 'D', front: '"Chỉ khi đạt từ 70 điểm trở lên thì mới đỗ" — đâu là điều kiện CẦN, đâu là điều kiện ĐỦ?', back: 'Viết lại: Đỗ → Điểm ≥ 70. Vậy "Điểm ≥ 70" là điều kiện CẦN để đỗ (không đủ để chắc chắn đỗ nếu còn tiêu chí khác); "Đỗ" là điều kiện ĐỦ để suy ra điểm ≥ 70.' },
   { id: 'fc-d3', module: 'D', front: 'Tại sao xóa cột "Giới tính" khỏi tập dữ liệu vẫn không đảm bảo model AI hết thiên vị giới tính?', back: 'Vì các biến đại diện (proxy variables) như ngành học, mã vùng, sở thích mua sắm hoặc khoảng trống sự nghiệp có tương quan mạnh với giới tính, khiến model vẫn tái tạo thiên vị gián tiếp.' },
   { id: 'fc-d4', module: 'D', front: 'Human-in-the-loop (HITL) là gì và bắt buộc trong nhóm sản phẩm AI nào?', back: 'Là cơ chế giữ con người trong vòng ra quyết định (duyệt, hiệu chỉnh hoặc xử lý các ca độ tin cậy thấp). Bắt buộc ở các hệ thống rủi ro cao: y tế, phê duyệt tín dụng, tuyển dụng, pháp lý và kiểm duyệt tự động.' },
   { id: 'fc-d5', module: 'D', front: 'Phân biệt Direct vs Indirect Prompt Injection và nguyên tắc phòng thủ cốt lõi?', back: 'Direct: người dùng gõ thẳng lệnh bẻ khóa vào ô chat. Indirect: lệnh độc giấu trong tài liệu/PDF/web mà RAG/Agent đọc vào. Phòng thủ: không nhét bí mật trong prompt, áp dụng Least Privilege cho tool, Guardrails và buộc con người duyệt hành động nhạy cảm.' },
-  { id: 'fc-d6', module: 'D', front: 'DP-SGD (Differential Privacy) bảo vệ dữ liệu huấn luyện như thế nào?', back: 'Cắt ngưỡng độ lớn gradient từng mẫu (gradient clipping) và cộng nhiễu ngẫu nhiên có kiểm soát vào gradient tổng hợp để mô hình không thể ghi nhớ hay làm rò rỉ dữ liệu của một cá nhân cụ thể.' }
+  { id: 'fc-d6', module: 'D', front: 'DP-SGD (Differential Privacy) bảo vệ dữ liệu huấn luyện như thế nào?', back: 'Cắt ngưỡng độ lớn gradient từng mẫu (gradient clipping) và cộng nhiễu ngẫu nhiên có kiểm soát vào gradient tổng hợp để mô hình không thể ghi nhớ hay làm rò rỉ dữ liệu của một cá nhân cụ thể.' },
+  { id: 'fc-d7', module: 'D', front: 'Lớp kiểm chứng chéo (Verifier) và quyền được biết (Right to be Informed) dùng khi nào?', back: 'Verifier tách riêng bước kiểm chứng nguồn/luật an toàn trước khi trả kết quả LLM ở lĩnh vực rủi ro cao (y tế, tài chính). Right to be Informed yêu cầu thông báo rõ cho người dùng biết họ đang tương tác với AI.' },
+  { id: 'fc-d8', module: 'D', front: 'Cách quản trị rủi ro "Shadow AI" (nhân viên tự dùng AI miễn phí ngoài công ty cho tài liệu mật)?', back: 'Không chỉ cấm suông: kết hợp chính sách phân loại dữ liệu + đào tạo nhận thức bảo mật + cung cấp công cụ AI nội bộ/enterprise an toàn (không dùng dữ liệu công ty để huấn luyện lại).' }
 ];
