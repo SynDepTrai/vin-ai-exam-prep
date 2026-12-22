@@ -1,96 +1,68 @@
 window.EXAM_DATA = window.EXAM_DATA || {};
 
-// 29 video bài giảng tiếng Việt 100% từ giảng viên đại học & kỹ sư người thật giảng trực tiếp
+// 28 video bài giảng tiếng Việt NGẮN GỌN (7–27 phút/bài, tổng ~8 giờ 50 phút) từ giảng viên & kỹ sư người thật
 window.EXAM_DATA.VIDEOS = [
-  // ==================== MODULE A: MA TRẬN & XÁC SUẤT (14 VIDEO) ====================
+  // ==================== MODULE A: MA TRẬN & XÁC SUẤT (8 VIDEO · ~2g 27p) ====================
   {
-    id: 'kq7eoonfCzc',
+    id: 'uLVYqucHrrc',
     module: 'A',
     tag: 'Tính toán Ma trận',
-    teacher: 'Thầy Nguyễn Văn Thùy (Toán Bách Khoa)',
-    title: 'Bài 2: Định thức – Lý thuyết & Bài tập vận dụng'
+    duration: '26:08',
+    seconds: 1568,
+    teacher: 'Thầy Lê Quang Dũng (ĐH Bách Khoa TP.HCM)',
+    title: 'Đại số tuyến tính – Các phép toán trên ma trận (Nhân ma trận, chuyển vị)'
   },
   {
-    id: 'AZtNdi6gQ1g',
+    id: 'V9JmAaJJS_0',
     module: 'A',
     tag: 'Tính toán Ma trận',
-    teacher: 'Thầy Lam Trường (MAPUNI)',
-    title: 'Đại số tuyến tính – Định thức ma trận'
-  },
-  {
-    id: 'U5lMgC9shu8',
-    module: 'A',
-    tag: 'Tính toán Ma trận',
-    teacher: 'Thầy Lê Văn',
-    title: 'Đại số tuyến tính – Bài tập định thức + Hạng của ma trận'
-  },
-  {
-    id: 'U5upyZVGwiM',
-    module: 'A',
-    tag: 'Tính toán Ma trận',
+    duration: '19:44',
+    seconds: 1184,
     teacher: 'Thầy Nguyễn Trần Đăng Khoa',
-    title: 'Đại số tuyến tính – Giá trị riêng, vectơ riêng (Siêu dễ hiểu)'
+    title: 'Đại số tuyến tính: Định thức của ma trận (Dễ hiểu nhất)'
   },
   {
-    id: 'iyRCRb-pLy4',
+    id: 'KH8cP3u1e1I',
     module: 'A',
     tag: 'Tính toán Ma trận',
-    teacher: 'Cô Giang Lê',
-    title: 'Chương 4, Bài 3: Giá trị riêng, véc tơ riêng'
-  },
-  {
-    id: 'Osk96sOPwm8',
-    module: 'A',
-    tag: 'Tính toán Ma trận',
+    duration: '17:07',
+    seconds: 1027,
     teacher: 'Eureka! Uni (giáo trình TS. Bùi Xuân Diệu, HUST)',
-    title: 'Đại số 1.2: Định thức và các tính chất của định thức'
+    title: 'Đại số 1.3: Ma trận nghịch đảo – Định nghĩa, công thức & tính chất'
   },
   {
     id: 'CHU7q7shskk',
     module: 'A',
     tag: 'Tính toán Ma trận',
+    duration: '17:57',
+    seconds: 1077,
     teacher: 'Eureka! Uni (giáo trình TS. Bùi Xuân Diệu, HUST)',
     title: 'Đại số 1.4: Hạng của ma trận – Tìm & biện luận hạng'
   },
   {
-    id: 'fk_x44A7MOw',
+    id: 'U5upyZVGwiM',
     module: 'A',
     tag: 'Tính toán Ma trận',
-    teacher: 'Eureka! Uni (giáo trình TS. Bùi Xuân Diệu, HUST)',
-    title: 'Đại số 2.2: Hệ véc-tơ độc lập, phụ thuộc tuyến tính'
+    duration: '16:05',
+    seconds: 965,
+    teacher: 'Thầy Nguyễn Trần Đăng Khoa',
+    title: 'Đại số tuyến tính – Giá trị riêng, vectơ riêng (Siêu dễ hiểu)'
   },
   {
-    id: 'CdHOf3ttrgo',
+    id: 'uZqAT726guE',
     module: 'A',
     tag: 'Xác suất cho AI',
-    teacher: 'Thầy Nguyễn Văn Thùy',
-    title: 'Xác suất có điều kiện & Công thức nhân (Lý thuyết & Ví dụ)'
-  },
-  {
-    id: '7zsS45FOg_I',
-    module: 'A',
-    tag: 'Xác suất cho AI',
-    teacher: 'Thầy Lê Quang Dũng (ĐH Bách Khoa TP.HCM)',
-    title: 'Xác suất thống kê HCMUT – Bài 1: Các kỹ năng cơ bản'
-  },
-  {
-    id: '-JIySxT_45U',
-    module: 'A',
-    tag: 'Xác suất cho AI',
-    teacher: 'Thầy Lê Quang Dũng (ĐH Bách Khoa TP.HCM)',
-    title: 'XSTK BKHCM – Công thức xác suất đầy đủ & Công thức Bayes'
-  },
-  {
-    id: 'hVU5Mw19V_c',
-    module: 'A',
-    tag: 'Xác suất cho AI',
-    teacher: 'Thầy Nguyễn Thành Nam',
-    title: 'XSTK0106 – Công thức Xác suất Đầy đủ và Công thức Bayes'
+    duration: '09:20',
+    seconds: 560,
+    teacher: 'Eureka! Uni',
+    title: 'XSTK 1.4.1: Xác suất có điều kiện & Công thức nhân cơ bản'
   },
   {
     id: 'BGrx2DXI3kw',
     module: 'A',
     tag: 'Xác suất cho AI',
+    duration: '13:51',
+    seconds: 831,
     teacher: 'Eureka! Uni',
     title: 'XSTK 1.5.1: Công thức Xác suất Đầy đủ & Công thức Bayes'
   },
@@ -98,73 +70,66 @@ window.EXAM_DATA.VIDEOS = [
     id: 'i8ne95o3SBU',
     module: 'A',
     tag: 'Xác suất cho AI',
+    duration: '26:51',
+    seconds: 1611,
     teacher: 'Thầy Nguyễn Thành Nam',
     title: 'XSTK0204 – Phân phối Nhị thức và Phân phối Poisson'
   },
 
-  // ==================== MODULE B: NUMPY, PANDAS & QUY TRÌNH DỮ LIỆU AI (8 VIDEO) ====================
+  // ==================== MODULE B: NUMPY, PANDAS & TIỀN XỬ LÝ AI (5 VIDEO · ~1g 14p) ====================
   {
     id: 'P0ope9UjdfM',
     module: 'B',
     tag: 'NumPy',
+    duration: '07:45',
+    seconds: 465,
     teacher: 'Giảng viên AI VIET NAM',
     title: 'Giới thiệu nhanh về NumPy'
-  },
-  {
-    id: '1eSmR2EJjYM',
-    module: 'B',
-    tag: 'NumPy',
-    teacher: 'CodeXplore',
-    title: 'Hướng dẫn thành thạo NumPy từ A-Z (Slicing, Reshape, Broadcasting)'
-  },
-  {
-    id: 'Kwd7tzd7p3E',
-    module: 'B',
-    tag: 'NumPy',
-    teacher: 'Thầy Đỗ Phúc Hảo (ĐH Duy Tân)',
-    title: '[DS] NumPy cơ bản: Bản chất Broadcasting'
-  },
-  {
-    id: 'oykpEGJrf20',
-    module: 'B',
-    tag: 'NumPy',
-    teacher: 'HowKteam',
-    title: '[Lập trình ML cơ bản] Bài 2: Ma trận và vector với NumPy'
   },
   {
     id: 'lnKG3E_ag6I',
     module: 'B',
     tag: 'NumPy',
+    duration: '15:35',
+    seconds: 935,
     teacher: 'Gà Lại Lập Trình',
     title: 'Bài 39: NumPy array & Bài tập vận dụng xử lý mảng đa chiều'
   },
   {
-    id: 'PggwHBi25Ug',
+    id: 'Kwd7tzd7p3E',
     module: 'B',
-    tag: 'NumPy & Pandas',
-    teacher: 'Keith Lê',
-    title: 'Sử dụng thư viện Pandas và NumPy trong Python'
+    tag: 'NumPy',
+    duration: '21:34',
+    seconds: 1294,
+    teacher: 'Thầy Đỗ Phúc Hảo (ĐH Duy Tân)',
+    title: '[DS] NumPy cơ bản: Bản chất Broadcasting'
   },
   {
-    id: 'oZ3pT9vA6pA',
+    id: 'ndHljCKZi-Y',
     module: 'B',
     tag: 'Pandas',
-    teacher: 'Anh Thắng (Mì AI)',
-    title: '[Mì Python] Bài 6: Python với Pandas'
+    duration: '12:28',
+    seconds: 748,
+    teacher: 'Thầy Đỗ Phúc Hảo (ĐH Duy Tân)',
+    title: '[DS] Học Pandas cơ bản (Series, DataFrame & API cốt lõi)'
   },
   {
-    id: 'iVhzbMjAmwM',
+    id: 'tVMyB7rIP-k',
     module: 'B',
-    tag: 'Quy trình ML',
-    teacher: 'Anh Thắng (Mì AI)',
-    title: 'Hướng dẫn chi tiết cách tiếp cận, giải quyết bài toán Machine Learning'
+    tag: 'Tiền xử lý dữ liệu',
+    duration: '16:22',
+    seconds: 982,
+    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
+    title: 'Tự học Machine Learning 2.1: Tiền xử lý dữ liệu'
   },
 
-  // ==================== MODULE C: THUẬT TOÁN ML CƠ BẢN & RAG (12 VIDEO) ====================
+  // ==================== MODULE C: THUẬT TOÁN ML CƠ BẢN & RAG (14 VIDEO · ~4g 52p) ====================
   {
     id: 'jc1wo_8VA1w',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
+    duration: '22:33',
+    seconds: 1353,
     teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
     title: 'Tự học Machine Learning 1.1: Các khái niệm cơ bản'
   },
@@ -172,85 +137,127 @@ window.EXAM_DATA.VIDEOS = [
     id: 'mzBR0hbN2Uk',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
+    duration: '18:39',
+    seconds: 1119,
     teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
     title: 'Tự học Machine Learning 1.3: Overfitting và Khả năng tổng quát hóa'
   },
   {
-    id: 'JQ5p4RCJ--I',
+    id: '3dC-_GAs2zI',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
-    teacher: 'Giảng viên AI VIET NAM',
-    title: 'Giải thuật Linear Regression'
+    duration: '20:26',
+    seconds: 1226,
+    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
+    title: 'Tự học Machine Learning 3.1: Hồi quy tuyến tính (Linear Regression)'
   },
   {
     id: '6WpU1hsCknk',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
+    duration: '13:17',
+    seconds: 797,
     teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
     title: 'Tự học Machine Learning 3.4: Hồi quy LASSO (Regularization)'
   },
   {
-    id: 'vykd_CdGOPI',
+    id: 'PVM7P6qXz-4',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
-    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
-    title: 'Tự học Machine Learning 4: Phân cụm với K-means'
+    duration: '26:15',
+    seconds: 1575,
+    teacher: 'Giảng viên OVNE – Giáo Dục Việt',
+    title: 'Máy Học Ứng Dụng 23: Hồi quy Logistic (Logistic Regression & Sigmoid)'
   },
   {
-    id: 'gHavNvEZyf4',
+    id: 'BGkvX4xqz68',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
-    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
-    title: 'Tự học Machine Learning 6: Học dựa trên láng giềng (KNN)'
+    duration: '22:53',
+    seconds: 1373,
+    teacher: 'Giảng viên OVNE – Giáo Dục Việt',
+    title: 'Máy Học Ứng Dụng 9: Thuật toán K-Nearest Neighbor (KNN)'
   },
   {
-    id: 'BmoNAptI1nI',
+    id: '6CmFsdDpwr0',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
-    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
-    title: 'Tự học Machine Learning 7.2: Rừng ngẫu nhiên (Random Forest)'
+    duration: '23:10',
+    seconds: 1390,
+    teacher: 'Giảng viên OVNE – Giáo Dục Việt',
+    title: 'Máy Học Ứng Dụng 4: Mô hình Cây Quyết Định (Decision Tree)'
   },
   {
-    id: 'plSN3tCNllo',
+    id: '1Mp04J6o_qc',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
-    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
-    title: 'Tự học Machine Learning 8.1: Phân loại bằng SVM'
+    duration: '14:59',
+    seconds: 899,
+    teacher: 'Giảng viên OVNE – Giáo Dục Việt',
+    title: 'Máy Học Ứng Dụng 16: Giải thuật Rừng Ngẫu Nhiên (Random Forest)'
   },
   {
-    id: 'qQHdOwRjHCE',
+    id: 'RnapcMi9lqA',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
-    teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
-    title: 'Tự học Machine Learning 11.1: Mô hình xác suất'
+    duration: '21:30',
+    seconds: 1290,
+    teacher: 'Giảng viên OVNE – Giáo Dục Việt',
+    title: 'Máy Học Ứng Dụng 24: Support Vector Machine (SVM) – Linear SVC'
   },
   {
     id: 'siNwrMIrbec',
     module: 'C',
     tag: 'Thuật toán ML cơ bản',
+    duration: '26:40',
+    seconds: 1600,
     teacher: 'PGS.TS Thân Quang Khoát (ĐH Bách Khoa HN)',
     title: 'Tự học Machine Learning 11.4: Naive Bayes cho phân loại'
   },
   {
-    id: '59XV4o8hOBk',
+    id: 'fx-pAwYf4qQ',
     module: 'C',
-    tag: 'Tổng ôn ML',
-    teacher: 'TS. Nguyễn Hoàng Việt (Việt Nguyễn AI)',
-    title: 'Tổng hợp tất cả các thuật toán Machine Learning (Bản 2025)'
+    tag: 'Thuật toán ML cơ bản',
+    duration: '27:01',
+    seconds: 1621,
+    teacher: 'Anh Thắng (Mì AI)',
+    title: 'Phân cụm với K-Means (chọn K bằng Elbow & Silhouette)'
   },
   {
-    id: 'kADBUMDCJkM',
+    id: 'lpo61ru6kjY',
+    module: 'C',
+    tag: 'Đánh giá mô hình',
+    duration: '22:23',
+    seconds: 1343,
+    teacher: 'TS. Nguyễn Hoàng Việt (Việt Nguyễn AI)',
+    title: 'Phân biệt Recall & Precision, ứng dụng thực tế'
+  },
+  {
+    id: 'NQOYXmZxqvI',
     module: 'C',
     tag: 'RAG / LLM',
+    duration: '25:19',
+    seconds: 1519,
+    teacher: 'TS. Nguyễn Hoàng Việt (Việt Nguyễn AI)',
+    title: 'Tất tần tật về RAG cơ bản trong 20 phút'
+  },
+  {
+    id: 'wYgYY1Nh0k0',
+    module: 'C',
+    tag: 'RAG / LLM',
+    duration: '07:09',
+    seconds: 429,
     teacher: 'Anh Thắng (Mì AI)',
-    title: 'Chi tiết về RAG, thực hành triển khai "code chay" Python'
+    title: 'Các phương pháp Chunking trong RAG'
   },
 
-  // ==================== MODULE D: BẢO MẬT LLM (1 VIDEO) ====================
+  // ==================== MODULE D: BẢO MẬT LLM (1 VIDEO · 17p) ====================
   {
     id: 'H5Lsrl0lEAY',
     module: 'D',
     tag: 'Bảo mật LLM',
+    duration: '16:52',
+    seconds: 1012,
     teacher: 'Anh Thắng (Mì AI)',
     title: 'Tìm hiểu về Prompt Injection và sự nguy hiểm với LLM'
   }

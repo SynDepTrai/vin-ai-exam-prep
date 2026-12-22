@@ -48,6 +48,9 @@
       Object.keys(parsed.caseDrafts).forEach((id) => {
         if (!CASES_BY_ID[id]) delete parsed.caseDrafts[id];
       });
+      Object.keys(parsed.watchedVideos).forEach((id) => {
+        if (!VIDEOS_BY_ID[id]) delete parsed.watchedVideos[id];
+      });
       if (parsed.activeExam) {
         const badMcq = (parsed.activeExam.mcqIds || []).some((id) => !QUESTIONS_BY_ID[id]);
         const badCase = (parsed.activeExam.caseIds || []).some((id) => !CASES_BY_ID[id]);
@@ -452,12 +455,21 @@
     // Module Rail
     const rail = document.getElementById('study-module-list');
     rail.innerHTML = MODULES.map((m) => {
-      const fcAll = DATA.FLASHCARDS.filter((f) => f.module === m.id);
-      const fcMastered = fcAll.filter((f) => state.masteredCards[f.id]).length;
+      let countBadge = '';
+      if (ui.studyMode === 'videos') {
+        const vList = VIDEOS.filter((v) => v.module === m.id);
+        const vMin = Math.round(vList.reduce((sum, v) => sum + (v.seconds || 0), 0) / 60);
+        const vDur = vMin >= 60 ? `${Math.floor(vMin / 60)}g${String(vMin % 60).padStart(2, '0')}p` : `${vMin}p`;
+        countBadge = `${vList.length} (${vDur})`;
+      } else {
+        const fcAll = DATA.FLASHCARDS.filter((f) => f.module === m.id);
+        const fcMastered = fcAll.filter((f) => state.masteredCards[f.id]).length;
+        countBadge = `${fcMastered}/${fcAll.length}`;
+      }
       return `
         <button class="rail-item ${ui.studyModule === m.id ? 'is-active' : ''}" data-study-mod="${m.id}">
           <span class="rail-item-left"><span class="mod-dot ${modClass(m.id)}"></span><span>${escapeHtml(m.code)}: ${escapeHtml(m.shortTitle)}</span></span>
-          <span class="rail-count mono">${fcMastered}/${fcAll.length}</span>
+          <span class="rail-count mono">${countBadge}</span>
         </button>
       `;
     }).join('');
@@ -503,6 +515,14 @@
     }
   }
 
+  function formatDurationHours(totalSeconds) {
+    const totalMin = Math.round(totalSeconds / 60);
+    if (totalMin < 60) return `${totalMin} phút`;
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return m === 0 ? `${h} giờ` : `${h} giờ ${m} phút`;
+  }
+
   function renderLecturerVideos() {
     const mod = MODULES_BY_ID[ui.studyModule];
     const badge = document.getElementById('video-module-badge');
@@ -517,7 +537,7 @@
     if (ui.videoShowAll) {
       badge.textContent = 'Cả 4 Module';
       badge.className = 'module-tag';
-      heading.textContent = `Tất cả ${VIDEOS.length} bài giảng từ giảng viên đại học`;
+      heading.textContent = `Tất cả ${VIDEOS.length} bài giảng ngắn gọn (7–27 phút/bài)`;
     } else {
       badge.textContent = mod.code;
       badge.className = `module-tag ${modClass(mod.id)}`;
@@ -538,7 +558,7 @@
         <div class="video-player-bar">
           <div class="video-player-meta">
             <strong>${escapeHtml(activeVid.title)}</strong>
-            <span>${escapeHtml(activeVid.teacher)}</span>
+            <span>${escapeHtml(activeVid.teacher)}${activeVid.duration ? ` • Thời lượng ${escapeHtml(activeVid.duration)}` : ''}</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <a class="btn btn-secondary btn-sm" href="${ytUrl}" target="_blank" rel="noopener noreferrer">Mở trên YouTube</a>
@@ -557,10 +577,12 @@
 
     const listEl = document.getElementById('video-list');
     const watchedCount = list.filter((v) => state.watchedVideos[v.id]).length;
+    const totalSecs = list.reduce((sum, v) => sum + (v.seconds || 0), 0);
+    const fastSecs = Math.round(totalSecs / 1.5);
     const summaryHtml = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem; color:var(--ink-secondary); flex-wrap:wrap; gap:8px;">
-        <span>Đã đánh dấu xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài giảng</span>
-        <a class="link-btn" href="https://www.youtube.com/@thanquangkhoat4070/videos" target="_blank" rel="noopener noreferrer">Xem trọn bộ kênh PGS.TS Thân Quang Khoát (HUST)</a>
+        <span>Đã xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài • Tổng thời lượng: <strong class="mono">${formatDurationHours(totalSecs)}</strong> (tốc độ 1.5x ≈ <strong class="mono">${formatDurationHours(fastSecs)}</strong>)</span>
+        <a class="link-btn" href="https://www.youtube.com/@thanquangkhoat4070/videos" target="_blank" rel="noopener noreferrer">Kênh PGS.TS Thân Quang Khoát (HUST)</a>
       </div>
     `;
 
@@ -578,6 +600,7 @@
             <div class="video-top-pills">
               <span class="pill pill-${mc}">Module ${v.module}</span>
               <span class="pill">${escapeHtml(v.tag)}</span>
+              ${v.duration ? `<span class="pill pill-dur mono">${escapeHtml(v.duration)}</span>` : ''}
             </div>
             <div class="video-title">${escapeHtml(v.title)}</div>
             <div class="video-teacher">${escapeHtml(v.teacher)}</div>

@@ -849,8 +849,10 @@ select:focus-visible {
 }
 
 .rail-count {
-  font-size: 0.77rem;
+  font-size: 0.75rem;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .topic-filter-wrap {
@@ -1211,6 +1213,13 @@ select:focus-visible {
 
 .video-actions a {
   text-decoration: none;
+}
+
+.pill-dur {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--rule);
+  font-weight: 600;
 }
 
 @media (max-width: 720px) {
