@@ -265,24 +265,34 @@
 
   // ==================== NAVIGATION ====================
   function navigate(viewName) {
-    if (viewName !== 'study' && ui.activeVideoId) {
+    const isVideosNav = viewName === 'videos';
+    const targetView = isVideosNav ? 'study' : viewName;
+    if (isVideosNav) {
+      ui.studyMode = 'videos';
+    } else if (viewName === 'study' && ui.studyMode === 'videos') {
+      ui.studyMode = 'notes';
+    }
+
+    if (targetView !== 'study' && ui.activeVideoId) {
       ui.activeVideoId = null;
       const shell = document.getElementById('video-player-shell');
       if (shell) { shell.hidden = true; shell.innerHTML = ''; }
     }
-    ui.view = viewName;
+
+    ui.view = targetView;
     document.querySelectorAll('.view').forEach((v) => {
-      v.classList.toggle('is-active', v.id === `view-${viewName}`);
+      v.classList.toggle('is-active', v.id === `view-${targetView}`);
     });
+    const activeTabKey = (targetView === 'study' && ui.studyMode === 'videos') ? 'videos' : targetView;
     document.querySelectorAll('.nav-tab').forEach((tab) => {
-      tab.classList.toggle('is-active', tab.dataset.nav === viewName);
+      tab.classList.toggle('is-active', tab.dataset.nav === activeTabKey);
     });
 
-    if (viewName === 'overview') renderOverview();
-    if (viewName === 'study') renderStudy();
-    if (viewName === 'practice') renderPractice();
-    if (viewName === 'cases') renderCases();
-    if (viewName === 'exam') renderExam();
+    if (targetView === 'overview') renderOverview();
+    if (targetView === 'study') renderStudy();
+    if (targetView === 'practice') renderPractice();
+    if (targetView === 'cases') renderCases();
+    if (targetView === 'exam') renderExam();
 
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -466,6 +476,12 @@
     document.querySelectorAll('#study-mode-tabs [data-study-mode]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.studyMode === ui.studyMode);
     });
+    if (ui.view === 'study') {
+      const activeTabKey = ui.studyMode === 'videos' ? 'videos' : 'study';
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.classList.toggle('is-active', tab.dataset.nav === activeTabKey);
+      });
+    }
 
     document.getElementById('study-notes-pane').classList.toggle('is-active', ui.studyMode === 'notes');
     document.getElementById('study-videos-pane').classList.toggle('is-active', ui.studyMode === 'videos');
@@ -1979,9 +1995,8 @@
     });
     document.getElementById('quick-videos').addEventListener('click', () => {
       ui.studyModule = 'C';
-      ui.studyMode = 'videos';
       ui.videoShowAll = false;
-      navigate('study');
+      navigate('videos');
     });
     document.getElementById('quick-labs').addEventListener('click', () => {
       ui.studyMode = 'labs';
