@@ -42,7 +42,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd1-t1', text: 'Ôn Xác suất Bayes, Confusion Matrix (Precision/Recall/F1/PR-AUC), Focal Loss và A/B testing mô hình AI' },
       { id: 'd1-t2', text: 'Ôn Toán cao cấp & Ma trận cho AI: nhân ma trận, định thức, hạng, trị riêng, SVD, chuẩn L1/L2, đạo hàm riêng, Chain Rule, PDF và Hessian' },
-      { id: 'd1-t3', text: 'Luyện trọn bộ 32 câu Module A và dùng Lab Ma trận 2×2 + Confusion Matrix để nắm chắc bản chất' }
+      { id: 'd1-t3', text: 'Luyện trọn bộ 44 câu Module A (gồm 18 câu Tính toán Ma trận + 13 câu Xác suất) và dùng Lab Ma trận 2×2 + Confusion Matrix' }
     ]
   },
   {
@@ -60,7 +60,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd3-t1', text: 'Nắm bảng so sánh các thuật toán ML (Linear/Logistic/Softmax, KNN, Naive Bayes, SVM, RF/XGBoost, K-Means, MLP) và Regularization L1/L2' },
       { id: 'd3-t2', text: 'Ôn Recommender Systems, Transformer, Prompting vs RAG vs Fine-tuning, PEFT/QLoRA, RAG Triad và Model Serving (KV-Cache/TTFT)' },
-      { id: 'd3-t3', text: 'Luyện trọn bộ 28 câu Module C và lật hết flashcard nhóm C' }
+      { id: 'd3-t3', text: 'Luyện trọn bộ 35 câu Module C (trọng tâm 14 câu Thuật toán ML cơ bản + LLM/RAG/Product) và lật hết flashcard nhóm C' }
     ]
   },
   {
@@ -86,11 +86,13 @@ window.EXAM_DATA.SPRINT_PLAN = [
 window.EXAM_DATA.STUDY_NOTES = {
   A: [
     {
-      title: 'Xác suất điều kiện & Định lý Bayes',
+      title: 'Xác suất điều kiện, Định lý Bayes, Phân phối & Entropy',
       points: [
-        'Công thức Bayes: P(A|B) = [P(B|A) × P(A)] / P(B), với P(B) = P(B|A)P(A) + P(B|¬A)P(¬A).',
-        'Bẫy tỷ lệ nền (Base Rate Fallacy): Khi bệnh hiếm (VD: 1% dân số mắc) và xét nghiệm chính xác 95%, xác suất thực sự mắc bệnh khi ra dương tính thường thấp hơn rất nhiều so với 95% (chỉ khoảng 16%).',
-        'Độc lập thống kê: A và B độc lập khi và chỉ khi P(A ∩ B) = P(A) × P(B), tương đương P(A|B) = P(A). Độc lập khác hoàn toàn với xung khắc (mutually exclusive: P(A ∩ B) = 0).'
+        'Công thức Bayes: `P(A|B) = [P(B|A) × P(A)] / P(B)`, với xác suất toàn phần `P(B) = P(B|A)P(A) + P(B|¬A)P(¬A)`.',
+        'Bẫy tỷ lệ nền (Base Rate Fallacy): Khi bệnh hiếm (VD: 1% dân số mắc) và xét nghiệm chính xác 95%, xác suất thực sự mắc bệnh khi ra dương tính thường thấp hơn rất nhiều so với 95%.',
+        'Độc lập thống kê: A và B độc lập khi `P(A ∩ B) = P(A) × P(B)`, khác xung khắc (`P(A ∩ B) = 0`). Phân phối Nhị thức `Bin(n, p)`: `P(X = k) = C(n, k) · p^k · (1 - p)^(n - k)`.',
+        'Kỳ vọng & Phương sai rời rạc: `E[X] = ∑ x · P(x)` và `Var(X) = E[X²] - (E[X])²`. Trong Naive Bayes, dùng **Laplace Smoothing (+1)** để tránh một từ chưa từng gặp làm tích xác suất về đúng 0.',
+        'Entropy (Lý thuyết thông tin / Decision Tree): `H = -∑ pᵢ log₂(pᵢ)` đạt cực đại `1.0 bit` khi 2 lớp cân bằng 50/50 và bằng `0` khi nút thuần khiết 100%.'
       ]
     },
     {
@@ -172,13 +174,13 @@ window.EXAM_DATA.STUDY_NOTES = {
   ],
   C: [
     {
-      title: 'Bản đồ nhanh các thuật toán Machine Learning',
+      title: 'Bản đồ nhanh & Công thức các thuật toán Machine Learning cơ bản',
       points: [
-        'Linear Regression (Hồi quy, liên tục) | Logistic Regression (Phân loại nhị phân, hàm Sigmoid) | Softmax Regression (Phân loại đa lớp).',
-        'KNN: Học lười (lazy learning), dự đoán chậm O(n) khi dữ liệu lớn, BẮT BUỘC chuẩn hóa đặc trưng vì dùng khoảng cách.',
-        'Naive Bayes: Giả định các đặc trưng độc lập có điều kiện theo nhãn; chạy rất nhanh, làm baseline tốt cho phân loại văn bản/spam.',
-        'Decision Tree: Dễ giải thích, không cần scale dữ liệu, nhưng rất dễ Overfitting → dùng Random Forest (Bagging: giảm Variance) hoặc XGBoost/LightGBM (Boosting: giảm Bias, rất mạnh cho dữ liệu bảng).',
-        'SVM: Tìm siêu phẳng tối đa hóa lề (margin); Kernel trick xử lý dữ liệu phi tuyến; cần chuẩn hóa dữ liệu. K-Means (Unsupervised): nhạy với ngoại lai, cần chọn trước K và chuẩn hóa dữ liệu.'
+        '**Linear Regression** (Hồi quy liên tục): `MAE = (1/n)∑|y - ŷ|`, `MSE = (1/n)∑(y - ŷ)²` (phạt ngoại lai mạnh hơn MAE). **Logistic Regression**: `P(y=1|x) = σ(wx + b)` — nâng ngưỡng phân loại từ `0.5` lên `0.8` thường làm **Precision tăng, Recall giảm**. **Softmax Regression** cho phân loại đa lớp.',
+        '**KNN:** Học lười (lazy learning), phân loại theo đa số `K` láng giềng gần nhất (Euclid/Manhattan), BẮT BUỘC chuẩn hóa đặc trưng. `K = 1` quá nhỏ → dễ Overfitting (nhạy nhiễu); `K` quá lớn → Underfitting.',
+        '**Naive Bayes:** Giả định đặc trưng độc lập có điều kiện theo nhãn; chạy rất nhanh, kết hợp **Laplace Smoothing (+1)** tránh lỗi xác suất 0, làm baseline mạnh cho văn bản/spam.',
+        '**Decision Tree, Random Forest & XGBoost:** Không cần scale dữ liệu. Cây CART chia nhánh theo độ vẩn đục **Gini = 1 - ∑ pᵢ²** (hoặc Entropy). Random Forest (Bagging) giảm Variance; XGBoost/LightGBM (Boosting) giảm Bias, rất mạnh cho dữ liệu bảng.',
+        '**SVM & K-Means & Cross-Validation:** SVM tối đa hóa lề (margin), tham số phạt **`C` càng lớn → lề càng hẹp → dễ Overfitting**; Kernel RBF xử lý phi tuyến; cần scale dữ liệu. K-Means (Unsupervised) cập nhật tâm cụm bằng trung bình cộng tọa độ từng chiều, phải chọn trước `K`, nhạy với ngoại lai & khởi tạo. **K-Fold CV** (VD 5-Fold trên 1.000 mẫu): mỗi lượt train 800, val 200, chạy 5 lần lấy trung bình.'
       ]
     },
     {

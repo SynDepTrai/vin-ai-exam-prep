@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vin AI Thực chiến — Phòng ôn thi 4 Module</title>
-  <meta name="description" content="Hệ thống ôn thi năng lực đầu vào 90 phút 100% trọng tâm AI gồm 92 câu hỏi 4 Module (Toán cao cấp – Ma trận cho AI, Dữ liệu – Hệ thống AI, ML/LLM/RAG – Tư duy sản phẩm AI, Đạo đức – Bảo mật LLM), 8 tình huống AI và thi thử chuẩn SFIA." />
+  <meta name="description" content="Hệ thống ôn thi năng lực đầu vào 90 phút 100% trọng tâm AI gồm 111 câu hỏi 4 Module (Tính toán Ma trận, Xác suất cho AI, Thuật toán ML cơ bản, Dữ liệu/LLM/RAG, Tư duy sản phẩm AI & Đạo đức AI), 8 tình huống và thi thử 90 phút." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,7 +78,7 @@
           </div>
           <h1>Phòng luyện thi AI Thực chiến</h1>
           <p class="lead">
-            Tập trung 100% nội dung chuyên sâu AI: 92 câu trắc nghiệm Toán/Ma trận cho AI, Xử lý dữ liệu &amp; MLOps, ML/LLM/RAG, Tư duy sản phẩm AI &amp; Bảo mật LLM; 38 flashcard, 3 phòng Lab tương tác và 8 đề tình huống AI thực chiến.
+            Tập trung 100% nội dung chuyên sâu AI: 111 câu trắc nghiệm (tăng cường thực tính Ma trận, Xác suất và Thuật toán ML cơ bản cùng LLM/RAG, Tư duy sản phẩm AI &amp; Đạo đức AI), 38 flashcard, 3 phòng Lab tương tác và 8 đề tình huống AI thực chiến.
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" id="hero-start-weak">Luyện ngay Module A</button>
@@ -86,11 +86,12 @@
             <button class="btn btn-ghost" data-nav="cases">Luyện tình huống 7 phút</button>
           </div>
           <div class="quick-tracks">
-            <span class="quick-tracks-label">Lối tắt trọng tâm:</span>
+            <span class="quick-tracks-label">Ôn nhanh đúng trọng tâm:</span>
+            <button class="quick-chip" id="quick-matrix">Tính toán Ma trận (18 câu)</button>
+            <button class="quick-chip" id="quick-prob">Xác suất cho AI (13 câu)</button>
+            <button class="quick-chip" id="quick-ml-basic">Thuật toán ML cơ bản (14 câu)</button>
             <button class="quick-chip" id="quick-vin-sfia">32 câu sát đề Vin SFIA</button>
-            <button class="quick-chip" id="quick-adv-math">23 câu Toán cao cấp &amp; Ma trận</button>
             <button class="quick-chip" id="quick-labs">Lab Ma trận 2×2 &amp; Confusion Matrix</button>
-            <button class="quick-chip" id="quick-vinsoc-case">Tình huống Camera AI đô thị (VinSOC)</button>
           </div>
         </div>
 
@@ -117,7 +118,7 @@
           <dl class="readiness-stats">
             <div>
               <dt>Câu đã làm đúng</dt>
-              <dd class="mono" id="stat-correct">0 / 92</dd>
+              <dd class="mono" id="stat-correct">0 / 111</dd>
             </div>
             <div>
               <dt>Tỷ lệ chính xác</dt>
@@ -470,6 +471,7 @@
   <script src="data/questions-ab.js"></script>
   <script src="data/questions-cd.js"></script>
   <script src="data/questions-vin-sets.js"></script>
+  <script src="data/questions-core-drill.js"></script>
   <script src="data/cases.js"></script>
   <script src="app.js"></script>
 </body>

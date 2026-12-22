@@ -8,7 +8,8 @@
   const ALL_QUESTIONS = [
     ...DATA.QUESTIONS_AB,
     ...DATA.QUESTIONS_CD,
-    ...(DATA.QUESTIONS_VIN || [])
+    ...(DATA.QUESTIONS_VIN || []),
+    ...(DATA.QUESTIONS_CORE || [])
   ];
   const QUESTIONS_BY_ID = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
   const MODULES = DATA.MODULES;
@@ -726,11 +727,19 @@
   }
 
   // ==================== VIEW 3: PRACTICE ====================
-  const ADV_MATH_IDS = new Set([
-    'A04', 'A05', 'A06', 'A07', 'A08', 'A09',
-    'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24', 'A25', 'A26', 'A27', 'A28', 'A29', 'A30',
-    'VA03', 'VA04', 'VA07'
+  const MATRIX_IDS = new Set([
+    'A04', 'A05', 'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24',
+    'VA04', 'VA07', 'M01', 'M02', 'M03', 'M04', 'M05', 'M06'
   ]);
+  const PROB_IDS = new Set([
+    'A01', 'A10', 'A11', 'A28', 'A30', 'VA01', 'VA06',
+    'P01', 'P02', 'P03', 'P04', 'P05', 'P06'
+  ]);
+  const ML_BASIC_IDS = new Set([
+    'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07',
+    'ML01', 'ML02', 'ML03', 'ML04', 'ML05', 'ML06', 'ML07'
+  ]);
+  const CORE_3_IDS = new Set([...MATRIX_IDS, ...PROB_IDS, ...ML_BASIC_IDS]);
 
   function getPracticeList() {
     const ids = ui.practiceOrder.filter((id) => {
@@ -739,8 +748,14 @@
       if (ui.practiceModule !== 'ALL' && q.module !== ui.practiceModule) return false;
       if (ui.practiceTopic === 'VIN_SFIA') {
         if (q.source !== 'vin-sfia') return false;
-      } else if (ui.practiceTopic === 'MATH_ADV') {
-        if (!ADV_MATH_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_3') {
+        if (!CORE_3_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_MATRIX') {
+        if (!MATRIX_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_PROB') {
+        if (!PROB_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_ML') {
+        if (!ML_BASIC_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic !== 'ALL' && q.topic !== ui.practiceTopic) {
         return false;
       }
@@ -789,11 +804,17 @@
       : ALL_QUESTIONS.filter((q) => q.module === ui.practiceModule);
     const uniqueTopics = [...new Set(scopeQs.map((q) => q.topic))];
     const vinCountInScope = scopeQs.filter((q) => q.source === 'vin-sfia').length;
-    const showMathShortcut = ui.practiceModule === 'ALL' || ui.practiceModule === 'A';
+    const matrixCount = scopeQs.filter((q) => MATRIX_IDS.has(q.id)).length;
+    const probCount = scopeQs.filter((q) => PROB_IDS.has(q.id)).length;
+    const mlCount = scopeQs.filter((q) => ML_BASIC_IDS.has(q.id)).length;
+    const core3Count = scopeQs.filter((q) => CORE_3_IDS.has(q.id)).length;
     topicSelect.innerHTML = `
       <option value="ALL">Tất cả chuyên đề (${scopeQs.length})</option>
+      ${ui.practiceModule === 'ALL' ? `<option value="CORE_3">3 mảng cốt lõi: Ma trận + Xác suất + ML (${core3Count} câu)</option>` : ''}
+      ${matrixCount > 0 ? `<option value="CORE_MATRIX">Tính toán Ma trận (${matrixCount} câu)</option>` : ''}
+      ${probCount > 0 ? `<option value="CORE_PROB">Xác suất cho AI (${probCount} câu)</option>` : ''}
+      ${mlCount > 0 ? `<option value="CORE_ML">Thuật toán ML cơ bản (${mlCount} câu)</option>` : ''}
       ${vinCountInScope > 0 ? `<option value="VIN_SFIA">Bộ sát đề VinUni SFIA (${vinCountInScope} câu)</option>` : ''}
-      ${showMathShortcut ? `<option value="MATH_ADV">Toán cao cấp &amp; Ma trận (${ADV_MATH_IDS.size} câu)</option>` : ''}
       ${uniqueTopics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
     `;
     topicSelect.value = ui.practiceTopic;
@@ -1322,7 +1343,7 @@
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="start-mock-vin-btn">Thi đề sát chuẩn VinUni SFIA (90 phút)</button>
-          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 92 câu AI (90 phút)</button>
+          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 111 câu AI (90 phút)</button>
           <button class="btn btn-ghost" data-nav="practice">Quay lại luyện từng câu</button>
         </div>
 
@@ -1798,6 +1819,27 @@
     });
 
     // Overview quick track shortcuts
+    document.getElementById('quick-matrix').addEventListener('click', () => {
+      ui.practiceModule = 'A';
+      ui.practiceTopic = 'CORE_MATRIX';
+      ui.practiceStatus = 'all';
+      ui.practiceIndex = 0;
+      navigate('practice');
+    });
+    document.getElementById('quick-prob').addEventListener('click', () => {
+      ui.practiceModule = 'A';
+      ui.practiceTopic = 'CORE_PROB';
+      ui.practiceStatus = 'all';
+      ui.practiceIndex = 0;
+      navigate('practice');
+    });
+    document.getElementById('quick-ml-basic').addEventListener('click', () => {
+      ui.practiceModule = 'C';
+      ui.practiceTopic = 'CORE_ML';
+      ui.practiceStatus = 'all';
+      ui.practiceIndex = 0;
+      navigate('practice');
+    });
     document.getElementById('quick-vin-sfia').addEventListener('click', () => {
       ui.practiceModule = 'ALL';
       ui.practiceTopic = 'VIN_SFIA';
@@ -1805,21 +1847,9 @@
       ui.practiceIndex = 0;
       navigate('practice');
     });
-    document.getElementById('quick-adv-math').addEventListener('click', () => {
-      ui.practiceModule = 'A';
-      ui.practiceTopic = 'MATH_ADV';
-      ui.practiceStatus = 'all';
-      ui.practiceIndex = 0;
-      navigate('practice');
-    });
     document.getElementById('quick-labs').addEventListener('click', () => {
       ui.studyMode = 'labs';
       navigate('study');
-    });
-    document.getElementById('quick-vinsoc-case').addEventListener('click', () => {
-      ui.caseId = 'CASE07';
-      ui.caseShowModel = false;
-      navigate('cases');
     });
 
     // Study mode sub-tabs
