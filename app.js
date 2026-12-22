@@ -885,6 +885,10 @@
     'ML01', 'ML02', 'ML03', 'ML04', 'ML05', 'ML06', 'ML07',
     'MLA01', 'MLA02', 'MLA03', 'MLA04', 'MLA05', 'MLA06', 'MLA07', 'MLA08'
   ]);
+  const NUMPY_IDS = new Set([
+    'B06', 'B07', 'BA01', 'BA02', 'BA03',
+    'NP01', 'NP02', 'NP03', 'NP04', 'NP05'
+  ]);
   const CORE_3_IDS = new Set([...MATRIX_IDS, ...PROB_IDS, ...ML_BASIC_IDS]);
 
   function getPracticeList() {
@@ -902,6 +906,8 @@
         if (!PROB_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic === 'CORE_ML') {
         if (!ML_BASIC_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_NUMPY') {
+        if (!NUMPY_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic !== 'ALL' && q.topic !== ui.practiceTopic) {
         return false;
       }
@@ -953,12 +959,14 @@
     const matrixCount = scopeQs.filter((q) => MATRIX_IDS.has(q.id)).length;
     const probCount = scopeQs.filter((q) => PROB_IDS.has(q.id)).length;
     const mlCount = scopeQs.filter((q) => ML_BASIC_IDS.has(q.id)).length;
+    const numpyCount = scopeQs.filter((q) => NUMPY_IDS.has(q.id)).length;
     const core3Count = scopeQs.filter((q) => CORE_3_IDS.has(q.id)).length;
     topicSelect.innerHTML = `
       <option value="ALL">Tất cả chuyên đề (${scopeQs.length})</option>
       ${ui.practiceModule === 'ALL' ? `<option value="CORE_3">3 mảng cốt lõi: Ma trận + Xác suất + ML (${core3Count} câu)</option>` : ''}
       ${matrixCount > 0 ? `<option value="CORE_MATRIX">Tính toán Ma trận (${matrixCount} câu)</option>` : ''}
       ${probCount > 0 ? `<option value="CORE_PROB">Xác suất cho AI (${probCount} câu)</option>` : ''}
+      ${numpyCount > 0 ? `<option value="CORE_NUMPY">NumPy cho AI (${numpyCount} câu)</option>` : ''}
       ${mlCount > 0 ? `<option value="CORE_ML">Thuật toán ML cơ bản (${mlCount} câu)</option>` : ''}
       ${vinCountInScope > 0 ? `<option value="VIN_SFIA">Bộ sát đề VinUni SFIA (${vinCountInScope} câu)</option>` : ''}
       ${uniqueTopics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
@@ -1489,7 +1497,7 @@
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="start-mock-vin-btn">Thi đề sát chuẩn VinUni SFIA (90 phút)</button>
-          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 175 câu AI (90 phút)</button>
+          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 180 câu AI (90 phút)</button>
           <button class="btn btn-ghost" data-nav="practice">Quay lại luyện từng câu</button>
         </div>
 

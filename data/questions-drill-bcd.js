@@ -199,6 +199,83 @@ window.EXAM_DATA.QUESTIONS_DRILL_BCD = [
     answer: 0,
     explanation: '`agg` nén mỗi nhóm xuống 1 dòng (làm giảm số dòng bảng); `transform` phát lại (broadcast) giá trị tổng hợp của nhóm ra đúng mọi dòng gốc của nhóm đó — cực tiện cho Feature Engineering.'
   },
+  {
+    id: 'NP01',
+    module: 'B',
+    topic: 'NumPy: Cắt mảng 2D (Slicing)',
+    difficulty: 'Cơ bản',
+    question: 'Đoạn mã NumPy sau in ra kết quả và kích thước (shape) nào?',
+    code: 'a = np.array([[10, 20, 30],\n              [40, 50, 60],\n              [70, 80, 90]])\nsub = a[1:, :2]\nprint(sub.tolist(), sub.shape)',
+    options: [
+      '[[40, 50], [70, 80]] (2, 2)',
+      '[[10, 20], [40, 50]] (2, 2)',
+      '[[40, 50, 60], [70, 80, 90]] (2, 3)',
+      '[[50, 60], [80, 90]] (2, 2)'
+    ],
+    answer: 0,
+    explanation: '`1:` lấy từ hàng chỉ số 1 đến hết (hàng 1 và 2). `:2` lấy từ cột 0 đến trước cột 2 (cột 0 và 1) → `[[40, 50], [70, 80]]`, shape `(2, 2)`.'
+  },
+  {
+    id: 'NP02',
+    module: 'B',
+    topic: 'NumPy: Boolean Masking (Cài đặt ReLU)',
+    difficulty: 'Cơ bản',
+    question: 'Đoạn mã NumPy sau thực hiện thao tác nào và in ra mảng kết quả gì?',
+    code: 'x = np.array([-2, 3, 0, -5, 4])\nx[x < 0] = 0\nprint(x)',
+    options: [
+      '[0 3 0 0 4] — đây chính là hàm kích hoạt ReLU(x) = max(0, x)',
+      '[-2 0 0 -5 0]',
+      '[False True False False True]',
+      'Lỗi TypeError vì không thể gán bằng mảng boolean'
+    ],
+    answer: 0,
+    explanation: 'Boolean indexing `x[x < 0] = 0` chọn mọi phần tử âm và gán thẳng bằng 0 (hoặc dùng `np.maximum(0, x)`), cho ra `[0 3 0 0 4]`.'
+  },
+  {
+    id: 'NP03',
+    module: 'B',
+    topic: 'NumPy: keepdims=True khi chuẩn hóa theo hàng',
+    difficulty: 'Trung bình',
+    question: 'Cho ma trận đặc trưng `X` có `X.shape = (10, 4)` (10 mẫu, 4 đặc trưng). Muốn trừ mỗi hàng cho giá trị trung bình của chính hàng đó (dùng trong LayerNorm / Softmax ổn định số học), biểu thức nào ĐÚNG theo quy tắc Broadcasting?',
+    options: [
+      'X - X.mean(axis=1, keepdims=True)',
+      'X - X.mean(axis=1)',
+      'X - X.mean(axis=0, keepdims=True)',
+      'X - X.mean()'
+    ],
+    answer: 0,
+    explanation: '`X.mean(axis=1)` trả về shape `(10,)`, không cộng/trừ được với `(10, 4)` vì chiều cuối `10 ≠ 4` (ValueError). Thêm `keepdims=True` giữ shape `(10, 1)` nên broadcast hoàn hảo với `(10, 4)`!'
+  },
+  {
+    id: 'NP04',
+    module: 'B',
+    topic: 'NumPy: Ghép mảng vstack vs hstack',
+    difficulty: 'Cơ bản',
+    question: 'Cho hai mảng 2D `a` và `b` đều có `shape = (3, 2)`. Kích thước của `np.vstack([a, b])` và `np.hstack([a, b])` lần lượt là:',
+    options: [
+      '(6, 2) và (3, 4)',
+      '(3, 4) và (6, 2)',
+      '(6, 4) và (3, 2)',
+      '(2, 3, 2) và (3, 2, 2)'
+    ],
+    answer: 0,
+    explanation: '`vstack` (vertical stack = `concatenate(..., axis=0)`) xếp chồng theo chiều dọc (tăng số hàng → `(6, 2)`). `hstack` (horizontal stack = `axis=1`) ghép ngang (tăng số cột → `(3, 4)`).'
+  },
+  {
+    id: 'NP05',
+    module: 'B',
+    topic: 'NumPy: Vectorization vs vòng lặp Python',
+    difficulty: 'Cơ bản',
+    question: 'Tại sao tính tích vô hướng hai vector 10 triệu phần tử bằng NumPy (`np.dot(a, b)`) lại nhanh hơn hàng chục đến hàng trăm lần so với vòng lặp `for` thuần trong Python?',
+    options: [
+      'Vì mảng `ndarray` lưu dữ liệu cùng kiểu liên tiếp trong bộ nhớ và thực thi phép toán bằng mã C/BLAS kết hợp tập lệnh song song SIMD, tránh chi phí kiểm tra kiểu động từng phần tử của Python.',
+      'Vì NumPy tự động bỏ qua 90% phần tử ở giữa để tính gần đúng.',
+      'Vì NumPy luôn chạy trên card đồ họa GPU thay vì CPU.',
+      'Vì Python không hỗ trợ phép nhân số thực trong vòng lặp `for`.'
+    ],
+    answer: 0,
+    explanation: 'List Python chứa con trỏ tới từng object rời rạc và phải kiểm tra kiểu động ở mỗi bước lặp; NumPy dùng vùng nhớ C liên tục + thư viện BLAS/SIMD tối ưu phần cứng (chạy trên CPU, còn muốn chạy GPU dùng PyTorch/CuPy/JAX).'
+  },
 
   // ==================== MODULE C: +8 ML CƠ BẢN + 7 DL/LLM/PRODUCT ====================
   {

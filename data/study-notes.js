@@ -51,7 +51,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd2-t1', text: 'Ôn NumPy (axis, broadcasting), Pandas (loc/iloc, merge, NaN, trùng lặp) và xử lý văn bản NLP (BoW, TF-IDF)' },
       { id: 'd2-t2', text: 'Ôn Scikit-Learn Pipeline chống Data Leakage, One-Hot Encoding, SMOTE, PySpark, Idempotency, Docker và SRE cho LLM API' },
-      { id: 'd2-t3', text: 'Luyện bộ 30 câu Module B (NumPy, Pandas, Leakage, PySpark, MLOps & SRE cho LLM) đạt trên 85%' }
+      { id: 'd2-t3', text: 'Luyện bộ 35 câu Module B (10 câu NumPy, Pandas, Leakage, PySpark, MLOps & SRE cho LLM) đạt trên 85%' }
     ]
   },
   {
@@ -147,9 +147,11 @@ window.EXAM_DATA.STUDY_NOTES = {
     {
       title: 'NumPy & Pandas tiền xử lý dữ liệu cho AI',
       points: [
-        'NumPy `axis=0` tính dọc theo từng cột (nén hàng); `axis=1` tính ngang theo từng hàng (nén cột).',
-        'Broadcasting: Hai chiều tương thích nếu bằng nhau hoặc một trong hai bằng 1 (so khớp từ chiều cuối lên đầu). VD: `(3, 4)` cộng `(4,)` hoặc `(3, 1)` đều hợp lệ — nền tảng tính toán tensor trong ML/DL.',
-        'Pandas `loc` truy cập theo nhãn (inclusive cả 2 đầu), còn `iloc` truy cập theo vị trí nguyên (exclusive đầu cuối). Ghép bảng đặc trưng dùng `pd.merge(..., how="left")`, lọc trùng bản ghi mới nhất bằng `drop_duplicates(subset=[...], keep="last")`.',
+        'NumPy `axis=0` tính dọc theo từng cột (nén hàng); `axis=1` tính ngang theo từng hàng (nén cột). Dùng `np.argmax(probs, axis=1)` để lấy nhãn dự đoán từ đầu ra Softmax.',
+        'Broadcasting & `keepdims=True`: Hai chiều tương thích nếu bằng nhau hoặc một trong hai bằng 1 (so khớp từ chiều cuối lên đầu). VD: chuẩn hóa từng hàng ma trận `(10, 4)` phải viết `X - X.mean(axis=1, keepdims=True)` để giữ shape `(10, 1)`.',
+        'Phép toán & biến đổi mảng ML: `A * B` là nhân từng phần tử (Hadamard), còn `A @ B` / `np.matmul` là nhân ma trận chuẩn; `X.reshape(batch, -1)` tự suy ra chiều trải phẳng; `a[1:, :2]` cắt mảng 2D; Boolean masking `x[x < 0] = 0` (chính là ReLU); `vstack` ghép dọc (`axis=0`) và `hstack` ghép ngang (`axis=1`).',
+        'Vectorization: `ndarray` lưu liên tiếp cùng kiểu dữ liệu trong bộ nhớ C và thực thi bằng BLAS/SIMD nên nhanh hơn vòng lặp `for` thuần của Python hàng chục đến hàng trăm lần.',
+        'Pandas `loc` truy cập theo nhãn (inclusive cả 2 đầu), còn `iloc` truy cập theo vị trí nguyên (exclusive đầu cuối). Ghép bảng đặc trưng dùng `pd.merge(..., how="left")`, tạo feature theo nhóm bằng `groupby(...).transform("mean")`, lọc trùng bản ghi mới nhất bằng `drop_duplicates(subset=[...], keep="last")`.',
         'Xử lý `NaN`: `dropna()` xóa dòng/cột thiếu, `fillna()` điền giá trị (mean/median/mode). Lưu ý: `np.nan == np.nan` trả về `False`, phải kiểm tra bằng `isna()`.'
       ]
     },

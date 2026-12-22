@@ -102,7 +102,49 @@ window.EXAM_DATA.VIDEOS = [
     title: 'XSTK0204 – Phân phối Nhị thức và Phân phối Poisson'
   },
 
-  // ==================== MODULE B: PANDAS & QUY TRÌNH DỮ LIỆU AI (2 VIDEO) ====================
+  // ==================== MODULE B: NUMPY, PANDAS & QUY TRÌNH DỮ LIỆU AI (8 VIDEO) ====================
+  {
+    id: 'P0ope9UjdfM',
+    module: 'B',
+    tag: 'NumPy',
+    teacher: 'Giảng viên AI VIET NAM',
+    title: 'Giới thiệu nhanh về NumPy'
+  },
+  {
+    id: '1eSmR2EJjYM',
+    module: 'B',
+    tag: 'NumPy',
+    teacher: 'CodeXplore',
+    title: 'Hướng dẫn thành thạo NumPy từ A-Z (Slicing, Reshape, Broadcasting)'
+  },
+  {
+    id: 'Kwd7tzd7p3E',
+    module: 'B',
+    tag: 'NumPy',
+    teacher: 'Thầy Đỗ Phúc Hảo (ĐH Duy Tân)',
+    title: '[DS] NumPy cơ bản: Bản chất Broadcasting'
+  },
+  {
+    id: 'oykpEGJrf20',
+    module: 'B',
+    tag: 'NumPy',
+    teacher: 'HowKteam',
+    title: '[Lập trình ML cơ bản] Bài 2: Ma trận và vector với NumPy'
+  },
+  {
+    id: 'lnKG3E_ag6I',
+    module: 'B',
+    tag: 'NumPy',
+    teacher: 'Gà Lại Lập Trình',
+    title: 'Bài 39: NumPy array & Bài tập vận dụng xử lý mảng đa chiều'
+  },
+  {
+    id: 'PggwHBi25Ug',
+    module: 'B',
+    tag: 'NumPy & Pandas',
+    teacher: 'Keith Lê',
+    title: 'Sử dụng thư viện Pandas và NumPy trong Python'
+  },
   {
     id: 'oZ3pT9vA6pA',
     module: 'B',
