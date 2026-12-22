@@ -334,5 +334,88 @@ window.EXAM_DATA.CASES = [
 5. Vận hành bền vững & Quyền của khách hàng:
 • Chạy Shadow Mode + kiểm định Fairness trước khi đưa mô hình mới lên production; thiết lập dashboard theo dõi thiên vị hàng tháng.
 • Xây quy trình minh bạch cho phép khách hàng bị từ chối biết lý do chính và yêu cầu chuyên viên con người rà soát lại hồ sơ.`
+  },
+  {
+    id: 'CASE09',
+    module: 'C',
+    tag: 'Tư duy sản phẩm AI / Nhà máy thông minh (Computer Vision)',
+    title: 'Hệ thống AI thị giác máy tính kiểm tra lỗi ngoại quan linh kiện trên dây chuyền sản xuất',
+    timeLimitSec: 420,
+    prompt: 'Một nhà máy sản xuất linh kiện ô tô điện (tương tự nhà máy thông minh VinFast) kiểm tra 60 sản phẩm/phút trên băng chuyền, trong đó tỷ lệ sản phẩm lỗi (trầy xước, nứt vi mô, thiếu ốc) chỉ chiếm 0.5%. Hiện công nhân kiểm tra bằng mắt dễ mỏi và bỏ sót vào cuối ca đêm. Hãy đề xuất thiết kế sản phẩm AI kiểm tra lỗi ngoại quan (AOI) tự động.',
+    guidedHints: [
+      '1. Bài toán & Điều kiện vật lý (Nhấn mạnh chuẩn hóa ánh sáng, góc camera cố định trước khi nghĩ tới mô hình phức tạp — dữ liệu sạch quyết định 80% thành công)',
+      '2. AI Framing & Xử lý dữ liệu cực hiếm 0.5% (Anomaly Detection chỉ học từ ảnh sản phẩm đạt chuẩn + Segmentation/Detection với Focal Loss, Data Augmentation cho lỗi hiếm)',
+      '3. Metrics & Đánh đổi (Business: tỷ lệ sản phẩm lỗi lọt ra thị trường = Escape Rate, tốc độ dây chuyền; Model: ưu tiên Recall cực cao để không lọt lỗi an toàn, kiểm soát False Reject Rate tránh lãng phí kiểm lại; Guardrail: độ trễ suy luận < 200ms/sản phẩm tại Edge)',
+      '4. UX & Human-in-the-loop (Đẩy sản phẩm nghi lỗi sang nhánh kiểm tra lại kèm bản đồ nhiệt/khung khoanh vùng lỗi cho kỹ sư QC xác nhận 1 chạm → nuôi Data Flywheel)',
+      '5. Triển khai (Chạy Shadow Mode song song với công nhân QC trong 2 tuần để đo Escape Rate và độ ổn định qua cả ca ngày/đêm trước khi bật tự động phân loại)'
+    ],
+    rubric: [
+      { id: 'r1', points: 2, label: 'Đặt đúng bài toán nhà máy: chuẩn hóa môi trường thu ảnh (ánh sáng, góc chụp cố định) và làm rõ tốc độ 60 sp/phút (≤ 1 giây/sp).' },
+      { id: 'r2', points: 2, label: 'Đề xuất hướng AI xử lý lớp lỗi hiếm 0.5% hợp lý: kết hợp Anomaly Detection (học trên ảnh sản phẩm tốt) và Object Detection/Segmentation với Focal Loss + Augmentation.' },
+      { id: 'r3', points: 2, label: 'Nêu đủ Business Metric (Escape Rate — tỷ lệ lỗi lọt, chi phí bảo hành), Model Metric (Recall cực cao cho lỗi an toàn vs False Reject Rate) và Guardrail (độ trễ < 200ms chạy trực tiếp tại Edge GPU/IPC trong nhà máy).' },
+      { id: 'r4', points: 2, label: 'Thiết kế Human-in-the-loop thực tế: băng chuyền tách riêng sản phẩm nghi lỗi kèm ảnh khoanh vùng/heatmap để công nhân QC xác nhận nhanh, gom dữ liệu cải tiến.' },
+      { id: 'r5', points: 2, label: 'Lộ trình triển khai an toàn: chạy Shadow Mode đối chiếu với QC trên 1 dây chuyền thí điểm trước khi nhân rộng, có giám sát drift khi đổi lô vật liệu hoặc đèn chiếu.' }
+    ],
+    modelAnswer: `1. Bài toán & Chuẩn hóa đầu vào:
+• Tốc độ dây chuyền 60 sản phẩm/phút (1 sản phẩm/giây) và công nhân dễ mỏi mắt ca đêm gây bỏ sót lỗi.
+• Bước quan trọng nhất trước khi chọn model: cố định buồng chiếu sáng chuẩn (chống chói, bóng đổ) và vị trí camera công nghiệp — ảnh đầu vào nhất quán giúp mô hình nhẹ vẫn đạt độ chính xác rất cao.
+
+2. AI Framing & Dữ liệu lỗi hiếm (0.5%):
+• Do ảnh lỗi rất hiếm và có thể xuất hiện dạng lỗi mới chưa từng gặp, kết hợp 2 hướng: (a) Anomaly Detection (học phân phối của hàng trăm nghìn ảnh sản phẩm ĐẠT chuẩn để phát hiện mọi bất thường lạ) và (b) Mô hình phát hiện/phân vùng lỗi chuyên biệt (dùng Focal Loss + Data Augmentation cho các lỗi đã biết như thiếu ốc, nứt).
+• Tối ưu mô hình bằng Quantization (FP16/INT8 + TensorRT) triển khai ngay trên máy tính công nghiệp (Edge GPU) tại xưởng để không phụ thuộc mạng internet.
+
+3. Hệ thống chỉ số (Metrics):
+• Business Metric: Giảm tỷ lệ lỗi lọt sang công đoạn sau / khách hàng (Escape Rate), giảm thời gian kiểm tra thủ công/ca.
+• Model Metric: Ưu tiên Recall rất cao (gần 99%+) đối với lỗi ảnh hưởng an toàn; đồng thời kiểm soát tỷ lệ báo lỗi nhầm (False Reject Rate / Overkill) ở mức thấp để không làm tắc bàn kiểm tra lại của QC.
+• Guardrail Metric: Độ trễ suy luận + điều khiển gạt < 200ms/sản phẩm, hoạt động ổn định 24/7.
+
+4. UX & Human-in-the-loop:
+• Sản phẩm đạt độ tin cậy cao → đi thẳng. Sản phẩm nghi lỗi → gạt sang nhánh phụ, màn hình QC tự động phóng to vùng nghi ngờ kèm heatmap/bounding box để kỹ sư xác nhận "Lỗi thật / Báo nhầm" trong 2 giây.
+• Chính phản hồi này tạo thành vòng lặp dữ liệu (Active Learning) cập nhật định kỳ cho mô hình.
+
+5. Triển khai & Kiểm chứng:
+• Giai đoạn 1 (Shadow Mode 2–4 tuần): chạy song song trên 1 dây chuyền thật, so sánh kết quả AI với đội QC kinh nghiệm trên cả lỗi thực tế lẫn mẫu lỗi cài sẵn (golden defect samples).
+• Giám sát Data Drift liên tục (độ sáng đèn lão hóa, bụi ống kính, đổi lô sơn vật liệu) để cảnh báo hiệu chuẩn kịp thời.`
+  },
+  {
+    id: 'CASE10',
+    module: 'D',
+    tag: 'Bảo mật LLM & Tối ưu chi phí / Trợ lý AI nội bộ',
+    title: 'Thiết kế lớp bảo mật (chống Prompt Injection, rò rỉ PII) và kiểm soát chi phí cho Trợ lý AI doanh nghiệp',
+    timeLimitSec: 420,
+    prompt: 'Một tập đoàn 10.000 nhân viên chuẩn bị triển khai Trợ lý AI nội bộ (dùng RAG + AI Agent có quyền tra cứu tài liệu nội bộ, tạo ticket IT và gửi email). Hai lo ngại lớn nhất của Ban lãnh đạo trước khi mở rộng là: (1) Nguy cơ nhân viên vô tình hoặc cố ý làm lộ dữ liệu mật / tấn công Prompt Injection qua file đính kèm, và (2) Chi phí token API tăng mất kiểm soát. Hãy thiết kế kiến trúc kiểm soát an toàn và chi phí cho hệ thống này.',
+    guidedHints: [
+      '1. Phân quyền truy cập tài liệu RAG (Document-level RBAC / ACL: nhân viên phòng nào chỉ được Retriever truy xuất đúng tài liệu người đó có quyền xem — TUYỆT ĐỐI không index chung rồi để LLM tự lọc bằng prompt)',
+      '2. Phòng thủ Direct & Indirect Prompt Injection + Bảo vệ PII (Least Privilege cho Agent tools, bắt buộc người dùng xác nhận trước khi gửi email/tạo hành động ngoại vi, lớp PII redaction nội bộ trước khi gọi API)',
+      '3. Tối ưu & Kiểm soát chi phí token (Model Routing: model nhỏ cho câu hỏi thường, model lớn cho phân tích khó; Prompt Caching + Semantic Cache cho FAQ; hạn mức Token Quota theo phòng ban/người dùng)',
+      '4. Giám sát, Audit Log & Kill Switch (Ghi log kiểm toán không lưu PII thô, cảnh báo chi phí bất thường, bộ Golden Security Test / Red-teaming định kỳ, công tắc tắt nóng từng tool)',
+      '5. Triển khai phân tầng (Thí điểm nhóm 200 nhân viên IT/nội bộ kèm Red-teaming trước khi mở toàn tập đoàn 10.000 người)'
+    ],
+    rubric: [
+      { id: 'r1', points: 2, label: 'Giải quyết đúng gốc rễ bảo mật RAG: áp dụng phân quyền truy cập (RBAC/ACL) ngay ở tầng tìm kiếm Vector/BM25 trước khi đưa tài liệu vào prompt LLM.' },
+      { id: 'r2', points: 2, label: 'Thiết kế phòng thủ đa lớp cho Prompt Injection & PII: Least Privilege cho tool, buộc con người xác nhận (Human-in-the-loop) trước khi gửi email/ghi hệ thống, ẩn danh hóa PII trước khi ra API ngoài.' },
+      { id: 'r3', points: 2, label: 'Đưa ra bộ giải pháp tối ưu chi phí thực chiến: Model Routing (nhỏ/lớn theo độ khó), Prompt Caching + Semantic Caching cho câu hỏi lặp, và Token Quota/Rate Limiting.' },
+      { id: 'r4', points: 2, label: 'Nêu rõ cơ chế vận hành an toàn: Audit Log truy vết, cảnh báo ngân sách, Red-teaming kiểm thử lỗ hổng định kỳ và Kill Switch tắt nhanh công cụ khi có sự cố.' },
+      { id: 'r5', points: 2, label: 'Lộ trình triển khai an toàn theo giai đoạn: thí điểm 200 nhân viên kèm đo chi phí/user và kiểm thử bảo mật trước khi mở toàn tập đoàn 10.000 người.' }
+    ],
+    modelAnswer: `1. Bảo mật truy xuất tài liệu RAG (Authorization-first):
+• Nguyên tắc sống còn: phân quyền truy cập (RBAC/ACL theo phòng ban và cấp bậc) phải được lọc CỨNG ngay tại tầng truy vấn cơ sở dữ liệu Vector/BM25 dựa trên định danh người dùng đăng nhập — TUYỆT ĐỐI không đưa tài liệu mật vào prompt rồi dặn LLM "đừng tiết lộ".
+
+2. Phòng thủ Prompt Injection & Bảo vệ PII:
+• Tách biệt dữ liệu không tin cậy (file PDF/email nhân viên tải lên) khỏi chỉ thị hệ thống; chạy lớp Input/Output Guardrail phát hiện mẫu tấn công phổ biến.
+• Nguyên tắc Đặc quyền tối thiểu (Least Privilege) & Human-in-the-loop: Agent chỉ có quyền đọc mặc định; mọi hành động có tác động ngoại vi (gửi email, mở ticket đặc quyền) BẮT BUỘC hiển thị bản nháp cho nhân viên bấm nút "Xác nhận thực hiện".
+• Chạy lớp PII Redaction cục bộ (Regex + NER nội bộ) che CCCD/lương/thông tin khách hàng nhạy cảm nếu gọi qua API đám mây (hoặc dùng hợp đồng Enterprise cam kết zero-data-retention).
+
+3. Chiến lược kiểm soát chi phí Token cho 10.000 nhân viên:
+• Model Routing: dùng mô hình nhỏ, rẻ cho 75–80% câu hỏi tra cứu chính sách đơn giản; chỉ chuyển các tác vụ suy luận phức tạp lên mô hình lớn.
+• Caching hai tầng: bật Prompt Caching cho System Prompt cố định và Semantic Cache cho các câu hỏi FAQ nội bộ lặp lại (chỉ áp dụng cho dữ liệu công khai toàn công ty, không cache dữ liệu phân quyền riêng).
+• Hạn mức & Guardrail: đặt Token Quota theo ngày/tháng cho từng user/phòng ban, giới hạn độ dài đầu vào (context budget) và bật cảnh báo ngân sách tự động.
+
+4. Giám sát, Kiểm thử & Ứng phó sự cố:
+• Lưu Audit Log đầy đủ mọi lượt gọi tool và truy cập tài liệu để truy vết khi cần; trang bị Kill Switch cho phép tắt nóng riêng chức năng gửi email/tool mà vẫn giữ tính năng tra cứu.
+• Tổ chức Red-teaming (tấn công giả lập Prompt Injection, rò rỉ dữ liệu chéo phòng ban) trước mỗi đợt nâng cấp lớn.
+
+5. Triển khai từng bước:
+• Mở thí điểm (Pilot) cho 200 nhân viên đầu tiên (nhóm IT + vài phòng ban) trong 3 tuần để đo chi phí thực tế/user/tháng, tinh chỉnh bộ lọc bảo mật và chất lượng RAG Triad rồi mới nhân rộng theo đợt lên 10.000 nhân viên.`
   }
 ];

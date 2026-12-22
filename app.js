@@ -9,7 +9,9 @@
     ...DATA.QUESTIONS_AB,
     ...DATA.QUESTIONS_CD,
     ...(DATA.QUESTIONS_VIN || []),
-    ...(DATA.QUESTIONS_CORE || [])
+    ...(DATA.QUESTIONS_CORE || []),
+    ...(DATA.QUESTIONS_DRILL_A || []),
+    ...(DATA.QUESTIONS_DRILL_BCD || [])
   ];
   const QUESTIONS_BY_ID = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
   const MODULES = DATA.MODULES;
@@ -729,15 +731,18 @@
   // ==================== VIEW 3: PRACTICE ====================
   const MATRIX_IDS = new Set([
     'A04', 'A05', 'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24',
-    'VA04', 'VA07', 'M01', 'M02', 'M03', 'M04', 'M05', 'M06'
+    'VA04', 'VA07', 'M01', 'M02', 'M03', 'M04', 'M05', 'M06',
+    'MA01', 'MA02', 'MA03', 'MA04', 'MA05', 'MA06', 'MA07', 'MA08', 'MA09', 'MA10', 'MA11', 'MA12'
   ]);
   const PROB_IDS = new Set([
     'A01', 'A10', 'A11', 'A28', 'A30', 'VA01', 'VA06',
-    'P01', 'P02', 'P03', 'P04', 'P05', 'P06'
+    'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
+    'PA01', 'PA02', 'PA03', 'PA04', 'PA05', 'PA06', 'PA07', 'PA08', 'PA09', 'PA10'
   ]);
   const ML_BASIC_IDS = new Set([
     'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07',
-    'ML01', 'ML02', 'ML03', 'ML04', 'ML05', 'ML06', 'ML07'
+    'ML01', 'ML02', 'ML03', 'ML04', 'ML05', 'ML06', 'ML07',
+    'MLA01', 'MLA02', 'MLA03', 'MLA04', 'MLA05', 'MLA06', 'MLA07', 'MLA08'
   ]);
   const CORE_3_IDS = new Set([...MATRIX_IDS, ...PROB_IDS, ...ML_BASIC_IDS]);
 
@@ -1207,7 +1212,7 @@
 
     let pickedCases;
     if (mode === 'vin-sfia') {
-      const vinPool = shuffleArray(['CASE07', 'CASE08', 'CASE03', 'CASE01'].filter((id) => CASES_BY_ID[id]));
+      const vinPool = shuffleArray(['CASE07', 'CASE08', 'CASE09', 'CASE10', 'CASE03', 'CASE01'].filter((id) => CASES_BY_ID[id]));
       pickedCases = vinPool.slice(0, 2);
     } else {
       const cCases = shuffleArray(CASES.filter((c) => c.module === 'C'));
@@ -1343,7 +1348,7 @@
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="start-mock-vin-btn">Thi đề sát chuẩn VinUni SFIA (90 phút)</button>
-          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 111 câu AI (90 phút)</button>
+          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 175 câu AI (90 phút)</button>
           <button class="btn btn-ghost" data-nav="practice">Quay lại luyện từng câu</button>
         </div>
 

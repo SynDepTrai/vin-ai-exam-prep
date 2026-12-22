@@ -1,0 +1,430 @@
+window.EXAM_DATA = window.EXAM_DATA || {};
+
+// Bộ mở rộng 26 bài tập thực tính Module A:
+// 12 Ma trận (MA01-MA12) + 10 Xác suất cho AI (PA01-PA10) + 4 Giải tích/Tối ưu AI (CA01-CA04)
+window.EXAM_DATA.QUESTIONS_DRILL_A = [
+  // ==================== 12 BÀI TẬP MA TRẬN ====================
+  {
+    id: 'MA01',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Tính toán ma trận: Nhân (2×3) × (3×2)',
+    difficulty: 'Cơ bản',
+    question: 'Tính tích hai ma trận A (2×3) và B (3×2) dưới đây. Kết quả A × B bằng ma trận nào?',
+    code: 'A = [[1,  2, 0],      B = [[2,  1],\n     [3, -1, 2]]           [0,  3],\n                           [1, -1]]',
+    options: [
+      '[[2, 7], [8, -2]]',
+      '[[2, 6], [8, 2]]',
+      '[[2, 7], [4, -2]]',
+      '[[7, 2], [-2, 8]]'
+    ],
+    answer: 0,
+    explanation: 'Hàng 1×Cột 1 = 1·2+2·0+0·1 = 2; Hàng 1×Cột 2 = 1·1+2·3+0·(-1) = 7; Hàng 2×Cột 1 = 3·2+(-1)·0+2·1 = 8; Hàng 2×Cột 2 = 3·1+(-1)·3+2·(-1) = -2 → [[2, 7], [8, -2]].'
+  },
+  {
+    id: 'MA02',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Tính toán ma trận: Nghịch đảo 2×2 (det ≠ 1)',
+    difficulty: 'Trung bình',
+    question: 'Cho ma trận A = [[4, 2], [1, 3]]. Ma trận nghịch đảo A⁻¹ của A là:',
+    options: [
+      '[[0.3, -0.2], [-0.1, 0.4]]',
+      '[[3, -2], [-1, 4]]',
+      '[[0.4, -0.2], [-0.1, 0.3]]',
+      '[[0.3, 0.2], [0.1, 0.4]]'
+    ],
+    answer: 0,
+    explanation: 'det(A) = 4×3 - 2×1 = 10. Công thức A⁻¹ = (1/det) × [[d, -b], [-c, a]] = (1/10) × [[3, -2], [-1, 4]] = [[0.3, -0.2], [-0.1, 0.4]].'
+  },
+  {
+    id: 'MA03',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Tính toán ma trận: Khai triển định thức 3×3',
+    difficulty: 'Trung bình',
+    question: 'Tính định thức det(A) của ma trận 3×3 dưới đây (mẹo: khai triển theo hàng 1 hoặc cột 1 có số 0):',
+    code: 'A = [[1, 2, 0],\n     [3, 1, 2],\n     [0, 4, 1]]',
+    options: [
+      '-13',
+      '13',
+      '-1',
+      '5'
+    ],
+    answer: 0,
+    explanation: 'Khai triển theo hàng 1: det(A) = 1·det([[1,2],[4,1]]) - 2·det([[3,2],[0,1]]) + 0 = 1·(1 - 8) - 2·(3 - 0) = -7 - 6 = -13.'
+  },
+  {
+    id: 'MA04',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Tính chất định thức: det(kA)',
+    difficulty: 'Trung bình',
+    question: 'Cho A là ma trận vuông kích thước 3×3 có det(A) = 5. Giá trị của det(2A) bằng bao nhiêu?',
+    options: [
+      '10',
+      '20',
+      '40',
+      '125'
+    ],
+    answer: 2,
+    explanation: 'Với ma trận vuông cấp n×n: det(kA) = kⁿ · det(A) vì nhân hệ số k vào tất cả n hàng. Do n = 3 nên det(2A) = 2³ × 5 = 8 × 5 = 40 (rất hay bẫy chọn 2 × 5 = 10).'
+  },
+  {
+    id: 'MA05',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Tính chất định thức: det(Aᵀ B⁻¹)',
+    difficulty: 'Trung bình',
+    question: 'Cho A và B là hai ma trận vuông khả nghịch cùng kích thước thỏa mãn det(A) = 3 và det(B) = -2. Giá trị của det(Aᵀ · B⁻¹) bằng bao nhiêu?',
+    options: [
+      '-6',
+      '-1.5',
+      '1.5',
+      '6'
+    ],
+    answer: 1,
+    explanation: 'Áp dụng 3 tính chất: det(XY) = det(X)·det(Y), det(Aᵀ) = det(A) và det(B⁻¹) = 1/det(B). Vậy det(Aᵀ B⁻¹) = 3 × (1 / -2) = -1.5.'
+  },
+  {
+    id: 'MA06',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Hệ phương trình tuyến tính Ax = b',
+    difficulty: 'Cơ bản',
+    question: 'Giải hệ phương trình ma trận Ax = b dưới đây. Nghiệm x = [x₁, x₂]ᵀ là:',
+    code: '[[2, 1],   [x₁]   [ 5]\n [1, 3]] × [x₂] = [10]',
+    options: [
+      '[1, 3]ᵀ',
+      '[3, 1]ᵀ',
+      '[2, 1]ᵀ',
+      '[2, 3]ᵀ'
+    ],
+    answer: 0,
+    explanation: 'Hệ tương đương 2x₁ + x₂ = 5 và x₁ + 3x₂ = 10. Nhân pt(1) với 3 rồi trừ pt(2): 5x₁ = 5 → x₁ = 1 → x₂ = 3. Thử lại: 2(1)+3=5 và 1+3(3)=10.'
+  },
+  {
+    id: 'MA07',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Chuẩn ma trận: Frobenius Norm',
+    difficulty: 'Cơ bản',
+    question: 'Trong Deep Learning (Weight Decay / chuẩn hóa ma trận trọng số), chuẩn Frobenius của ma trận W được định nghĩa là ||W||_F = √(∑ᵢ∑ⱼ Wᵢⱼ²). Với W = [[1, -2], [2, 0]], giá trị ||W||_F bằng bao nhiêu?',
+    options: [
+      '3',
+      '5',
+      '9',
+      '√5'
+    ],
+    answer: 0,
+    explanation: '||W||_F = √(1² + (-2)² + 2² + 0²) = √(1 + 4 + 4 + 0) = √9 = 3. Chuẩn Frobenius chính là chuẩn L2 khi trải phẳng ma trận thành một vector.'
+  },
+  {
+    id: 'MA08',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Phép chiếu vector (Vector Projection)',
+    difficulty: 'Trung bình',
+    question: 'Hình chiếu trực giao (orthogonal projection) của vector dữ liệu u = (4, 2) lên hướng của vector trục chính v = (1, 1) là vector nào?',
+    options: [
+      '(3, 3)',
+      '(2, 2)',
+      '(6, 6)',
+      '(4, 4)'
+    ],
+    answer: 0,
+    explanation: 'Công thức hình chiếu: proj_v(u) = [(u · v) / (v · v)] × v. Ta có u·v = 4·1 + 2·1 = 6; v·v = 1² + 1² = 2 → hệ số = 6/2 = 3 → proj_v(u) = 3 × (1, 1) = (3, 3). Đây chính là phép chiếu dữ liệu lên trục thành phần chính trong PCA.'
+  },
+  {
+    id: 'MA09',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'PCA: Tỷ lệ phương sai giữ lại',
+    difficulty: 'Cơ bản',
+    question: 'Khi chạy PCA trên tập dữ liệu 3 chiều, ma trận hiệp phương sai có 3 trị riêng sắp xếp giảm dần là λ₁ = 6, λ₂ = 3, λ₃ = 1. Nếu giảm chiều từ 3D xuống 2D (chỉ giữ lại 2 thành phần chính đầu tiên), tỷ lệ tổng phương sai dữ liệu được giữ lại là bao nhiêu?',
+    options: [
+      '60%',
+      '90%',
+      '75%',
+      '30%'
+    ],
+    answer: 1,
+    explanation: 'Tổng phương sai = ∑λᵢ = 6 + 3 + 1 = 10. Giữ lại PC1 và PC2 bảo toàn (6 + 3) / 10 = 9/10 = 90% thông tin phương sai của dữ liệu gốc.'
+  },
+  {
+    id: 'MA10',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Trị riêng ma trận đối xứng (Hiệp phương sai)',
+    difficulty: 'Trung bình',
+    question: 'Cho ma trận đối xứng S = [[2, 2], [2, 5]]. Hai trị riêng của S là bao nhiêu và ma trận S có xác định dương (Positive Definite) không?',
+    options: [
+      'λ₁ = 6, λ₂ = 1 — Có, xác định dương vì mọi trị riêng đều > 0.',
+      'λ₁ = 5, λ₂ = 2 — Có, xác định dương.',
+      'λ₁ = 7, λ₂ = -1 — Không xác định.',
+      'λ₁ = 6, λ₂ = 0 — Nửa xác định dương.'
+    ],
+    answer: 0,
+    explanation: 'trace(S) = 2 + 5 = 7 và det(S) = 2×5 - 2×2 = 6. Phương trình λ² - 7λ + 6 = 0 cho λ₁ = 6, λ₂ = 1. Cả hai đều dương nên S đối xứng xác định dương (PD).'
+  },
+  {
+    id: 'MA11',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Tính chất vết ma trận (Trace)',
+    difficulty: 'Trung bình',
+    question: 'Với A, B là hai ma trận sao cho cả AB và BA đều là ma trận vuông xác định, phát biểu nào sau đây SAI về vết ma trận (Trace)?',
+    options: [
+      'trace(A + B) = trace(A) + trace(B) (khi cùng kích thước)',
+      'trace(AB) = trace(BA) (tính bất biến vòng tròn)',
+      'trace(Aᵀ) = trace(A)',
+      'trace(AB) = trace(A) · trace(B)'
+    ],
+    answer: 3,
+    explanation: 'Trace có tính tuyến tính và tính hoán vị vòng tròn trace(AB) = trace(BA), nhưng KHÔNG có tính nhân tách rời: nói chung trace(AB) ≠ trace(A)·trace(B) (ví dụ A = B = I₂: trace(I₂) = 2 nhưng trace(I₂·I₂) = 2 ≠ 4).'
+  },
+  {
+    id: 'MA12',
+    module: 'A',
+    coreGroup: 'matrix',
+    topic: 'Ma trận hiệp phương sai (Covariance Matrix)',
+    difficulty: 'Nâng cao',
+    question: 'Cho 3 mẫu dữ liệu 2 đặc trưng: X = [1, 2, 3] và Y = [2, 4, 6] (trung bình X̄ = 2, Ȳ = 4). Ma trận hiệp phương sai mẫu (chia n - 1 = 2) của cặp (X, Y) là:',
+    options: [
+      '[[1, 2], [2, 4]]',
+      '[[1, 0], [0, 4]]',
+      '[[2, 1], [1, 4]]',
+      '[[4, 2], [2, 1]]'
+    ],
+    answer: 0,
+    explanation: 'Độ lệch: dx = [-1, 0, 1], dy = [-2, 0, 2]. Var(X) = (1+0+1)/2 = 1; Var(Y) = (4+0+4)/2 = 4; Cov(X,Y) = ((-1)(-2)+0+1·2)/2 = 2 → Σ = [[1, 2], [2, 4]]. Chú ý det(Σ) = 0 vì Y = 2X phụ thuộc tuyến tính hoàn toàn!'
+  },
+
+  // ==================== 10 BÀI TẬP XÁC SUẤT CHO AI ====================
+  {
+    id: 'PA01',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Xác suất: Ensemble 3 mô hình biểu quyết đa số',
+    difficulty: 'Trung bình',
+    question: 'Một hệ thống Ensemble kết hợp 3 mô hình phân loại hoạt động độc lập, mỗi mô hình có xác suất đoán đúng là p = 0.7. Hệ thống lấy kết quả theo biểu quyết đa số (ít nhất 2 trong 3 mô hình đúng). Xác suất Ensemble đoán đúng bằng bao nhiêu?',
+    options: [
+      '70.0%',
+      '78.4%',
+      '84.3%',
+      '65.7%'
+    ],
+    answer: 1,
+    explanation: 'P(đúng ≥ 2) = P(đúng đúng 2) + P(đúng cả 3) = C(3,2)·(0.7)²·(0.3) + (0.7)³ = 3×0.49×0.3 + 0.343 = 0.441 + 0.343 = 0.784 (78.4%). Đây chính là lý thuyết giải thích vì sao Ensemble (Bagging/Voting) vượt trội từng mô hình đơn lẻ!'
+  },
+  {
+    id: 'PA02',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Xác suất: Biến đổi tuyến tính Kỳ vọng & Phương sai',
+    difficulty: 'Cơ bản',
+    question: 'Biến ngẫu nhiên X có kỳ vọng E[X] = 4 và phương sai Var(X) = 5. Khi chuẩn hóa/biến đổi tuyến tính Y = 3X + 2, giá trị E[Y] và Var(Y) lần lượt bằng bao nhiêu?',
+    options: [
+      'E[Y] = 14 và Var(Y) = 17',
+      'E[Y] = 14 và Var(Y) = 45',
+      'E[Y] = 12 và Var(Y) = 15',
+      'E[Y] = 14 và Var(Y) = 15'
+    ],
+    answer: 1,
+    explanation: 'E[aX + b] = a·E[X] + b = 3(4) + 2 = 14. Phương sai KHÔNG bị ảnh hưởng bởi phép cộng hằng số b nhưng nhân với BÌNH PHƯƠNG hệ số a: Var(aX + b) = a²·Var(X) = 3² × 5 = 45.'
+  },
+  {
+    id: 'PA03',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Xác suất & ML: Tính tay Binary Cross-Entropy',
+    difficulty: 'Trung bình',
+    question: 'Với một mẫu có nhãn thật y = 1, mô hình dự đoán xác suất p̂ = 0.25. Sử dụng log cơ số 2, giá trị hàm mất mát Cross-Entropy L = -[y·log₂(p̂) + (1 - y)·log₂(1 - p̂)] bằng bao nhiêu?',
+    options: [
+      '0.25',
+      '0.75',
+      '2.00',
+      '4.00'
+    ],
+    answer: 2,
+    explanation: 'Vì y = 1 nên L = -log₂(0.25) = -log₂(2⁻²) = 2.00. Khi p̂ tiến về 1 (đoán đúng tự tin) thì L → 0; khi p̂ → 0 (đoán sai mà lại cực tự tin) thì L → +∞.'
+  },
+  {
+    id: 'PA04',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Xác suất: Định lý Bayes nhiều nhánh (3 mô hình)',
+    difficulty: 'Nâng cao',
+    question: 'Hệ thống AI phân bổ lưu lượng vào 3 mô hình: Mô hình A xử lý 50% (tỷ lệ lỗi 2%), Mô hình B xử lý 30% (tỷ lệ lỗi 5%), Mô hình C xử lý 20% (tỷ lệ lỗi 10%). Khi phát hiện một ca trả lời bị lỗi, xác suất lỗi đó xuất phát từ Mô hình C gần nhất với:',
+    options: [
+      '20.0%',
+      '44.4%',
+      '33.3%',
+      '10.0%'
+    ],
+    answer: 1,
+    explanation: 'Xác suất lỗi chung P(Lỗi) = 0.5×0.02 + 0.3×0.05 + 0.2×0.10 = 0.010 + 0.015 + 0.020 = 0.045. Theo Bayes: P(C | Lỗi) = 0.020 / 0.045 ≈ 44.44%.'
+  },
+  {
+    id: 'PA05',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Lý thuyết thông tin: Information Gain',
+    difficulty: 'Trung bình',
+    question: 'Một nút cha trong Decision Tree có 4 mẫu Dương và 4 mẫu Âm (Entropy = 1.0 bit). Nếu một điều kiện chia tách nút cha thành 2 nút con hoàn toàn thuần khiết: Nút trái (4 Dương, 0 Âm) và Nút phải (0 Dương, 4 Âm), thì Information Gain của phép chia này bằng bao nhiêu?',
+    options: [
+      '0.0 bit',
+      '0.5 bit',
+      '1.0 bit',
+      '2.0 bit'
+    ],
+    answer: 2,
+    explanation: 'Entropy của cả 2 nút con thuần khiết đều bằng 0. Information Gain = H(cha) - [0.5·H(trái) + 0.5·H(phải)] = 1.0 - 0 = 1.0 bit (mức tối đa có thể đạt được cho bài toán nhị phân).'
+  },
+  {
+    id: 'PA06',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Đánh giá y tế/AI: Sensitivity & Specificity',
+    difficulty: 'Cơ bản',
+    question: 'Mô hình AI chẩn đoán X-quang cho kết quả trên 300 bệnh nhân: TP = 80, FN = 20, TN = 180, FP = 20. Độ nhạy (Sensitivity / Recall) và Độ đặc hiệu (Specificity) lần lượt là:',
+    options: [
+      'Sensitivity = 80%, Specificity = 90%',
+      'Sensitivity = 90%, Specificity = 80%',
+      'Sensitivity = 80%, Specificity = 80%',
+      'Sensitivity = 86.7%, Specificity = 90%'
+    ],
+    answer: 0,
+    explanation: 'Sensitivity (TPR) = TP / (TP + FN) = 80 / 100 = 80%. Specificity (TNR) = TN / (TN + FP) = 180 / 200 = 90%.'
+  },
+  {
+    id: 'PA07',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Xác suất đầu ra: Tính tay hàm Softmax',
+    difficulty: 'Trung bình',
+    question: 'Tầng đầu ra của một mạng phân loại 2 lớp cho vector logits z = [0, ln(3)]. Sau khi đi qua hàm Softmax(zᵢ) = e^(zᵢ) / ∑ e^(zⱼ), vector xác suất đầu ra bằng bao nhiêu?',
+    options: [
+      '[0.50, 0.50]',
+      '[0.25, 0.75]',
+      '[0.33, 0.67]',
+      '[0.10, 0.90]'
+    ],
+    answer: 1,
+    explanation: 'Ta có e⁰ = 1 và e^(ln 3) = 3. Tổng mẫu số = 1 + 3 = 4 → Softmax([0, ln 3]) = [1/4, 3/4] = [0.25, 0.75].'
+  },
+  {
+    id: 'PA08',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Phân phối Nhị thức: Kỳ vọng & Độ lệch chuẩn',
+    difficulty: 'Cơ bản',
+    question: 'Một bộ phân loại có độ chính xác thật p = 0.9 được kiểm thử trên n = 100 mẫu độc lập. Gọi X là số mẫu đoán đúng. Kỳ vọng E[X] và độ lệch chuẩn σ(X) lần lượt bằng bao nhiêu?',
+    options: [
+      'E[X] = 90 và σ(X) = 9',
+      'E[X] = 90 và σ(X) = 3',
+      'E[X] = 90 và σ(X) = 10',
+      'E[X] = 10 và σ(X) = 3'
+    ],
+    answer: 1,
+    explanation: 'Với X ~ Bin(n, p): E[X] = n·p = 100×0.9 = 90; Var(X) = n·p·(1 - p) = 100×0.9×0.1 = 9 → Độ lệch chuẩn σ = √9 = 3.'
+  },
+  {
+    id: 'PA09',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Chuẩn hóa Z-Score (StandardScaler)',
+    difficulty: 'Cơ bản',
+    question: 'Một đặc trưng đầu vào trên tập huấn luyện có trung bình μ = 70 và độ lệch chuẩn σ = 10. Sau khi chuẩn hóa bằng StandardScaler (Z-score), giá trị x = 85 sẽ chuyển thành bao nhiêu?',
+    options: [
+      '0.85',
+      '1.50',
+      '15.0',
+      '0.15'
+    ],
+    answer: 1,
+    explanation: 'Công thức Z-score: z = (x - μ) / σ = (85 - 70) / 10 = 1.50 (nằm cao hơn giá trị trung bình 1.5 độ lệch chuẩn).'
+  },
+  {
+    id: 'PA10',
+    module: 'A',
+    coreGroup: 'prob',
+    topic: 'Xác suất hợp biến cố & KL Divergence',
+    difficulty: 'Trung bình',
+    question: 'Khi huấn luyện mô hình tạo sinh hoặc chưng cất tri thức (Knowledge Distillation), độ đo KL Divergence D_KL(P || Q) dùng để đo sự sai khác giữa phân phối mục tiêu P và phân phối dự đoán Q. Tính chất nào sau đây ĐÚNG về KL Divergence?',
+    options: [
+      'D_KL(P || Q) luôn ≥ 0, bằng 0 khi và chỉ khi P = Q, và KHÔNG đối xứng (D_KL(P || Q) ≠ D_KL(Q || P) nói chung).',
+      'D_KL(P || Q) luôn đối xứng giống khoảng cách Euclid.',
+      'D_KL(P || Q) có thể nhận giá trị âm rất lớn khi hai phân phối giống nhau.',
+      'D_KL(P || Q) chỉ định nghĩa được cho phân phối đều.'
+    ],
+    answer: 0,
+    explanation: 'KL Divergence không phải là metric khoảng cách thực thụ vì không đối xứng (Forward KL vs Reverse KL cho hành vi khớp phân phối khác nhau), nhưng luôn không âm (bất đẳng thức Gibbs) và bằng 0 khi hai phân phối trùng nhau.'
+  },
+
+  // ==================== 4 BÀI TẬP GIẢI TÍCH & TỐI ƯU CHO AI ====================
+  {
+    id: 'CA01',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Hàm kích hoạt: ReLU & Dying ReLU',
+    difficulty: 'Cơ bản',
+    question: 'Hàm kích hoạt ReLU(z) = max(0, z) có đạo hàm bằng bao nhiêu với z > 0 và z < 0? Hiện tượng "Dying ReLU" là gì?',
+    options: [
+      'Đạo hàm bằng 1 khi z > 0, bằng 0 khi z < 0. Dying ReLU xảy ra khi nơ-ron luôn nhận z < 0 nên gradient luôn bằng 0 và không thể cập nhật trọng số nữa (khắc phục bằng Leaky ReLU / GELU).',
+      'Đạo hàm luôn bằng 0.25 ở mọi điểm giống Sigmoid.',
+      'Đạo hàm bằng -1 khi z < 0 nên trọng số bị đảo dấu liên tục.',
+      'ReLU không bao giờ bị bão hòa hay triệt tiêu gradient.'
+    ],
+    answer: 0,
+    explanation: 'Vì ReLU\'(z) = 1 khi z > 0 nên nó giảm mạnh Vanishing Gradient so với Sigmoid/Tanh. Tuy nhiên vùng z < 0 có đạo hàm đúng bằng 0 nên dễ làm "chết" nơ-ron nếu learning rate quá lớn → Leaky ReLU/GELU/SiLU khắc phục bằng độ dốc nhỏ ở miền âm.'
+  },
+  {
+    id: 'CA02',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tối ưu hóa: SGD vs Momentum vs Adam',
+    difficulty: 'Trung bình',
+    question: 'Ưu điểm chính giúp bộ tối ưu Adam (Adaptive Moment Estimation) được dùng mặc định rộng rãi khi huấn luyện Deep Learning/LLM là gì?',
+    options: [
+      'Adam kết hợp cả Momentum (trung bình trượt bậc 1 của gradient để giảm dao động) và tốc độ học thích ứng theo từng tham số (trung bình trượt bậc 2 của bình phương gradient như RMSProp).',
+      'Adam không cần tính gradient của hàm mất mát.',
+      'Adam đảm bảo tìm ra cực tiểu toàn cục cho mọi mạng nơ-ron không lồi.',
+      'Adam tốn ít bộ nhớ VRAM hơn SGD thuần.'
+    ],
+    answer: 0,
+    explanation: 'Adam duy trì 2 trạng thái (m_t và v_t) cho mỗi tham số nên hội tụ rất nhanh và ổn định trên nhiều kiến trúc, nhưng đánh đổi là tốn thêm bộ nhớ VRAM (gấp ~2–3 lần trọng số so với SGD thuần).'
+  },
+  {
+    id: 'CA03',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tối ưu hóa: Learning Rate Warmup & Cosine Decay',
+    difficulty: 'Trung bình',
+    question: 'Khi huấn luyện Transformer/LLM, vì sao người ta thường áp dụng lịch trình tốc độ học "Warmup" (tăng nhẹ learning rate từ 0 lên mức đỉnh ở vài trăm bước đầu) rồi giảm dần (Cosine Decay)?',
+    options: [
+      'Giai đoạn đầu trọng số còn ngẫu nhiên nên gradient rất lớn và nhiễu — Warmup tránh làm bùng nổ/phá hỏng trạng thái optimizer ban đầu; sau đó giảm dần giúp mô hình hội tụ tinh sát đáy cực tiểu.',
+      'Để tăng gấp đôi tổng thời gian huấn luyện.',
+      'Vì GPU cần thời gian làm nóng phần cứng mới tính được phép nhân ma trận.',
+      'Để bỏ qua hoàn toàn dữ liệu ở epoch đầu tiên.'
+    ],
+    answer: 0,
+    explanation: 'Warmup ổn định các ước lượng phương sai ban đầu trong AdamW và LayerNorm của Transformer; Cosine Decay giúp bước nhảy nhỏ dần khi tiến gần vùng tối ưu.'
+  },
+  {
+    id: 'CA04',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm hàm mất mát: MSE vs Cross-Entropy',
+    difficulty: 'Trung bình',
+    question: 'Với bài toán phân loại nhị phân dùng tầng đầu ra Sigmoid p̂ = σ(z), vì sao hàm mất mát Binary Cross-Entropy (BCE) vượt trội hơn Mean Squared Error (MSE)?',
+    options: [
+      'Với BCE + Sigmoid, bài toán là hàm lồi và đạo hàm ∂L/∂z = p̂ - y rất sạch (tỷ lệ thẳng với sai số, không bị nhân thêm σ\'(z) ≈ 0 gây bão hòa chậm học khi đoán sai nặng như MSE).',
+      'Vì MSE không tính được trên số thực nằm trong đoạn [0, 1].',
+      'Vì BCE luôn cho giá trị bằng 0 trên mọi dữ liệu.',
+      'Vì MSE chỉ dùng cho dữ liệu ảnh, không dùng cho dữ liệu bảng.'
+    ],
+    answer: 0,
+    explanation: 'Nếu dùng MSE kết hợp Sigmoid, đạo hàm bị nhân thêm σ\'(z) = p̂(1-p̂) rất nhỏ khi p̂ gần 0 hoặc 1 (kể cả khi đoán hoàn toàn sai!), khiến mô hình học cực chậm. BCE triệt tiêu đúng thừa số σ\'(z) cho ra gradient sạch p̂ - y.'
+  }
+];

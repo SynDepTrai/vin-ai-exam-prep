@@ -42,7 +42,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd1-t1', text: 'Ôn Xác suất Bayes, Confusion Matrix (Precision/Recall/F1/PR-AUC), Focal Loss và A/B testing mô hình AI' },
       { id: 'd1-t2', text: 'Ôn Toán cao cấp & Ma trận cho AI: nhân ma trận, định thức, hạng, trị riêng, SVD, chuẩn L1/L2, đạo hàm riêng, Chain Rule, PDF và Hessian' },
-      { id: 'd1-t3', text: 'Luyện trọn bộ 44 câu Module A (gồm 18 câu Tính toán Ma trận + 13 câu Xác suất) và dùng Lab Ma trận 2×2 + Confusion Matrix' }
+      { id: 'd1-t3', text: 'Luyện bộ 70 câu Module A (trọng tâm 30 câu Tính toán Ma trận + 23 câu Xác suất) và dùng Lab Ma trận 2×2 + Confusion Matrix' }
     ]
   },
   {
@@ -51,7 +51,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd2-t1', text: 'Ôn NumPy (axis, broadcasting), Pandas (loc/iloc, merge, NaN, trùng lặp) và xử lý văn bản NLP (BoW, TF-IDF)' },
       { id: 'd2-t2', text: 'Ôn Scikit-Learn Pipeline chống Data Leakage, One-Hot Encoding, SMOTE, PySpark, Idempotency, Docker và SRE cho LLM API' },
-      { id: 'd2-t3', text: 'Luyện trọn bộ 17 câu Module B cho tới khi đạt trên 85%' }
+      { id: 'd2-t3', text: 'Luyện bộ 30 câu Module B (NumPy, Pandas, Leakage, PySpark, MLOps & SRE cho LLM) đạt trên 85%' }
     ]
   },
   {
@@ -60,15 +60,15 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd3-t1', text: 'Nắm bảng so sánh các thuật toán ML (Linear/Logistic/Softmax, KNN, Naive Bayes, SVM, RF/XGBoost, K-Means, MLP) và Regularization L1/L2' },
       { id: 'd3-t2', text: 'Ôn Recommender Systems, Transformer, Prompting vs RAG vs Fine-tuning, PEFT/QLoRA, RAG Triad và Model Serving (KV-Cache/TTFT)' },
-      { id: 'd3-t3', text: 'Luyện trọn bộ 35 câu Module C (trọng tâm 14 câu Thuật toán ML cơ bản + LLM/RAG/Product) và lật hết flashcard nhóm C' }
+      { id: 'd3-t3', text: 'Luyện bộ 50 câu Module C (trọng tâm 22 câu Thuật toán ML cơ bản + DL/CNN/LLM/RAG/Product) và lật hết flashcard nhóm C' }
     ]
   },
   {
     day: 'Ngày 4 (Thứ 6, 25/12)',
     focus: 'Module C (Tư duy sản phẩm AI) + Module D (Đạo đức & Bảo mật AI)',
     tasks: [
-      { id: 'd4-t1', text: 'Thuộc khung 5 bước Tư duy sản phẩm AI và bấm giờ 7 phút viết ít nhất 3 bài tình huống trong 8 đề Tự luận AI' },
-      { id: 'd4-t2', text: 'Ôn AI Ethics (Bias/Proxy, PII, Explainability, Bản quyền, Human-in-the-loop), Prompt Injection, DP-SGD, Verifier và luyện 15 câu Module D' },
+      { id: 'd4-t1', text: 'Thuộc khung 5 bước Tư duy sản phẩm AI và bấm giờ 7 phút viết ít nhất 3 bài tình huống trong 10 đề Tự luận AI' },
+      { id: 'd4-t2', text: 'Ôn AI Ethics (Bias/Disparate Impact, PII, Explainability, Automation Bias), Prompt Injection, DP-SGD và luyện 25 câu Module D' },
       { id: 'd4-t3', text: 'Lọc lại toàn bộ câu từng làm sai trên web và làm lại cho sạch lỗi' }
     ]
   },
