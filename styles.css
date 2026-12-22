@@ -1091,6 +1091,138 @@ select:focus-visible {
   flex-wrap: wrap;
 }
 
+/* ==================== LECTURER VIDEOS ==================== */
+.video-player-shell {
+  margin-bottom: 20px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.video-player-shell[hidden] {
+  display: none;
+}
+
+.video-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.video-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-player-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.video-player-meta strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.video-player-meta span {
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+}
+
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 15px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--cobalt);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.video-row.mod-a { border-left-color: var(--mod-a); }
+.video-row.mod-b { border-left-color: var(--mod-b); }
+.video-row.mod-c { border-left-color: var(--mod-c); }
+.video-row.mod-d { border-left-color: var(--mod-d); }
+.video-row.is-playing { background: var(--cobalt-soft); border-color: var(--cobalt); }
+.video-row.is-watched .video-title { color: var(--ink-secondary); text-decoration: line-through; }
+
+.video-check {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.video-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--pass);
+}
+
+.video-info {
+  min-width: 0;
+}
+
+.video-top-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.video-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+.video-teacher {
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.video-actions a {
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .video-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .video-actions {
+    grid-column: 1 / -1;
+    padding-left: 31px;
+  }
+}
+
 /* ==================== INTERACTIVE LABS ==================== */
 .lab-box {
   border: 1px solid var(--rule);

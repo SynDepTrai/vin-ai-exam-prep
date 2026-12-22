@@ -18,12 +18,15 @@
   const MODULES_BY_ID = Object.fromEntries(MODULES.map((m) => [m.id, m]));
   const CASES = DATA.CASES;
   const CASES_BY_ID = Object.fromEntries(CASES.map((c) => [c.id, c]));
+  const VIDEOS = DATA.VIDEOS || [];
+  const VIDEOS_BY_ID = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
 
   const defaultState = () => ({
     theme: 'light',
     answers: {},        // { [qId]: { selected: number, isCorrect: boolean } }
     flagged: {},        // { [qId]: boolean }
     masteredCards: {},  // { [fcId]: boolean }
+    watchedVideos: {},  // { [videoId]: boolean }
     sprintDone: {},     // { [taskId]: boolean }
     caseDrafts: {},     // { [caseId]: { text: string, rubric: { [rId]: boolean } } }
     examHistory: [],    // [{ id, date, mcqScore, caseScore, totalScore, durationMin, byModule }]
@@ -71,6 +74,8 @@
     view: 'overview',
     studyModule: 'A',
     studyMode: 'notes',
+    videoShowAll: false,
+    activeVideoId: null,
     fcIndex: 0,
     fcFlipped: false,
     fcOnlyUnmastered: false,
@@ -260,6 +265,11 @@
 
   // ==================== NAVIGATION ====================
   function navigate(viewName) {
+    if (viewName !== 'study' && ui.activeVideoId) {
+      ui.activeVideoId = null;
+      const shell = document.getElementById('video-player-shell');
+      if (shell) { shell.hidden = true; shell.innerHTML = ''; }
+    }
     ui.view = viewName;
     document.querySelectorAll('.view').forEach((v) => {
       v.classList.toggle('is-active', v.id === `view-${viewName}`);
@@ -445,6 +455,7 @@
     rail.querySelectorAll('[data-study-mod]').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.studyModule = btn.dataset.studyMod;
+        ui.videoShowAll = false;
         ui.fcIndex = 0;
         ui.fcFlipped = false;
         renderStudy();
@@ -457,16 +468,130 @@
     });
 
     document.getElementById('study-notes-pane').classList.toggle('is-active', ui.studyMode === 'notes');
+    document.getElementById('study-videos-pane').classList.toggle('is-active', ui.studyMode === 'videos');
     document.getElementById('study-flashcards-pane').classList.toggle('is-active', ui.studyMode === 'flashcards');
     document.getElementById('study-labs-pane').classList.toggle('is-active', ui.studyMode === 'labs');
 
+    if (ui.studyMode !== 'videos' && ui.activeVideoId) {
+      ui.activeVideoId = null;
+      const shell = document.getElementById('video-player-shell');
+      if (shell) { shell.hidden = true; shell.innerHTML = ''; }
+    }
     if (ui.studyMode === 'notes') renderStudyNotes();
+    if (ui.studyMode === 'videos') renderLecturerVideos();
     if (ui.studyMode === 'flashcards') renderFlashcards();
     if (ui.studyMode === 'labs') {
       updateConfusionMatrixLab();
       updateDecisionHelper();
       updateMatrixLab();
     }
+  }
+
+  function renderLecturerVideos() {
+    const mod = MODULES_BY_ID[ui.studyModule];
+    const badge = document.getElementById('video-module-badge');
+    const heading = document.getElementById('video-heading');
+    const showAllCb = document.getElementById('video-show-all');
+    if (showAllCb) showAllCb.checked = ui.videoShowAll;
+
+    const list = ui.videoShowAll
+      ? VIDEOS
+      : VIDEOS.filter((v) => v.module === ui.studyModule);
+
+    if (ui.videoShowAll) {
+      badge.textContent = 'Cả 4 Module';
+      badge.className = 'module-tag';
+      heading.textContent = `Tất cả ${VIDEOS.length} bài giảng từ giảng viên đại học`;
+    } else {
+      badge.textContent = mod.code;
+      badge.className = `module-tag ${modClass(mod.id)}`;
+      heading.textContent = `Video bài giảng ${mod.code}: ${mod.shortTitle}`;
+    }
+
+    // Active embedded player
+    const shell = document.getElementById('video-player-shell');
+    const activeVid = ui.activeVideoId ? VIDEOS_BY_ID[ui.activeVideoId] : null;
+    if (activeVid) {
+      shell.hidden = false;
+      const ytUrl = `https://www.youtube.com/watch?v=${activeVid.id}`;
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${activeVid.id}?rel=0`;
+      shell.innerHTML = `
+        <div class="video-embed-frame">
+          <iframe src="${embedUrl}" title="${escapeHtml(activeVid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-player-bar">
+          <div class="video-player-meta">
+            <strong>${escapeHtml(activeVid.title)}</strong>
+            <span>${escapeHtml(activeVid.teacher)}</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-secondary btn-sm" href="${ytUrl}" target="_blank" rel="noopener noreferrer">Mở trên YouTube</a>
+            <button class="btn btn-ghost btn-sm" id="close-video-player" type="button">Đóng trình phát</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('close-video-player').addEventListener('click', () => {
+        ui.activeVideoId = null;
+        renderLecturerVideos();
+      });
+    } else {
+      shell.hidden = true;
+      shell.innerHTML = '';
+    }
+
+    const listEl = document.getElementById('video-list');
+    const watchedCount = list.filter((v) => state.watchedVideos[v.id]).length;
+    const summaryHtml = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem; color:var(--ink-secondary); flex-wrap:wrap; gap:8px;">
+        <span>Đã đánh dấu xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài giảng</span>
+        <a class="link-btn" href="https://www.youtube.com/@thanquangkhoat4070/videos" target="_blank" rel="noopener noreferrer">Xem trọn bộ kênh PGS.TS Thân Quang Khoát (HUST)</a>
+      </div>
+    `;
+
+    listEl.innerHTML = summaryHtml + list.map((v) => {
+      const mc = modClass(v.module);
+      const isWatched = !!state.watchedVideos[v.id];
+      const isPlaying = ui.activeVideoId === v.id;
+      const ytUrl = `https://www.youtube.com/watch?v=${v.id}`;
+      return `
+        <article class="video-row ${mc} ${isWatched ? 'is-watched' : ''} ${isPlaying ? 'is-playing' : ''}">
+          <label class="video-check" title="Đánh dấu đã xem xong">
+            <input type="checkbox" data-watch-vid="${v.id}" ${isWatched ? 'checked' : ''} />
+          </label>
+          <div class="video-info">
+            <div class="video-top-pills">
+              <span class="pill pill-${mc}">Module ${v.module}</span>
+              <span class="pill">${escapeHtml(v.tag)}</span>
+            </div>
+            <div class="video-title">${escapeHtml(v.title)}</div>
+            <div class="video-teacher">${escapeHtml(v.teacher)}</div>
+          </div>
+          <div class="video-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-play-vid="${v.id}">
+              ${isPlaying ? 'Đang mở' : 'Xem tại đây'}
+            </button>
+            <a class="btn btn-secondary btn-sm" href="${ytUrl}" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-play-vid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.activeVideoId = btn.dataset.playVid;
+        renderLecturerVideos();
+        const player = document.getElementById('video-player-shell');
+        if (player) player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    listEl.querySelectorAll('[data-watch-vid]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        state.watchedVideos[cb.dataset.watchVid] = cb.checked;
+        saveState();
+        renderLecturerVideos();
+      });
+    });
   }
 
   function renderStudyNotes() {
@@ -1852,9 +1977,20 @@
       ui.practiceIndex = 0;
       navigate('practice');
     });
+    document.getElementById('quick-videos').addEventListener('click', () => {
+      ui.studyModule = 'C';
+      ui.studyMode = 'videos';
+      ui.videoShowAll = false;
+      navigate('study');
+    });
     document.getElementById('quick-labs').addEventListener('click', () => {
       ui.studyMode = 'labs';
       navigate('study');
+    });
+
+    document.getElementById('video-show-all').addEventListener('change', (e) => {
+      ui.videoShowAll = e.target.checked;
+      renderLecturerVideos();
     });
 
     // Study mode sub-tabs

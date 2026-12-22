@@ -91,6 +91,7 @@
             <button class="quick-chip" id="quick-prob">Xác suất cho AI (23 câu)</button>
             <button class="quick-chip" id="quick-ml-basic">Thuật toán ML cơ bản (22 câu)</button>
             <button class="quick-chip" id="quick-vin-sfia">32 câu sát đề Vin SFIA</button>
+            <button class="quick-chip" id="quick-videos">Video giảng viên ĐH (29 bài)</button>
             <button class="quick-chip" id="quick-labs">Lab Ma trận 2×2 &amp; Confusion Matrix</button>
           </div>
         </div>
@@ -180,6 +181,7 @@
             <h2 class="rail-title">Chế độ học</h2>
             <div class="segmented-vertical" id="study-mode-tabs">
               <button class="seg-btn is-active" data-study-mode="notes">Tóm tắt cốt lõi</button>
+              <button class="seg-btn" data-study-mode="videos">Video giảng viên ĐH</button>
               <button class="seg-btn" data-study-mode="flashcards">Flashcard nhớ nhanh</button>
               <button class="seg-btn" data-study-mode="labs">Thực hành tương tác</button>
             </div>
@@ -198,6 +200,31 @@
               <button class="btn btn-primary" id="study-go-practice">Luyện trắc nghiệm phần này</button>
             </div>
             <div class="notes-stack" id="notes-stack">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Subview: Lecturer Videos -->
+          <div class="study-subview" id="study-videos-pane">
+            <div class="sheet-head">
+              <div>
+                <span class="module-tag" id="video-module-badge">Module C</span>
+                <h1 id="video-heading">Video bài giảng từ giảng viên đại học</h1>
+                <p class="muted">100% tiếng Việt, thầy cô giảng trực tiếp (ĐH Bách Khoa HN, Bách Khoa TP.HCM, AI VIETNAM, Mì AI) — không dùng clip giọng AI.</p>
+              </div>
+              <div class="inline-controls">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="video-show-all" />
+                  <span>Hiện cả 4 Module (29 bài)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="video-player-shell" id="video-player-shell" hidden>
+              <!-- Active YouTube iframe rendered by JS -->
+            </div>
+
+            <div class="video-list" id="video-list">
               <!-- Rendered by JS -->
             </div>
           </div>
@@ -468,6 +495,7 @@
   </div>
 
   <script src="data/study-notes.js"></script>
+  <script src="data/videos.js"></script>
   <script src="data/questions-ab.js"></script>
   <script src="data/questions-cd.js"></script>
   <script src="data/questions-vin-sets.js"></script>
