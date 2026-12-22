@@ -51,7 +51,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd2-t1', text: 'Ôn NumPy (axis, broadcasting), Pandas (loc/iloc, merge, NaN, trùng lặp) và xử lý văn bản NLP (BoW, TF-IDF)' },
       { id: 'd2-t2', text: 'Ôn Scikit-Learn Pipeline chống Data Leakage, One-Hot Encoding, SMOTE, PySpark, Idempotency, Docker và SRE cho LLM API' },
-      { id: 'd2-t3', text: 'Luyện bộ 35 câu Module B (10 câu NumPy, Pandas, Leakage, PySpark, MLOps & SRE cho LLM) đạt trên 85%' }
+      { id: 'd2-t3', text: 'Luyện bộ 45 câu Module B (16 câu NumPy, 24 câu Trace Code Python/Pandas/Sklearn, Data Leakage & hệ thống AI) đạt trên 85%' }
     ]
   },
   {
@@ -60,7 +60,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd3-t1', text: 'Nắm bảng so sánh các thuật toán ML (Linear/Logistic/Softmax, KNN, Naive Bayes, SVM, RF/XGBoost, K-Means, MLP) và Regularization L1/L2' },
       { id: 'd3-t2', text: 'Ôn Recommender Systems, Transformer, Prompting vs RAG vs Fine-tuning, PEFT/QLoRA, RAG Triad và Model Serving (KV-Cache/TTFT)' },
-      { id: 'd3-t3', text: 'Luyện bộ 50 câu Module C (trọng tâm 22 câu Thuật toán ML cơ bản + DL/CNN/LLM/RAG/Product) và lật hết flashcard nhóm C' }
+      { id: 'd3-t3', text: 'Luyện bộ 55 câu Module C (trọng tâm 27 câu Thuật toán ML cơ bản thực tính + DL/CNN/LLM/RAG/Product) và lật hết flashcard nhóm C' }
     ]
   },
   {
@@ -68,7 +68,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     focus: 'Module C (Tư duy sản phẩm AI) + Module D (Đạo đức & Bảo mật AI)',
     tasks: [
       { id: 'd4-t1', text: 'Thuộc khung 5 bước Tư duy sản phẩm AI và bấm giờ 7 phút viết ít nhất 3 bài tình huống trong 10 đề Tự luận AI' },
-      { id: 'd4-t2', text: 'Ôn AI Ethics (Bias/Disparate Impact, PII, Explainability, Automation Bias), Prompt Injection, DP-SGD và luyện 25 câu Module D' },
+      { id: 'd4-t2', text: 'Ôn Tư duy Logic dữ liệu AI (Simpson\'s Paradox, Causation, Survivorship, Peeking), AI Ethics, Prompt Injection và luyện 30 câu Module D' },
       { id: 'd4-t3', text: 'Lọc lại toàn bộ câu từng làm sai trên web và làm lại cho sạch lỗi' }
     ]
   },

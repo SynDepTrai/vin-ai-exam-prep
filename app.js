@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'vin_ai_prep_state_v1';
+  const BANK_VERSION = 2; // bumped when options are rebalanced/upgraded
   const EXAM_DEADLINE = new Date('2026-12-27T12:00:00+07:00').getTime();
 
   const DATA = window.EXAM_DATA;
@@ -22,6 +23,7 @@
   const VIDEOS_BY_ID = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
 
   const defaultState = () => ({
+    bankVersion: BANK_VERSION,
     theme: 'light',
     answers: {},        // { [qId]: { selected: number, isCorrect: boolean } }
     flagged: {},        // { [qId]: boolean }
@@ -38,6 +40,12 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = { ...defaultState(), ...JSON.parse(raw) };
+      // If question bank options were rebalanced, clear stale answer indices safely while keeping user progress elsewhere
+      if (parsed.bankVersion !== BANK_VERSION) {
+        parsed.answers = {};
+        parsed.activeExam = null;
+        parsed.bankVersion = BANK_VERSION;
+      }
       // Prune stale IDs if question/case bank was updated
       Object.keys(parsed.answers).forEach((id) => {
         if (!QUESTIONS_BY_ID[id]) delete parsed.answers[id];
@@ -906,11 +914,21 @@
   const ML_BASIC_IDS = new Set([
     'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07',
     'ML01', 'ML02', 'ML03', 'ML04', 'ML05', 'ML06', 'ML07',
-    'MLA01', 'MLA02', 'MLA03', 'MLA04', 'MLA05', 'MLA06', 'MLA07', 'MLA08'
+    'MLA01', 'MLA02', 'MLA03', 'MLA04', 'MLA05', 'MLA06', 'MLA07', 'MLA08',
+    'MLT01', 'MLT02', 'MLT03', 'MLT04', 'MLT05'
   ]);
   const NUMPY_IDS = new Set([
     'B06', 'B07', 'BA01', 'BA02', 'BA03',
-    'NP01', 'NP02', 'NP03', 'NP04', 'NP05'
+    'NP01', 'NP02', 'NP03', 'NP04', 'NP05',
+    'BT01', 'BT02', 'BT03', 'BT04', 'BT05', 'BT10'
+  ]);
+  const CODE_TRACE_IDS = new Set([
+    'B06', 'B08', 'B09', 'B12', 'B15', 'VB02', 'VB04',
+    'BA01', 'BA03', 'BA13', 'NP01', 'NP02', 'NP03', 'NP04',
+    'BT01', 'BT02', 'BT03', 'BT04', 'BT05', 'BT06', 'BT07', 'BT08', 'BT09', 'BT10'
+  ]);
+  const AI_LOGIC_IDS = new Set([
+    'DL01', 'DL02', 'DL03', 'DL04', 'DL05', 'VD08', 'DA03'
   ]);
   const CORE_3_IDS = new Set([...MATRIX_IDS, ...PROB_IDS, ...ML_BASIC_IDS]);
 
@@ -931,6 +949,10 @@
         if (!ML_BASIC_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic === 'CORE_NUMPY') {
         if (!NUMPY_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_CODE') {
+        if (!CODE_TRACE_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_LOGIC') {
+        if (!AI_LOGIC_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic !== 'ALL' && q.topic !== ui.practiceTopic) {
         return false;
       }
@@ -983,6 +1005,8 @@
     const probCount = scopeQs.filter((q) => PROB_IDS.has(q.id)).length;
     const mlCount = scopeQs.filter((q) => ML_BASIC_IDS.has(q.id)).length;
     const numpyCount = scopeQs.filter((q) => NUMPY_IDS.has(q.id)).length;
+    const codeCount = scopeQs.filter((q) => CODE_TRACE_IDS.has(q.id)).length;
+    const logicCount = scopeQs.filter((q) => AI_LOGIC_IDS.has(q.id)).length;
     const core3Count = scopeQs.filter((q) => CORE_3_IDS.has(q.id)).length;
     topicSelect.innerHTML = `
       <option value="ALL">Tất cả chuyên đề (${scopeQs.length})</option>
@@ -990,7 +1014,9 @@
       ${matrixCount > 0 ? `<option value="CORE_MATRIX">Tính toán Ma trận (${matrixCount} câu)</option>` : ''}
       ${probCount > 0 ? `<option value="CORE_PROB">Xác suất cho AI (${probCount} câu)</option>` : ''}
       ${numpyCount > 0 ? `<option value="CORE_NUMPY">NumPy cho AI (${numpyCount} câu)</option>` : ''}
+      ${codeCount > 0 ? `<option value="CORE_CODE">Trace Code Python / NumPy / Pandas (${codeCount} câu)</option>` : ''}
       ${mlCount > 0 ? `<option value="CORE_ML">Thuật toán ML cơ bản (${mlCount} câu)</option>` : ''}
+      ${logicCount > 0 ? `<option value="CORE_LOGIC">Tư duy Logic &amp; Phản biện AI (${logicCount} câu)</option>` : ''}
       ${vinCountInScope > 0 ? `<option value="VIN_SFIA">Bộ sát đề VinUni SFIA (${vinCountInScope} câu)</option>` : ''}
       ${uniqueTopics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
     `;
@@ -1366,21 +1392,70 @@
     }
   }
 
+  function pickStratified(pool, buckets) {
+    const chosen = [];
+    const used = new Set();
+    buckets.forEach(([pred, count]) => {
+      const candidates = shuffleArray(pool.filter((q) => !used.has(q.id) && pred(q)));
+      candidates.slice(0, count).forEach((q) => {
+        chosen.push(q.id);
+        used.add(q.id);
+      });
+    });
+    const remaining = shuffleArray(pool.filter((q) => !used.has(q.id)));
+    while (chosen.length < 10 && remaining.length > 0) {
+      chosen.push(remaining.shift().id);
+    }
+    return chosen;
+  }
+
   function startNewMockExam(mode = 'random') {
     const pickedMcqs = [];
-    MODULES.forEach((m) => {
-      const allInMod = ALL_QUESTIONS.filter((q) => q.module === m.id);
-      if (mode === 'vin-sfia') {
+    const modA = ALL_QUESTIONS.filter((q) => q.module === 'A');
+    const modB = ALL_QUESTIONS.filter((q) => q.module === 'B');
+    const modC = ALL_QUESTIONS.filter((q) => q.module === 'C');
+    const modD = ALL_QUESTIONS.filter((q) => q.module === 'D');
+
+    if (mode === 'vin-sfia') {
+      MODULES.forEach((m) => {
+        const allInMod = ALL_QUESTIONS.filter((q) => q.module === m.id);
         const vinQs = shuffleArray(allInMod.filter((q) => q.source === 'vin-sfia'));
         const otherQs = shuffleArray(allInMod.filter((q) => q.source !== 'vin-sfia'));
         pickedMcqs.push(...vinQs.slice(0, 10).map((q) => q.id));
         const need = 10 - Math.min(10, vinQs.length);
         if (need > 0) pickedMcqs.push(...otherQs.slice(0, need).map((q) => q.id));
-      } else {
-        pickedMcqs.push(...shuffleArray(allInMod).slice(0, 10).map((q) => q.id));
-      }
-    });
+      });
+    } else {
+      // Stratified exam blueprint matching Vingroup - VinUni AI Thực chiến weights
+      pickedMcqs.push(
+        ...pickStratified(modA, [
+          [(q) => MATRIX_IDS.has(q.id), 4],
+          [(q) => PROB_IDS.has(q.id), 4],
+          [(q) => !MATRIX_IDS.has(q.id) && !PROB_IDS.has(q.id), 2]
+        ]),
+        ...pickStratified(modB, [
+          [(q) => NUMPY_IDS.has(q.id), 4],
+          [(q) => CODE_TRACE_IDS.has(q.id) && !NUMPY_IDS.has(q.id), 3],
+          [(q) => !CODE_TRACE_IDS.has(q.id), 3]
+        ]),
+        ...pickStratified(modC, [
+          [(q) => ML_BASIC_IDS.has(q.id), 5],
+          [(q) => !ML_BASIC_IDS.has(q.id) && /sản phẩm|Product|North Star|Discovery|Cannibalization/i.test(q.topic), 2],
+          [(q) => !ML_BASIC_IDS.has(q.id), 3]
+        ]),
+        ...pickStratified(modD, [
+          [(q) => AI_LOGIC_IDS.has(q.id), 3],
+          [(q) => /Bảo mật|Prompt Injection|Jailbreaking|Poisoning|Extraction|PII|Privacy/i.test(q.topic), 3],
+          [(q) => !AI_LOGIC_IDS.has(q.id), 4]
+        ])
+      );
+    }
     const shuffledMcqs = shuffleArray(pickedMcqs);
+    // Shuffle option display order A/B/C/D per question in every exam attempt
+    const mcqOptOrders = {};
+    shuffledMcqs.forEach((qId) => {
+      mcqOptOrders[qId] = shuffleArray([0, 1, 2, 3]);
+    });
 
     let pickedCases;
     if (mode === 'vin-sfia') {
@@ -1399,8 +1474,9 @@
       startedAt: now,
       endsAt: now + 90 * 60 * 1000,
       mcqIds: shuffledMcqs,
+      mcqOptOrders,     // { [qId]: [origIdx0, origIdx1, origIdx2, origIdx3] }
       caseIds: pickedCases,
-      mcqAnswers: {},   // { [qId]: optionIdx }
+      mcqAnswers: {},   // { [qId]: canonical origIdx }
       caseAnswers: {},  // { [caseId]: string }
       flagged: {},      // { [index]: boolean }
       currentIndex: 0   // 0..39 MCQ, 40..41 Cases
@@ -1513,14 +1589,14 @@
         </div>
 
         <ul class="exam-rules">
-          <li><strong>Phân bổ ngẫu nhiên:</strong> Hệ thống rút ngẫu nhiên đúng 10 câu mỗi Module (A, B, C, D) rồi xáo trộn thứ tự như bài thi thật.</li>
+          <li><strong>Phân bổ đúng ma trận đề thật:</strong> Rút cân bằng 10 câu mỗi Module (A: 4 Ma trận + 4 Xác suất + 2 Giải tích; B: 4 NumPy + 3 Pandas/Leakage + 3 Hệ thống AI; C: 5 ML cơ bản + 3 DL/LLM/RAG + 2 Sản phẩm; D: 3 Logic AI + 4 Đạo đức/SJT + 3 Bảo mật LLM) và <strong>tự xáo trộn phương án A/B/C/D</strong> ở mỗi lần thi.</li>
           <li><strong>Không hiện đáp án giữa giờ:</strong> Toàn bộ lời giải và báo cáo điểm theo từng Module chỉ mở sau khi bạn bấm nộp bài (hoặc hết 90 phút).</li>
           <li><strong>Chấm phần tự luận:</strong> Sau khi nộp bài, bạn dùng bảng Rubric 10 điểm/câu kèm bài mẫu chuẩn để cộng điểm phần tự luận vào tổng điểm 100.</li>
         </ul>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="start-mock-vin-btn">Thi đề sát chuẩn VinUni SFIA (90 phút)</button>
-          <button class="btn btn-secondary" id="start-mock-exam-btn">Thi đề ngẫu nhiên từ 180 câu AI (90 phút)</button>
+          <button class="btn btn-primary" id="start-mock-exam-btn">Thi đề chuẩn ma trận 4 Module (200 câu AI · 90 phút)</button>
+          <button class="btn btn-secondary" id="start-mock-vin-btn">Thi bộ sát chuẩn VinUni SFIA (90 phút)</button>
           <button class="btn btn-ghost" data-nav="practice">Quay lại luyện từng câu</button>
         </div>
 
@@ -1583,6 +1659,7 @@
     if (!isCase) {
       const q = QUESTIONS_BY_ID[exam.mcqIds[idx]];
       const selected = exam.mcqAnswers[q.id];
+      const optOrder = (exam.mcqOptOrders && exam.mcqOptOrders[q.id]) || [0, 1, 2, 3];
       const letters = ['A', 'B', 'C', 'D'];
       itemHtml = `
         <div class="q-header">
@@ -1599,10 +1676,10 @@
           <div class="q-prompt">${formatInlineCode(q.question)}</div>
           ${q.code ? `<pre class="code-block"><code>${escapeHtml(q.code)}</code></pre>` : ''}
           <div class="options-list">
-            ${q.options.map((opt, optIdx) => `
-              <button class="option-btn ${selected === optIdx ? 'is-selected' : ''}" data-exam-opt="${optIdx}">
-                <span class="option-key">${letters[optIdx]}</span>
-                <span>${formatInlineCode(opt)}</span>
+            ${optOrder.map((origIdx, dispIdx) => `
+              <button class="option-btn ${selected === origIdx ? 'is-selected' : ''}" data-exam-opt="${origIdx}">
+                <span class="option-key">${letters[dispIdx]}</span>
+                <span>${formatInlineCode(q.options[origIdx])}</span>
               </button>
             `).join('')}
           </div>
@@ -2017,6 +2094,16 @@
       ui.practiceIndex = 0;
       navigate('practice');
     });
+    const qNumpy = document.getElementById('quick-numpy');
+    if (qNumpy) {
+      qNumpy.addEventListener('click', () => {
+        ui.practiceModule = 'B';
+        ui.practiceTopic = 'CORE_CODE';
+        ui.practiceStatus = 'all';
+        ui.practiceIndex = 0;
+        navigate('practice');
+      });
+    }
     document.getElementById('quick-vin-sfia').addEventListener('click', () => {
       ui.practiceModule = 'ALL';
       ui.practiceTopic = 'VIN_SFIA';
