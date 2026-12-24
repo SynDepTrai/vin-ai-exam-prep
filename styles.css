@@ -962,9 +962,129 @@ select:focus-visible {
 .note-section.mod-d { border-left-color: var(--mod-d); }
 
 .note-section h3 {
-  font-size: 0.97rem;
+  font-size: 0.99rem;
   color: var(--ink);
+  margin: 0;
+}
+
+.note-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 10px;
+}
+
+.note-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.note-intro {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+
+.note-example {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+}
+
+.note-example-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cobalt);
+  margin-bottom: 6px;
+}
+
+.note-example .code-block {
+  margin: 0 0 8px;
+}
+
+.note-walk {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.note-check-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.note-check-q {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 9px;
+  line-height: 1.5;
+}
+
+.note-check-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.note-opt-btn {
+  padding: 6px 11px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.note-opt-btn:hover {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+}
+
+.note-opt-btn.is-correct {
+  border-color: var(--pass);
+  background: var(--pass-soft);
+  color: var(--pass);
+  font-weight: 600;
+}
+
+.note-opt-btn.is-wrong {
+  border-color: var(--fail);
+  background: var(--fail-soft);
+  color: var(--fail);
+}
+
+.note-check-fb {
+  margin-top: 9px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.note-check-fb.is-pass {
+  background: var(--pass-soft);
+  color: var(--ink);
+  border-left: 3px solid var(--pass);
+}
+
+.note-check-fb.is-fail {
+  background: var(--fail-soft);
+  color: var(--ink);
+  border-left: 3px solid var(--fail);
 }
 
 .note-list {
@@ -973,7 +1093,7 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 72ch;
+  max-width: 74ch;
 }
 
 .note-list li {
@@ -982,6 +1102,12 @@ select:focus-visible {
 }
 
 .note-list code,
+.note-intro code,
+.note-walk code,
+.note-check-q code,
+.note-check-fb code,
+.note-example-label code,
+.note-section h3 code,
 .q-prompt code,
 .option-btn code,
 .explanation-box code,
@@ -1202,6 +1328,13 @@ select:focus-visible {
   font-size: 0.81rem;
   color: var(--ink-secondary);
   margin-top: 2px;
+}
+
+.video-goal {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+  line-height: 1.45;
 }
 
 .video-actions {

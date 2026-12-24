@@ -85,6 +85,7 @@
     view: 'overview',
     studyModule: 'A',
     studyMode: 'notes',
+    noteChecks: {},
     videoShowAll: false,
     activeVideoId: null,
     fcIndex: 0,
@@ -172,10 +173,15 @@
   }
 
   function formatInlineCode(text) {
-    const escaped = escapeHtml(text);
+    const codeSpans = [];
+    const escaped = escapeHtml(text).replace(/`([^`]+)`/g, (_, inner) => {
+      const idx = codeSpans.push(`<code>${inner}</code>`) - 1;
+      return `\u0000C${idx}\u0000`;
+    });
     return escaped
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(>„“"])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?=[\s.,;:!?)"”’]|$)/g, '$1<em>$2</em>')
+      .replace(/\u0000C(\d+)\u0000/g, (_, idx) => codeSpans[Number(idx)]);
   }
 
   function shuffleArray(arr) {
@@ -559,21 +565,35 @@
       shell.hidden = false;
       const ytUrl = `https://www.youtube.com/watch?v=${activeVid.id}`;
       const embedUrl = `https://www.youtube-nocookie.com/embed/${activeVid.id}?rel=0`;
+      const activeIdx = list.findIndex((v) => v.id === activeVid.id);
+      const nextVid = activeIdx >= 0 && activeIdx < list.length - 1 ? list[activeIdx + 1] : null;
       shell.innerHTML = `
         <div class="video-embed-frame">
           <iframe src="${embedUrl}" title="${escapeHtml(activeVid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="video-player-bar">
           <div class="video-player-meta">
-            <strong>${escapeHtml(activeVid.title)}</strong>
+            <strong>${activeVid.step ? `${escapeHtml(activeVid.step)} · ` : ''}${escapeHtml(activeVid.title)}</strong>
             <span>${escapeHtml(activeVid.teacher)}${activeVid.duration ? ` • Thời lượng ${escapeHtml(activeVid.duration)}` : ''}</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${nextVid ? `<button class="btn btn-pass btn-sm" id="next-video-btn" type="button">Đã hiểu → ${escapeHtml(nextVid.step || 'Bài tiếp')}</button>` : ''}
             <a class="btn btn-secondary btn-sm" href="${ytUrl}" target="_blank" rel="noopener noreferrer">Mở trên YouTube</a>
             <button class="btn btn-ghost btn-sm" id="close-video-player" type="button">Đóng trình phát</button>
           </div>
         </div>
       `;
+      const nextBtn = document.getElementById('next-video-btn');
+      if (nextBtn && nextVid) {
+        nextBtn.addEventListener('click', () => {
+          state.watchedVideos[activeVid.id] = true;
+          saveState();
+          ui.activeVideoId = nextVid.id;
+          renderLecturerVideos();
+          const player = document.getElementById('video-player-shell');
+          if (player) player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
       document.getElementById('close-video-player').addEventListener('click', () => {
         ui.activeVideoId = null;
         renderLecturerVideos();
@@ -589,7 +609,7 @@
     const fastSecs = Math.round(totalSecs / 1.5);
     const summaryHtml = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem; color:var(--ink-secondary); flex-wrap:wrap; gap:8px;">
-        <span>Đã xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài • Tổng thời lượng: <strong class="mono">${formatDurationHours(totalSecs)}</strong> (tốc độ 1.5x ≈ <strong class="mono">${formatDurationHours(fastSecs)}</strong>)</span>
+        <span>Học theo đúng thứ tự Bước 1 → cuối • Đã xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài • Tổng: <strong class="mono">${formatDurationHours(totalSecs)}</strong> (1.5x ≈ <strong class="mono">${formatDurationHours(fastSecs)}</strong>)</span>
         <a class="link-btn" href="https://www.youtube.com/@thanquangkhoat4070/videos" target="_blank" rel="noopener noreferrer">Kênh PGS.TS Thân Quang Khoát (HUST)</a>
       </div>
     `;
@@ -599,6 +619,7 @@
       const isWatched = !!state.watchedVideos[v.id];
       const isPlaying = ui.activeVideoId === v.id;
       const ytUrl = `https://www.youtube.com/watch?v=${v.id}`;
+      const isExercise = v.kind === 'Bài tập';
       return `
         <article class="video-row ${mc} ${isWatched ? 'is-watched' : ''} ${isPlaying ? 'is-playing' : ''}">
           <label class="video-check" title="Đánh dấu đã xem xong">
@@ -606,12 +627,14 @@
           </label>
           <div class="video-info">
             <div class="video-top-pills">
-              <span class="pill pill-${mc}">Module ${v.module}</span>
+              ${v.step ? `<span class="pill pill-${mc}">${escapeHtml(v.step)}</span>` : `<span class="pill pill-${mc}">Module ${v.module}</span>`}
+              ${v.kind ? `<span class="pill ${isExercise ? 'pill-amber' : ''}">${escapeHtml(v.kind)}</span>` : ''}
               <span class="pill">${escapeHtml(v.tag)}</span>
               ${v.duration ? `<span class="pill pill-dur mono">${escapeHtml(v.duration)}</span>` : ''}
             </div>
             <div class="video-title">${escapeHtml(v.title)}</div>
             <div class="video-teacher">${escapeHtml(v.teacher)}</div>
+            ${v.goal ? `<div class="video-goal">Bạn sẽ hiểu: ${escapeHtml(v.goal)}</div>` : ''}
           </div>
           <div class="video-actions">
             <button class="btn btn-primary btn-sm" type="button" data-play-vid="${v.id}">
@@ -661,14 +684,75 @@
 
     const notes = DATA.STUDY_NOTES[ui.studyModule] || [];
     const stack = document.getElementById('notes-stack');
-    stack.innerHTML = notes.map((sec) => `
-      <article class="note-section ${mc}">
-        <h3>${escapeHtml(sec.title)}</h3>
-        <ul class="note-list">
-          ${sec.points.map((pt) => `<li>${formatInlineCode(pt)}</li>`).join('')}
-        </ul>
-      </article>
-    `).join('');
+    stack.innerHTML = notes.map((sec, sIdx) => {
+      const checkKey = `${ui.studyModule}-${sIdx}`;
+      const chosen = ui.noteChecks[checkKey];
+      const linkedVid = sec.videoId ? VIDEOS_BY_ID[sec.videoId] : null;
+      return `
+        <article class="note-section ${mc}">
+          <div class="note-head-row">
+            <div class="note-head-left">
+              ${sec.step ? `<span class="pill pill-${mc}">${escapeHtml(sec.step)}</span>` : ''}
+              <h3>${formatInlineCode(sec.title)}</h3>
+            </div>
+            ${linkedVid ? `<button class="btn btn-secondary btn-sm" type="button" data-jump-vid="${linkedVid.id}">Xem video giảng (${escapeHtml(linkedVid.duration || '')})</button>` : ''}
+          </div>
+          ${sec.intro ? `<p class="note-intro">${formatInlineCode(sec.intro)}</p>` : ''}
+          <ul class="note-list">
+            ${sec.points.map((pt) => `<li>${formatInlineCode(pt)}</li>`).join('')}
+          </ul>
+          ${sec.example ? `
+            <div class="note-example">
+              <div class="note-example-label">${formatInlineCode(sec.example.label || 'Ví dụ chạy tay từng bước')}</div>
+              <pre class="code-block"><code>${escapeHtml(sec.example.code)}</code></pre>
+              ${sec.example.walk ? `<p class="note-walk">${formatInlineCode(sec.example.walk)}</p>` : ''}
+            </div>
+          ` : ''}
+          ${sec.check ? `
+            <div class="note-check-box">
+              <div class="note-check-q">${formatInlineCode(sec.check.question)}</div>
+              <div class="note-check-opts">
+                ${sec.check.options.map((opt, oIdx) => {
+                  const cls = ['note-opt-btn'];
+                  if (chosen !== undefined) {
+                    if (oIdx === sec.check.answer) cls.push('is-correct');
+                    else if (oIdx === chosen) cls.push('is-wrong');
+                  }
+                  return `<button class="${cls.join(' ')}" type="button" data-check-key="${checkKey}" data-check-opt="${oIdx}">${formatInlineCode(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${chosen !== undefined ? `
+                <div class="note-check-fb ${chosen === sec.check.answer ? 'is-pass' : 'is-fail'}">
+                  ${chosen === sec.check.answer ? '<strong>✓</strong> ' : '<strong>Chưa đúng lắm — xem lại nhé:</strong> '}
+                  ${formatInlineCode(sec.check.feedback)}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }).join('');
+
+    stack.querySelectorAll('[data-check-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.noteChecks[btn.dataset.checkKey] = Number(btn.dataset.checkOpt);
+        renderStudyNotes();
+      });
+    });
+
+    stack.querySelectorAll('[data-jump-vid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vid = VIDEOS_BY_ID[btn.dataset.jumpVid];
+        if (!vid) return;
+        ui.studyModule = vid.module;
+        ui.videoShowAll = false;
+        ui.activeVideoId = vid.id;
+        ui.studyMode = 'videos';
+        renderStudy();
+        const player = document.getElementById('video-player-shell');
+        if (player) player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
   }
 
   function getFilteredFlashcards() {

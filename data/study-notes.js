@@ -15,7 +15,7 @@ window.EXAM_DATA.MODULES = [
     title: 'Xử lý dữ liệu & Kỹ thuật hệ thống AI',
     shortTitle: 'Dữ liệu & Hệ thống AI',
     examMinutes: 20,
-    summary: 'NumPy, Pandas, Scikit-Learn API, phòng tránh Data Leakage, xử lý mất cân bằng (SMOTE), TF-IDF/NLP, PySpark, Idempotency, Docker và SRE cho hệ thống AI/LLM.'
+    summary: 'NumPy đi từng bước từ số 0 (tạo mảng → cắt lát → reshape → axis/broadcasting), Pandas, Scikit-Learn Pipeline chống Data Leakage, SMOTE, TF-IDF và kỹ thuật vận hành hệ thống AI.'
   },
   {
     id: 'C',
@@ -23,15 +23,15 @@ window.EXAM_DATA.MODULES = [
     title: 'Kiến thức AI & Tư duy sản phẩm AI',
     shortTitle: 'AI & Sản phẩm AI',
     examMinutes: 25,
-    summary: 'Machine Learning kinh điển, Recommender Systems, Deep Learning, LLM/RAG, PEFT/QLoRA, Model Serving và khung 5 bước thiết kế sản phẩm AI thực chiến.'
+    summary: 'Machine Learning cơ bản (Linear/Logistic, KNN, K-Means, Cây quyết định, Random Forest, SVM, Naive Bayes), Deep Learning, LLM/RAG và khung 5 bước tư duy sản phẩm AI.'
   },
   {
     id: 'D',
     code: 'Module D',
-    title: 'Đạo đức AI, Bảo mật LLM & Vận hành',
-    shortTitle: 'Đạo đức & Bảo mật AI',
+    title: 'Tư duy Logic, Đạo đức & Bảo mật AI',
+    shortTitle: 'Logic, Đạo đức & Bảo mật',
     examMinutes: 15,
-    summary: 'AI Ethics (Bias, Proxy, Explainability, Bản quyền, Human-in-the-loop), Bảo mật LLM (Direct/Indirect Prompt Injection, DP-SGD, Verifier) và xử lý sự cố mô hình AI thực tế.'
+    summary: 'Tư duy phản biện dữ liệu (Nghịch lý Simpson, Tương quan vs Nhân quả, Thiên vị sống sót), Đạo đức AI (Bias, Proxy, Explainability, HITL) và Bảo mật LLM (Prompt Injection, PII, Verifier).'
   }
 ];
 
@@ -40,35 +40,35 @@ window.EXAM_DATA.SPRINT_PLAN = [
     day: 'Ngày 1 (Thứ 3, 22/12)',
     focus: 'Module A — Toán & Tư duy Định lượng',
     tasks: [
-      { id: 'd1-t1', text: 'Ôn Xác suất Bayes, Confusion Matrix (Precision/Recall/F1/PR-AUC), Focal Loss và A/B testing mô hình AI' },
-      { id: 'd1-t2', text: 'Ôn Toán cao cấp & Ma trận cho AI: nhân ma trận, định thức, hạng, trị riêng, SVD, chuẩn L1/L2, đạo hàm riêng, Chain Rule, PDF và Hessian' },
-      { id: 'd1-t3', text: 'Luyện bộ 70 câu Module A (trọng tâm 30 câu Tính toán Ma trận + 23 câu Xác suất) và dùng Lab Ma trận 2×2 + Confusion Matrix' }
+      { id: 'd1-t1', text: 'Đọc bảng mẹo tính nhẩm không cần máy tính + học xong Phần 1–4 Ôn trọng tâm Module A (làm hết các câu Thử nhanh)' },
+      { id: 'd1-t2', text: 'Xem các video ngắn còn hổng ở Module A (Ma trận, Định thức, Nghịch đảo, Trị riêng, Bayes)' },
+      { id: 'd1-t3', text: 'Luyện bộ 70 câu Module A (trọng tâm 30 câu Tính toán Ma trận + 23 câu Xác suất) và dùng Lab Ma trận 2×2' }
     ]
   },
   {
     day: 'Ngày 2 (Thứ 4, 23/12)',
-    focus: 'Module B — Xử lý dữ liệu & Kỹ thuật hệ thống AI',
+    focus: 'Module B — NumPy từ số 0, Pandas & Tiền xử lý AI',
     tasks: [
-      { id: 'd2-t1', text: 'Ôn NumPy (axis, broadcasting), Pandas (loc/iloc, merge, NaN, trùng lặp) và xử lý văn bản NLP (BoW, TF-IDF)' },
-      { id: 'd2-t2', text: 'Ôn Scikit-Learn Pipeline chống Data Leakage, One-Hot Encoding, SMOTE, PySpark, Idempotency, Docker và SRE cho LLM API' },
+      { id: 'd2-t1', text: 'Học lần lượt NumPy Phần 1 → 2 → 3 → 4 trong Ôn trọng tâm (và xem đúng thứ tự Video Bước 1 → 4 trước khi xem Bước 5 Bài tập)' },
+      { id: 'd2-t2', text: 'Học tiếp Pandas cơ bản (Phần 5) và Scikit-Learn Pipeline chống Data Leakage (Phần 6)' },
       { id: 'd2-t3', text: 'Luyện bộ 45 câu Module B (16 câu NumPy, 24 câu Trace Code Python/Pandas/Sklearn, Data Leakage & hệ thống AI) đạt trên 85%' }
     ]
   },
   {
     day: 'Ngày 3 (Thứ 5, 24/12)',
-    focus: 'Module C (Phần 1) — Machine Learning, Deep Learning & LLM',
+    focus: 'Module C (Phần 1) — Thuật toán ML cơ bản & Đánh giá',
     tasks: [
-      { id: 'd3-t1', text: 'Nắm bảng so sánh các thuật toán ML (Linear/Logistic/Softmax, KNN, Naive Bayes, SVM, RF/XGBoost, K-Means, MLP) và Regularization L1/L2' },
-      { id: 'd3-t2', text: 'Ôn Recommender Systems, Transformer, Prompting vs RAG vs Fine-tuning, PEFT/QLoRA, RAG Triad và Model Serving (KV-Cache/TTFT)' },
-      { id: 'd3-t3', text: 'Luyện bộ 55 câu Module C (trọng tâm 27 câu Thuật toán ML cơ bản thực tính + DL/CNN/LLM/RAG/Product) và lật hết flashcard nhóm C' }
+      { id: 'd3-t1', text: 'Học Phần 1–3 Ôn trọng tâm Module C (Linear/Logistic, KNN, K-Means, Cây quyết định, Random Forest, SVM, Naive Bayes, Overfitting)' },
+      { id: 'd3-t2', text: 'Xem các video ngắn (13–26 phút) về thuật toán bạn chưa vững rồi luyện bộ 27 câu Thuật toán ML cơ bản' },
+      { id: 'd3-t3', text: 'Học tiếp Phần 4 (RAG/LLM/LoRA) và lật hết flashcard Module C' }
     ]
   },
   {
     day: 'Ngày 4 (Thứ 6, 25/12)',
-    focus: 'Module C (Tư duy sản phẩm AI) + Module D (Đạo đức & Bảo mật AI)',
+    focus: 'Module C (Tư duy sản phẩm AI) + Module D (Logic, Đạo đức & Bảo mật)',
     tasks: [
       { id: 'd4-t1', text: 'Thuộc khung 5 bước Tư duy sản phẩm AI và bấm giờ 7 phút viết ít nhất 3 bài tình huống trong 10 đề Tự luận AI' },
-      { id: 'd4-t2', text: 'Ôn Tư duy Logic dữ liệu AI (Simpson\'s Paradox, Causation, Survivorship, Peeking), AI Ethics, Prompt Injection và luyện 30 câu Module D' },
+      { id: 'd4-t2', text: 'Ôn Tư duy Logic dữ liệu AI (Nghịch lý Simpson, Nhân quả, Thiên vị sống sót), AI Ethics, Prompt Injection và luyện 30 câu Module D' },
       { id: 'd4-t3', text: 'Lọc lại toàn bộ câu từng làm sai trên web và làm lại cho sạch lỗi' }
     ]
   },
@@ -76,7 +76,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     day: 'Ngày 5 (Thứ 7, 26/12) & Sáng 27/12',
     focus: 'Thi thử 90 phút & Chốt bài trước hạn 12h00',
     tasks: [
-      { id: 'd5-t1', text: 'Chạy ít nhất 1 đề Thi thử 90 phút (40 câu random + 2 tình huống) đúng thời gian thật' },
+      { id: 'd5-t1', text: 'Chạy ít nhất 1 đề Thi thử 90 phút (40 câu đúng ma trận đề thật + 2 tình huống) đúng thời gian thật' },
       { id: 'd5-t2', text: 'Chỉ ôn vá đúng module có điểm thấp nhất sau bài thi thử, kiểm tra mạng/trình duyệt và ngủ sớm trước 23h' },
       { id: 'd5-t3', text: 'Sáng 27/12 (8h30–10h00): Vào thi chính thức sớm hơn hạn chót 12h00 ít nhất 2 tiếng' }
     ]
@@ -86,169 +86,385 @@ window.EXAM_DATA.SPRINT_PLAN = [
 window.EXAM_DATA.STUDY_NOTES = {
   A: [
     {
-      title: 'Mẹo tính nhẩm nhanh KHÔNG CẦN máy tính cầm tay (Toán cấp 3 – Năm nhất)',
+      step: 'Mẹo thi',
+      title: '5 mẹo tính nhẩm nhanh KHÔNG CẦN máy tính cầm tay (Toán cấp 3 – Năm nhất)',
+      intro: 'Đi thi không được dùng máy tính cầm tay nên nắm 5 mẹo rút gọn này giúp bạn làm gọn mọi câu Toán AI trong 15–30 giây.',
       points: [
-        '**Mẹo Bayes 10 giây (quy về 1.000 mẫu):** Gặp bài toán % như tỷ lệ bệnh 10%, xét nghiệm đúng 90%, báo nhầm 10% → đừng nhân số thập phân `0.9 × 0.1`! Hãy giả sử có **1.000 người**: 100 người bệnh → 90 ca đúng; 900 người khỏe → 90 ca báo nhầm → xác suất bệnh thật = `90 / (90 + 90) = 50%`.',
-        '**Mẹo Trị riêng 2×2 bằng Hệ thức Vi-ét (Toán lớp 9):** Ma trận `[[a, b], [c, d]]` có hai trị riêng `λ₁, λ₂` luôn thỏa: `λ₁ + λ₂ = a + d` (tổng đường chéo chính) và `λ₁ · λ₂ = ad - bc` (định thức). Thử nhanh 4 đáp án xem cặp nào khớp tổng và tích là ra trong 5 giây!',
-        '**Mẹo Logarit & Mũ lớp 12 cho AI:** Thuộc lòng `log₂(1) = 0`, `log₂(1/2) = -1`, `log₂(1/4) = -2`, `log₂(1/8) = -3`, `e⁰ = 1`, `e^(ln a) = a`, `ln(1) = 0`. Dùng trực tiếp cho Entropy, Cross-Entropy và Softmax.',
-        '**Mẹo Căn bậc hai (Bộ ba Py-ta-go) cho Chuẩn L2 / Khoảng cách:** Nhớ ngay `√(3² + 4²) = 5`, `√(6² + 8²) = 10`, `√(1² + 2² + 2²) = √9 = 3`. Khi so sánh khoảng cách KNN / K-Means, chỉ cần so sánh **bình phương khoảng cách** `dx² + dy²` — KHÔNG cần khai căn!',
-        '**Mẹo Định thức 3×3 & Ma trận tam giác:** Nếu toàn bộ số dưới (hoặc trên) đường chéo chính bằng 0, định thức bằng đúng tích đường chéo chính (`a₁₁ · a₂₂ · a₃₃`). Nếu có 2 hàng/cột tỷ lệ nhau thì `det = 0` ngay lập tức.'
+        '**Mẹo Bayes 10 giây (quy về 1.000 mẫu):** Gặp đề tỷ lệ bệnh 10%, xét nghiệm đúng 90%, báo nhầm 10% → đừng nhân số thập phân `0.9 × 0.1`! Hãy giả sử có **1.000 người**: 100 người bệnh → 90 ca đúng; 900 người khỏe → 90 ca nhầm → xác suất bệnh thật = `90 / (90 + 90) = 50%`.',
+        '**Mẹo Trị riêng 2×2 bằng Hệ thức Vi-ét (Toán lớp 9):** Ma trận `[[a, b], [c, d]]` có hai trị riêng `λ₁, λ₂` luôn thỏa: `λ₁ + λ₂ = a + d` (tổng đường chéo chính) và `λ₁ · λ₂ = ad - bc` (định thức). Thử nhanh 4 đáp án xem cặp nào khớp tổng và tích!',
+        '**Mẹo Logarit & Mũ lớp 12:** Thuộc lòng `log₂(1) = 0`, `log₂(1/2) = -1`, `log₂(1/4) = -2`, `log₂(1/8) = -3`, `e⁰ = 1`, `e^(ln a) = a`, `ln(1) = 0`.',
+        '**Mẹo Py-ta-go cho Chuẩn L2 / Khoảng cách:** Nhớ `√(3² + 4²) = 5`, `√(6² + 8²) = 10`, `√(1² + 2² + 2²) = √9 = 3`. Khi so sánh điểm nào gần hơn (KNN/K-Means), chỉ cần so sánh **bình phương khoảng cách** `dx² + dy²` — KHÔNG cần khai căn!',
+        '**Mẹo Định thức 3×3:** Ma trận tam giác (mọi số dưới hoặc trên đường chéo chính bằng 0) có định thức đúng bằng tích đường chéo chính. Nếu có 2 hàng/cột tỷ lệ nhau thì `det = 0` ngay lập tức.'
       ]
     },
     {
-      title: 'Xác suất điều kiện, Định lý Bayes, Phân phối & Entropy',
+      step: 'Phần 1',
+      title: 'Phép nhân ma trận, Định thức & Nghịch đảo 2×2',
+      intro: 'Trong AI, dữ liệu là một bảng số (ma trận) và mô hình là các bảng trọng số nhân với nhau. Nhân ma trận luôn theo quy tắc: lấy **Hàng** bên trái nhân từng cặp với **Cột** bên phải rồi cộng lại.',
+      videoId: 'uLVYqucHrrc',
       points: [
-        'Công thức Bayes: `P(A|B) = [P(B|A) × P(A)] / P(B)`, với xác suất toàn phần `P(B) = P(B|A)P(A) + P(B|¬A)P(¬A)`.',
-        'Bẫy tỷ lệ nền (Base Rate Fallacy): Khi bệnh hiếm (VD: 1% dân số mắc) và xét nghiệm chính xác 95%, xác suất thực sự mắc bệnh khi ra dương tính thường thấp hơn rất nhiều so với 95%.',
-        'Độc lập thống kê: A và B độc lập khi `P(A ∩ B) = P(A) × P(B)`, khác xung khắc (`P(A ∩ B) = 0`). Phân phối Nhị thức `Bin(n, p)`: `P(X = k) = C(n, k) · p^k · (1 - p)^(n - k)`.',
-        'Kỳ vọng & Phương sai rời rạc: `E[X] = ∑ x · P(x)` và `Var(X) = E[X²] - (E[X])²`. Trong Naive Bayes, dùng **Laplace Smoothing (+1)** để tránh một từ chưa từng gặp làm tích xác suất về đúng 0.',
-        'Entropy (Lý thuyết thông tin / Decision Tree): `H = -∑ pᵢ log₂(pᵢ)` đạt cực đại `1.0 bit` khi 2 lớp cân bằng 50/50 và bằng `0` khi nút thuần khiết 100%.'
-      ]
+        'Điều kiện nhân được: `(m × k)` nhân `(k × n)` ra `(m × n)` (hai số ở giữa phải bằng nhau). Không giao hoán (`AB ≠ BA`); khi chuyển vị hoặc nghịch đảo tích phải **đảo thứ tự**: `(AB)ᵀ = Bᵀ Aᵀ`, `(AB)⁻¹ = B⁻¹ A⁻¹`.',
+        'Định thức cấp 2: `det([[a, b], [c, d]]) = a·d - b·c`. Ma trận có nghịch đảo khi và chỉ khi `det ≠ 0` (nếu `det = 0` gọi là suy biến, có hàng/cột lặp tỷ lệ nhau).',
+        'Nghịch đảo cấp 2: đổi chỗ `a` và `d`, đổi dấu `b` và `c`, rồi chia cho `det`: `A⁻¹ = (1/det) · [[d, -b], [-c, a]]`.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay từng bước: Nhân ma trận & tìm nghịch đảo',
+        code: 'A = [[1, 2],    B = [[2, 0],\n     [3, 4]]         [1, 3]]\n→ Hàng 1 × Cột 1 = 1×2 + 2×1 = 4\n→ Hàng 1 × Cột 2 = 1×0 + 2×3 = 6\n→ Hàng 2 × Cột 1 = 3×2 + 4×1 = 10\n→ Hàng 2 × Cột 2 = 3×0 + 4×3 = 12\nKết quả A × B = [[4, 6], [10, 12]]',
+        walk: 'Kiểm tra nhanh `det(A) = 1×4 - 2×3 = -2 ≠ 0` → A khả nghịch; `A⁻¹ = (1/-2) · [[4, -2], [-3, 1]] = [[-2, 1], [1.5, -0.5]]`.'
+      },
+      check: {
+        question: 'Thử nhanh trước khi sang Phần 2: Cho ma trận `M = [[2, 3], [4, k]]`. Với giá trị `k` nào thì `det(M) = 0` (không có nghịch đảo)?',
+        options: ['k = 5', 'k = 6', 'k = 8', 'k = 3'],
+        answer: 1,
+        feedback: 'Đúng rồi! `det(M) = 2·k - 3·4 = 2k - 12 = 0` → `k = 6` (lúc đó hàng 2 đúng gấp đôi hàng 1).'
+      }
     },
     {
-      title: 'Thống kê cho dữ liệu AI & A/B Testing mô hình',
+      step: 'Phần 2',
+      title: 'Hạng ma trận, Trị riêng (Eigenvalues), Chuẩn vector & PCA/SVD',
+      intro: 'Hạng (`rank`) là số hàng "thật sự mới" (không thể ghép từ các hàng khác). Trị riêng `λ` là hệ số phóng to/thu nhỏ dọc theo hướng đặc biệt `v` (`Av = λv`) — đây là gốc rễ của thuật toán giảm chiều PCA.',
+      videoId: 'U5upyZVGwiM',
       points: [
-        'Mean (trung bình) nhạy với ngoại lai (outliers); Median (trung vị) bền vững hơn — rất quan trọng khi chọn phương pháp điền giá trị thiếu (imputation) cho đặc trưng lệch phân phối trước khi đưa vào mô hình ML.',
-        'p-value trong A/B testing mô hình AI là xác suất quan sát được chênh lệch lớn ít nhất như thực tế nếu hai mô hình thực chất như nhau (H0 đúng) — KHÔNG phải xác suất H0 đúng.',
-        'PR-AUC vs ROC-AUC: trên dữ liệu mất cân bằng cực độ (gian lận, lỗi hiếm), PR-AUC phản ánh trung thực hơn vì không bị làm mờ bởi số lượng TN khổng lồ.'
-      ]
+        '**Tìm nhanh Trị riêng 2×2:** Dùng hệ thức Vi-ét: `λ₁ + λ₂ = trace(A)` (tổng đường chéo chính) và `λ₁ · λ₂ = det(A)`.',
+        '**Chuẩn vector (Norms):** `L1 = ∑|xᵢ|` (dùng cho Lasso), `L2 = √(∑xᵢ²)` (độ dài Euclid, dùng cho Ridge), `L∞ = max|xᵢ|`. Hai vector vuông góc (trực giao) khi tích vô hướng `u · v = 0`.',
+        '**PCA vs LDA vs SVD:** PCA không cần nhãn, tìm trục giữ phương sai lớn nhất (bắt buộc chuẩn hóa dữ liệu trước!). LDA có dùng nhãn để tách lớp. SVD tách được MỌI ma trận `m×n` thành `U · Σ · Vᵀ` (số giá trị dương trên `Σ` đúng bằng `rank`).'
+      ],
+      example: {
+        label: 'Ví dụ nhẩm tay Trị riêng trong 5 giây bằng Vi-ét',
+        code: 'Cho A = [[4, 1],\n         [2, 3]]\nBước 1: Tổng đường chéo chính trace(A) = 4 + 3 = 7\nBước 2: Định thức det(A) = 4×3 - 1×2 = 10\nBước 3: Tìm 2 số có Tổng = 7, Tích = 10 → λ₁ = 5, λ₂ = 2!',
+        walk: 'Không cần giải phương trình rườm rà `det(A - λI) = 0`, chỉ cần nhẩm 2 số có tổng 7 và tích 10 như Toán lớp 9!'
+      },
+      check: {
+        question: 'Thử nhanh: Vector `x = (3, -4)` có chuẩn L1 (tổng trị tuyệt đối) và chuẩn L2 (độ dài Euclid) lần lượt là:',
+        options: ['L1 = -1, L2 = 5', 'L1 = 7, L2 = 5', 'L1 = 7, L2 = 25', 'L1 = 5, L2 = 7'],
+        answer: 1,
+        feedback: 'Chính xác! `L1 = |3| + |-4| = 7`, còn `L2 = √(3² + (-4)²) = √25 = 5` (bộ ba Py-ta-go 3-4-5).'
+      }
     },
     {
-      title: 'Ma trận, Định thức, Hạng & Trị riêng (Đại số tuyến tính)',
+      step: 'Phần 3',
+      title: 'Xác suất điều kiện, Định lý Bayes, Phân phối Nhị thức & Entropy',
+      intro: 'Xác suất điều kiện `P(A|B)` nghĩa là: *"Thu hẹp không gian mẫu chỉ còn những trường hợp xảy ra B, rồi đếm xem trong đó có bao nhiêu phần thỏa A"*.',
+      videoId: 'BGrx2DXI3kw',
       points: [
-        'Nhân ma trận: `(m × k) × (k × n) = (m × n)`. Không có tính giao hoán (`AB ≠ BA`). Quy tắc đảo thứ tự cực hay bẫy: `(AB)ᵀ = Bᵀ Aᵀ` và `(AB)⁻¹ = B⁻¹ A⁻¹`.',
-        'Định thức 2×2: `det([[a, b], [c, d]]) = ad - bc`. Ma trận vuông khả nghịch (invertible) khi và chỉ khi `det(A) ≠ 0` (tương đương hạng đầy đủ `rank(A) = n`, các cột độc lập tuyến tính). Nếu `det(A) = 0` gọi là ma trận suy biến (singular).',
-        'Hạng ma trận (`rank`): số hàng (hoặc cột) độc lập tuyến tính tối đa. Trong hồi quy tuyến tính `w = (XᵀX)⁻¹ Xᵀ y`, nếu các đặc trưng bị đa cộng tuyến thì `XᵀX` suy biến — thêm Ridge `+ λI` giúp `(XᵀX + λI)` luôn khả nghịch.',
-        'Trị riêng & Vector riêng: `Av = λv` (`v ≠ 0`), tìm bằng `det(A - λI) = 0`. Hai mẹo tính siêu nhanh: tổng các trị riêng bằng vết (`∑λᵢ = trace(A)`) và tích các trị riêng bằng định thức (`∏λᵢ = det(A)`).',
-        'Chuẩn vector (Norms): `||x||₁ = ∑|xᵢ|` (L1 — Lasso), `||x||₂ = √(∑xᵢ²)` (L2 — Euclid/Ridge), `||x||∞ = max|xᵢ|`. Ma trận trực giao `Q` thỏa `QᵀQ = I` (`Q⁻¹ = Qᵀ`), giữ nguyên độ dài và góc vector.',
-        'Phân rã SVD: Mọi ma trận `A (m×n)` hạng `r` đều phân rã được thành `U (m×m) · Σ (m×n) · Vᵀ (n×n)`, trong đó `Σ` có đúng `r` giá trị kỳ dị dương `σ₁ ≥ ... ≥ σᵣ > 0` (bằng căn bậc hai các trị riêng khác 0 của `AᵀA`).'
-      ]
+        '**Độc lập vs Xung khắc:** Độc lập: `P(A ∩ B) = P(A)·P(B)` (cái này xảy ra không ảnh hưởng cái kia). Xung khắc: `P(A ∩ B) = 0` (không thể cùng xảy ra).',
+        '**Định lý Bayes & Bẫy tỷ lệ nền:** Khi bệnh rất hiếm (VD 1% dân số), số người khỏe đông gấp 99 lần người bệnh nên dù máy báo nhầm chỉ 10%, số ca báo nhầm vẫn đông áp đảo số ca bệnh thật.',
+        '**Phân phối Nhị thức `Bin(n, p)`:** Lặp `n` lần độc lập với xác suất thành công `p` → Kỳ vọng `E[X] = n·p`, Phương sai `Var(X) = n·p·(1-p)`, Độ lệch chuẩn `σ = √Var`.',
+        '**Entropy (độ lẫn lộn):** `H = -∑ pᵢ log₂(pᵢ)`. Khi 2 lớp 50/50 thì `H = 1.0 bit` (lẫn lộn nhất); khi 100% một lớp thì `H = 0`.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay Bayes không dùng máy tính',
+        code: 'Tỷ lệ hàng lỗi = 10%. Máy phát hiện đúng 90% hàng lỗi, báo nhầm 10% hàng đạt.\nGiả sử có 1.000 sản phẩm:\n  • 100 chiếc lỗi  → máy bắt đúng 90% = 90 chiếc\n  • 900 chiếc đạt  → máy báo nhầm 10% = 90 chiếc\nTổng số bị máy báo lỗi = 90 + 90 = 180 chiếc.\n→ Xác suất lỗi thật khi máy báo = 90 / 180 = 50%!',
+        walk: 'Quy về 1.000 mẫu biến phép chia số thập phân khó thành phép chia số nguyên `90/180 = 1/2` cực dễ!'
+      },
+      check: {
+        question: 'Thử nhanh: Một mô hình có độ chính xác `p = 0.9` chạy trên `n = 100` mẫu độc lập. Kỳ vọng số mẫu đúng `E[X]` và độ lệch chuẩn `σ = √(n·p·(1-p))` là:',
+        options: ['E = 90, σ = 9', 'E = 90, σ = 3', 'E = 90, σ = 10', 'E = 10, σ = 3'],
+        answer: 1,
+        feedback: 'Chuẩn! `E = 100 × 0.9 = 90`, `Var = 100 × 0.9 × 0.1 = 9` → `σ = √9 = 3`.'
+      }
     },
     {
-      title: 'Giải tích cao cấp: Đạo hàm riêng, Chain Rule, Tích phân & Hessian',
+      step: 'Phần 4',
+      title: 'Giải tích cho AI: Đạo hàm, Gradient Descent, Hàm lồi & Hessian',
+      intro: 'Huấn luyện AI thực chất là bài toán **tìm điểm thấp nhất của hàm sai số (Loss)** bằng đạo hàm Toán lớp 12: đạo hàm dương thì lùi lại, đạo hàm âm thì tiến lên!',
       points: [
-        'Đạo hàm riêng & Gradient: `∇f(x, y) = (∂f/∂x, ∂f/∂y)` là vector chỉ hướng hàm tăng nhanh nhất. Gradient Descent đi ngược hướng: `w_new = w - η · ∇f(w)`.',
-        'Quy tắc dây chuyền (Chain Rule): `∂y/∂w = (∂y/∂z) · (∂z/∂w)` — nền tảng của lan truyền ngược (Backpropagation). Nhớ công thức đạo hàm Sigmoid: `σ\'(z) = σ(z)(1 - σ(z))`, đạt cực đại `0.25` tại `z = 0`.',
-        'Tích phân & Hàm mật độ xác suất (PDF): Hàm `f(x) ≥ 0` là PDF hợp lệ khi `∫ f(x) dx = 1`. Xác suất `P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx`, kỳ vọng `E[X] = ∫ x·f(x) dx`.',
-        'Đạo hàm bậc hai, Hessian & Tính lồi: Hàm 1 biến lồi khi `f\'\'(x) ≥ 0`. Hàm nhiều biến lồi khi ma trận Hessian `H` nửa xác định dương (mọi trị riêng `λᵢ ≥ 0`). Tại điểm dừng `∇f = 0`: mọi `λ > 0` → cực tiểu cục bộ; mọi `λ < 0` → cực đại cục bộ; có cả `λ > 0` và `λ < 0` → điểm yên ngựa (Saddle Point).',
-        'Log-Likelihood: `ln(a·b) = ln(a) + ln(b)` giữ nguyên điểm cực đại `argmax`, biến tích nhiều xác suất nhỏ thành tổng để tránh tràn số dưới (underflow) và dễ lấy đạo hàm.'
-      ]
-    },
-    {
-      title: 'Đại số tuyến tính & Giảm chiều (PCA, SVD, LDA)',
-      points: [
-        'Tích vô hướng (Dot product): u · v = ||u|| ||v|| cos(θ). Nếu u · v = 0 thì hai vector trực giao (vuông góc).',
-        'Cosine Similarity chỉ đo góc (hướng) giữa 2 vector, không phụ thuộc độ dài — rất hay dùng cho văn bản (TF-IDF, embeddings).',
-        'PCA (Unsupervised): tìm các trục trực giao giữ lại phương sai (variance) lớn nhất. Bắt buộc chuẩn hóa dữ liệu (StandardScaler) trước khi chạy PCA.',
-        'SVD phân rã mọi ma trận m×n thành U Σ Vᵀ (dùng trong PCA và Recommender Systems). LDA (Supervised) giảm chiều sao cho tách biệt các nhãn lớp tốt nhất.'
-      ]
-    },
-    {
-      title: 'Giải tích, Gradient & Tối ưu lồi (Convex Optimization)',
-      points: [
-        'Gradient ∇f(x) chỉ hướng hàm tăng nhanh nhất; Gradient Descent đi ngược hướng (-∇f(x)) với bước học learning rate η.',
-        'Learning rate quá lớn → dao động hoặc phân kỳ (loss tăng vọt); quá nhỏ → hội tụ rất chậm.',
-        'Hàm lồi (Convex): mọi cực tiểu cục bộ (local minimum) đều là cực tiểu toàn cục (global minimum). Linear Regression (MSE) và Logistic Regression (Cross-Entropy) là bài toán lồi; Mạng nơ-ron sâu (MLP/CNN/Transformer) là bài toán KHÔNG lồi.',
-        'Focal Loss (`-α(1 - pₜ)^γ log(pₜ)`): rất hay gặp trong đề Vin — tự động giảm trọng số các mẫu dễ phân loại để ép mô hình tập trung vào mẫu khó khi dữ liệu mất cân bằng cực độ. Matrix Factorization (`R ≈ P·Qᵀ`) giảm chiều ma trận tương tác trong hệ thống gợi ý.'
-      ]
+        '**Gradient Descent:** Công thức cập nhật `w_mới = w_cũ - η · f\'(w_cũ)` (`η` là tốc độ học — bước nhảy). `η` quá lớn → nhảy lố qua đáy (phân kỳ); `η` quá nhỏ → bò rất chậm.',
+        '**Quy tắc dây chuyền (Chain Rule — đạo hàm hàm hợp lớp 11–12):** `∂y/∂w = (∂y/∂z) · (∂z/∂w)`. Với hàm Sigmoid `σ(z) = 1/(1 + e⁻ᶻ)` có đạo hàm đẹp `σ\'(z) = σ(z)(1 - σ(z))`, lớn nhất là `0.25` tại `z = 0`.',
+        '**Xét cực trị bằng Hessian (giống xét dấu `f\'\'(x)` lớp 12):** Tại điểm dừng `∇f = 0`, mọi trị riêng của Hessian đều dương → cực tiểu; đều âm → cực đại; **có cả dương lẫn âm → điểm yên ngựa (Saddle Point)**.',
+        '**Hàm lồi & Đánh giá:** Linear Regression (MSE) và Logistic Regression (BCE) là hàm lồi (chỉ có 1 đáy duy nhất); mạng nơ-ron sâu là không lồi. Trên dữ liệu mất cân bằng cực độ, dùng **PR-AUC** (không bị che mờ bởi TN khổng lồ) và **Focal Loss**.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay 1 bước Gradient Descent',
+        code: 'Cho hàm lỗi f(w) = (w - 3)² + 5. Đang đứng ở w = 5, tốc độ học η = 0.25.\nBước 1: Tính đạo hàm f\'(w) = 2(w - 3)\nBước 2: Thay w = 5 → f\'(5) = 2 × (5 - 3) = 4\nBước 3: Cập nhật w_mới = 5 - 0.25 × 4 = 5 - 1 = 4.0',
+        walk: 'Thấy ngay `w` dịch từ `5` về `4.0`, tiến sát đáy thật là `w = 3`!'
+      },
+      check: {
+        question: 'Thử nhanh: Tại điểm dừng `∇f = 0`, ma trận Hessian có 2 trị riêng là `λ₁ = 5` và `λ₂ = -3`. Điểm đó là:',
+        options: ['Cực tiểu cục bộ', 'Cực đại cục bộ', 'Điểm yên ngựa (Saddle Point)', 'Cực tiểu toàn cục'],
+        answer: 2,
+        feedback: 'Chính xác! Một hướng cong lên (`+5`), một hướng cong xuống (`-3`) giống yên con ngựa → Điểm yên ngựa!'
+      }
     }
   ],
   B: [
     {
-      title: 'NumPy & Pandas tiền xử lý dữ liệu cho AI',
+      step: 'NumPy · Phần 1',
+      title: 'Làm quen mảng NumPy 1D/2D, kích thước `shape` & tại sao nhanh hơn List',
+      intro: 'Hãy tưởng tượng mảng NumPy 1 chiều giống **1 hàng số**, còn mảng 2 chiều giống **1 bảng Excel** có số hàng và số cột cố định. Trước khi cắt mảng hay làm bài tập, bạn chỉ cần hiểu thật chắc `shape`!',
+      videoId: 'P0ope9UjdfM',
       points: [
-        'NumPy `axis=0` tính dọc theo từng cột (nén hàng); `axis=1` tính ngang theo từng hàng (nén cột). Dùng `np.argmax(probs, axis=1)` để lấy nhãn dự đoán từ đầu ra Softmax.',
-        'Broadcasting & `keepdims=True`: Hai chiều tương thích nếu bằng nhau hoặc một trong hai bằng 1 (so khớp từ chiều cuối lên đầu). VD: chuẩn hóa từng hàng ma trận `(10, 4)` phải viết `X - X.mean(axis=1, keepdims=True)` để giữ shape `(10, 1)`.',
-        'Phép toán & biến đổi mảng ML: `A * B` là nhân từng phần tử (Hadamard), còn `A @ B` / `np.matmul` là nhân ma trận chuẩn; `X.reshape(batch, -1)` tự suy ra chiều trải phẳng; `a[1:, :2]` cắt mảng 2D; Boolean masking `x[x < 0] = 0` (chính là ReLU); `vstack` ghép dọc (`axis=0`) và `hstack` ghép ngang (`axis=1`).',
-        'Vectorization: `ndarray` lưu liên tiếp cùng kiểu dữ liệu trong bộ nhớ C và thực thi bằng BLAS/SIMD nên nhanh hơn vòng lặp `for` thuần của Python hàng chục đến hàng trăm lần.',
-        'Pandas `loc` truy cập theo nhãn (inclusive cả 2 đầu), còn `iloc` truy cập theo vị trí nguyên (exclusive đầu cuối). Ghép bảng đặc trưng dùng `pd.merge(..., how="left")`, tạo feature theo nhóm bằng `groupby(...).transform("mean")`, lọc trùng bản ghi mới nhất bằng `drop_duplicates(subset=[...], keep="last")`.',
-        'Xử lý `NaN`: `dropna()` xóa dòng/cột thiếu, `fillna()` điền giá trị (mean/median/mode). Lưu ý: `np.nan == np.nan` trả về `False`, phải kiểm tra bằng `isna()`.'
-      ]
+        '**Kích thước `shape`:** Luôn đọc theo thứ tự **`(số hàng, số cột)`**. VD bảng có 2 hàng, 3 cột thì `a.shape == (2, 3)`. Mảng 1 chiều có 4 số thì `shape == (4,)`.',
+        '**Phép toán theo từng ô:** Khi viết `a + 10` hay `a * 2`, NumPy tự cộng/nhân thẳng vào **mọi phần tử** mà không cần viết vòng lặp `for`.',
+        '**Tại sao nhanh hơn List Python gấp trăm lần (Vectorization):** Mảng NumPy lưu các số cùng kiểu nằm liền kề nhau trong bộ nhớ C và tính song song ở mức phần cứng (BLAS/SIMD), không phải kiểm tra kiểu dữ liệu từng phần tử như List.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay: Đọc `shape` và nhân số thường',
+        code: 'import numpy as np\na = np.array([[1, 2, 3],   # Hàng 0\n              [4, 5, 6]])  # Hàng 1\nprint(a.shape)   # → (2, 3)  (2 hàng, 3 cột)\nprint(a * 10)    # → [[10, 20, 30], [40, 50, 60]]',
+        walk: 'Đếm số cặp ngoặc vuông bên trong = 2 hàng; đếm số phần tử trong mỗi hàng = 3 cột → `shape = (2, 3)`.'
+      },
+      check: {
+        question: 'Thử nhanh trước khi sang Phần 2: Mảng `m = np.array([[1, 2], [3, 4], [5, 6]])` có `m.shape` là bao nhiêu?',
+        options: ['(2, 3)', '(3, 2)', '(6,)', '(3, 3)'],
+        answer: 1,
+        feedback: 'Đúng rồi! `m` có 3 hàng và mỗi hàng có 2 cột nên `m.shape = (3, 2)`. Giờ bạn đã sẵn sàng học cắt mảng ở Phần 2!'
+      }
     },
     {
-      title: 'Scikit-Learn, Data Leakage, Mất cân bằng & NLP cơ bản',
+      step: 'NumPy · Phần 2',
+      title: 'Lấy phần tử, Cắt mảng (`Slicing`) & Lọc điều kiện (`Boolean Mask`)',
+      intro: 'Đây là phần hay nhầm nhất với người mới! Chỉ cần nhớ **2 quy tắc vàng**: (1) Python/NumPy luôn đếm chỉ số bắt đầu từ **`0`**; (2) Cắt `start:end` lấy từ `start` đến **TRƯỚC `end`** (không lấy `end`).',
+      videoId: '_zJoV5NGXW4',
       points: [
-        'Data Leakage: Tuyệt đối KHÔNG gọi `fit()` (của Scaler, Imputer, Vectorizer, PCA) trên toàn bộ tập dữ liệu trước khi chia `train_test_split`. Quy tắc vàng: `fit_transform(X_train)` rồi chỉ `transform(X_test)` (gói trong `sklearn.pipeline.Pipeline`).',
-        'Mã hóa & Mất cân bằng: Biến phân loại không có thứ tự dùng **One-Hot Encoding** cho mô hình tuyến tính/KNN (tránh áp đặt thứ tự giả của Label Encoding). Kỹ thuật sinh mẫu **SMOTE** chỉ được áp dụng trên tập `train` SAU khi tách `test`.',
-        'Bag-of-Words (BoW / `CountVectorizer`) chỉ đếm tần suất từ; **TF-IDF** giảm trọng số các từ phổ biến ở hầu hết tài liệu và tăng trọng số từ đặc trưng.',
-        'Cả BoW và TF-IDF đều bỏ qua thứ tự từ và ngữ nghĩa sâu — muốn hiểu ngữ cảnh cần Embedding / Transformer.'
-      ]
+        '**Cắt mảng 2 chiều `a[hàng, cột]`:** Dấu phẩy tách rõ phần **hàng** bên trái và phần **cột** bên phải. VD `a[1:, :2]` nghĩa là: *"Lấy từ hàng 1 trở đi, và lấy các cột trước cột 2 (cột 0, cột 1)"*.',
+        '**Lọc theo điều kiện (Boolean Masking):** Viết `x[x < 0] = 0` nghĩa là *"Tìm mọi ô nhỏ hơn 0 trong `x` rồi gán thẳng thành 0"* — đây chính là cách viết hàm kích hoạt **ReLU** trong AI chỉ bằng 1 dòng!',
+        '**Bẫy kinh điển View vs Copy:** Cắt lát `b = a[1:3]` trong NumPy **KHÔNG tạo bản sao mới** mà trỏ chung vùng nhớ với `a`. Sửa `b[0] = 99` sẽ làm thay đổi cả `a`! Muốn an toàn phải viết `b = a[1:3].copy()`.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay từng bước: Cắt mảng `a[1:, :2]` và lọc âm',
+        code: 'a = np.array([[10, 20, 30],   # hàng 0\n              [40, 50, 60],   # hàng 1\n              [70, 80, 90]])  # hàng 2\n# a[1:, :2] → giữ hàng 1, 2 và cột 0, 1:\n# → [[40, 50],\n#    [70, 80]]  có shape (2, 2)\n\nx = np.array([-2, 3, -5, 4])\nx[x < 0] = 0   # → [0, 3, 0, 4]',
+        walk: 'Mẹo đọc `a[1:, :2]`: Bỏ hàng 0 (vì bắt đầu từ `1:`), bỏ cột 2 (vì dừng trước `:2`) → còn đúng góc dưới-trái `[[40, 50], [70, 80]]`!'
+      },
+      check: {
+        question: 'Thử nhanh trước khi sang Phần 3: Cho `a = np.array([10, 20, 30, 40])`. Nếu chạy `b = a[1:3]; b[0] = 99` thì `a` trở thành:',
+        options: ['[10, 20, 30, 40]', '[10, 99, 30, 40]', '[99, 20, 30, 40]', '[10, 99, 99, 40]'],
+        answer: 1,
+        feedback: 'Quá chuẩn! `a[1:3]` lấy chỉ số 1 và 2 (`[20, 30]`) và trỏ chung bộ nhớ với `a`, nên `b[0] = 99` sửa thẳng `a[1]` thành `99`!'
+      }
     },
     {
-      title: 'Kỹ thuật hệ thống AI: Idempotency, PySpark, Docker & SRE cho LLM',
+      step: 'NumPy · Phần 3',
+      title: 'Đổi dáng mảng (`reshape`), Chuyển vị (`transpose`) & Ghép mảng (`vstack/hstack`)',
+      intro: 'Khi đưa ảnh hoặc bảng dữ liệu vào mô hình AI, ta liên tục phải duỗi phẳng ảnh, xoay chiều hoặc ghép hai bảng lại. Chỉ cần nhớ: **tổng số phần tử trước và sau `reshape` phải bằng nhau**!',
+      videoId: 'Wydqj329OqE',
       points: [
-        'Idempotency (Tính bất biến/độc đẳng): Chạy lại pipeline ETL nạp dữ liệu huấn luyện hoặc retry API nhiều lần vẫn cho đúng 1 trạng thái dữ liệu, không tạo bản ghi trùng (dùng `UPSERT/MERGE`, overwrite partition hoặc `idempotency_key`).',
-        'PySpark cho Big Data AI: Các phép biến đổi (`filter`, `groupBy`, `join`) là Lazy Evaluation; TUYỆT ĐỐI tránh gọi `.collect()` trên bảng hàng chục triệu dòng vì sẽ kéo hết về RAM Driver gây OutOfMemoryError.',
-        'SRE cho LLM API: Khi gặp `429 Rate Limit` / `503`, dùng Retry theo **Exponential Backoff + Jitter** (tránh hiệu ứng bầy đàn Thundering Herd); dùng **Circuit Breaker** để ngắt tạm thời và chuyển sang fallback khi dịch vụ AI đích bị treo.',
-        'MLOps & Testing: Đóng gói **Docker** + khóa phiên bản CUDA/thư viện để tái lập môi trường huấn luyện/serving; dùng **Mock** giả lập phản hồi LLM API trong Unit Test CI/CD và tách riêng bộ LLM Eval.'
-      ]
+        '**`reshape` và mẹo số `-1`:** Một mảng 6 số `(2, 3)` có thể đổi thành `(3, 2)` hay `(6,)`. Viết `-1` nghĩa là *"NumPy tự tính giùm chiều này"* — VD 16 ảnh cỡ 20×20 `(16, 20, 20)` duỗi phẳng bằng `X.reshape(16, -1)` tự ra `(16, 400)`.',
+        '**Ghép mảng `vstack` vs `hstack`:** Nhớ bằng chữ cái đầu tiếng Anh: **`v` = vertical (xếp chồng dọc → tăng số hàng)**; **`h` = horizontal (ghép ngang cạnh nhau → tăng số cột)**.',
+        '**`transpose` khác `reshape`:** Với ảnh `(16, 3, 32, 32)` muốn đưa 3 kênh màu ra cuối thành `(16, 32, 32, 3)`, PHẢI dùng `np.transpose(X, (0, 2, 3, 1))` (đổi trục). Dùng `reshape` sẽ làm trộn nát điểm ảnh!'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay: `reshape(-1)` và ghép `vstack / hstack`',
+        code: 'a = np.ones((3, 2))   # 3 hàng, 2 cột\nb = np.zeros((3, 2))  # 3 hàng, 2 cột\nnp.vstack([a, b]).shape   # xếp chồng dọc  → (6, 2)\nnp.hstack([a, b]).shape   # ghép ngang     → (3, 4)\n\n# Duỗi 10 ảnh cỡ 8×8:\nimgs = np.zeros((10, 8, 8))\nimgs.reshape(10, -1).shape  # 8×8 = 64 → (10, 64)',
+        walk: 'Xếp dọc (`vstack`) cộng dồn số hàng (`3+3=6`), giữ nguyên 2 cột. Ghép ngang (`hstack`) cộng dồn số cột (`2+2=4`), giữ nguyên 3 hàng!'
+      },
+      check: {
+        question: 'Thử nhanh trước khi sang Phần 4: Cho `A` cỡ `(2, 4)` và `B` cỡ `(2, 4)`. Kích thước của `np.vstack([A, B])` và `np.hstack([A, B])` lần lượt là:',
+        options: ['(4, 4) và (2, 8)', '(2, 8) và (4, 4)', '(4, 8) và (2, 4)', '(2, 4) và (4, 8)'],
+        answer: 0,
+        feedback: 'Chính xác! `vstack` chồng dọc → `2+2=4` hàng `(4, 4)`; `hstack` ghép ngang → `4+4=8` cột `(2, 8)`.'
+      }
+    },
+    {
+      step: 'NumPy · Phần 4',
+      title: 'Trục `axis=0 / axis=1`, Nhân ma trận (`*` vs `@`) & Quy tắc `Broadcasting`',
+      intro: 'Đây là 3 thứ **chắc chắn gặp trong đề thi AI**! Mẹo nhớ không bao giờ nhầm: `axis=0` đi **dọc xuống từng cột** (↓), `axis=1` đi **ngang qua từng hàng** (→).',
+      videoId: 'Kwd7tzd7p3E',
+      points: [
+        '**`axis=0` vs `axis=1` & `argmax`:** Với bảng `a` cỡ `(2, 3)`: `a.sum(axis=0)` cộng dọc 3 cột → ra 3 số; `a.sum(axis=1)` cộng ngang 2 hàng → ra 2 số. `np.argmax(probs, axis=1)` tìm **vị trí cột có xác suất lớn nhất** của từng hàng (ra nhãn dự đoán của AI).',
+        '**Phân biệt `*` và `@`:** `A * B` là nhân từng ô cùng vị trí (Hadamard); **`A @ B`** mới là **nhân ma trận** chuẩn Đại số tuyến tính!',
+        '**Quy tắc Broadcasting (tự khớp chiều khi cộng/trừ):** Viết 2 `shape` thẳng hàng nhau từ **PHẢI sang TRÁI**. Mỗi cột hợp lệ nếu **2 số bằng nhau** HOẶC **có một số bằng 1**. Muốn trừ trung bình theo từng hàng của `X (10, 4)`, phải viết `X - X.mean(axis=1, keepdims=True)` để giữ shape `(10, 1)` (nếu thiếu `keepdims=True`, `(10,)` sẽ báo lỗi vì `4 ≠ 10`!).'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay: `axis`, `argmax` và kiểm tra Broadcasting trong 3 giây',
+        code: 'a = np.array([[1, 2, 3],\n              [4, 5, 6]])\na.sum(axis=0)    # cộng dọc từng cột → [5, 7, 9]\na.sum(axis=1)    # cộng ngang từng hàng → [6, 15]\n\n# Kiểm tra Broadcasting (xếp thẳng từ PHẢI sang TRÁI):\n# (3, 4) và (   4) → 4==4 (HỢP LỆ!)\n# (3, 4) và (3, 1) → 4&1 (có số 1), 3==3 (HỢP LỆ!)\n# (3, 4) và (   3) → 4≠3 và không có số 1 → BÁO LỖI!',
+        walk: 'Chỉ cần căn lề phải 2 cặp kích thước: chỗ nào khác nhau mà không có số 1 là báo lỗi ngay!'
+      },
+      check: {
+        question: 'Thử nhanh: Cho `probs = np.array([[0.2, 0.7, 0.1], [0.8, 0.1, 0.1]])`. Lệnh `np.argmax(probs, axis=1)` trả về gì?',
+        options: ['[0.7, 0.8]', '[1, 0]', '[0, 1]', '[1, 0, 0]'],
+        answer: 1,
+        feedback: 'Tuyệt vời! `argmax` trả về **CHỈ SỐ** (không phải giá trị): hàng 0 lớn nhất ở cột `1` (0.7), hàng 1 lớn nhất ở cột `0` (0.8) → `[1, 0]`. Bạn đã xong trọn bộ lý thuyết NumPy rồi, giờ xem Video Bước 5 Bài tập hoặc làm 16 câu NumPy sẽ thấy cực dễ!'
+      }
+    },
+    {
+      step: 'Pandas · Phần 5',
+      title: 'Pandas cơ bản: Bảng `DataFrame`, `loc / iloc`, `NaN` & `groupby`',
+      intro: 'Nếu NumPy là mảng chỉ chứa số thuần, thì **Pandas `DataFrame`** chính là bảng tính Excel trong Python: có tên cột, tên dòng, lọc điều kiện, ghép 2 bảng và tính thống kê theo nhóm.',
+      videoId: 'ndHljCKZi-Y',
+      points: [
+        '**`loc` vs `iloc`:** `df.loc[1:3]` lấy theo **nhãn** và **lấy CẢ đầu lẫn cuối** (3 dòng: 1, 2, 3). `df.iloc[1:3]` lấy theo **vị trí** kiểu Python, **bỏ cuối** (2 dòng: vị trí 1, 2).',
+        '**Xử lý ô trống `NaN`:** Trong máy tính `np.nan == np.nan` luôn ra `False`! Phải lọc bằng `df["age"].isna()`, điền bằng `fillna(median)` (ưu tiên trung vị khi có ngoại lai).',
+        '**Ghép bảng, lọc trùng & `groupby`:** Giữ toàn bộ khách hàng kể cả người chưa mua dùng `pd.merge(khach, don, on="id", how="left")`. Giữ bản ghi mới nhất dùng `drop_duplicates(subset=["user_id"], keep="last")`. Dùng `.groupby(...).transform("mean")` để giữ nguyên số dòng gốc khi chia tỷ lệ.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay Pandas: Lọc & tính trung bình theo nhóm',
+        code: 'df = pd.DataFrame({"cls": ["A","A","B","B"], "val": [10, 20, 30, 50]})\n# Lọc dòng có val >= 20 → còn (A,20), (B,30), (B,50)\nres = df[df["val"] >= 20].groupby("cls")["val"].mean()\n# → nhóm A: 20.0, nhóm B: (30+50)/2 = 40.0',
+        walk: 'Luôn đọc chuỗi lệnh Pandas từ TRÁI sang PHẢI: lọc bảng trước → gom nhóm theo cột `cls` → lấy trung bình cột `val`.'
+      },
+      check: {
+        question: 'Thử nhanh: DataFrame `df` có 5 dòng với index `0, 1, 2, 3, 4`. Số dòng trả về của `df.loc[1:3]` và `df.iloc[1:3]` lần lượt là:',
+        options: ['2 dòng và 2 dòng', '3 dòng và 2 dòng', '2 dòng và 3 dòng', '3 dòng và 3 dòng'],
+        answer: 1,
+        feedback: 'Chính xác! `loc` lấy cả hai đầu (`1, 2, 3` = 3 dòng); `iloc` bỏ đầu cuối (`1, 2` = 2 dòng).'
+      }
+    },
+    {
+      step: 'MLOps · Phần 6',
+      title: 'Tiền xử lý ML, Chống rò rỉ dữ liệu (`Data Leakage`) & Hệ thống AI',
+      intro: 'Một trong những lỗi nặng nhất làm mô hình AI "chấm điểm ảo cực cao khi thi thử nhưng ra đời thật chạy hỏng bét" là **rò rỉ tập test (`Data Leakage`)**.',
+      videoId: 'tVMyB7rIP-k',
+      points: [
+        '**Quy tắc vàng chống Data Leakage:** Luôn chia `train_test_split` **TRƯỚC** (chuỗi thời gian dùng `TimeSeriesSplit`, dữ liệu lệch lớp dùng `StratifiedKFold`). Sau đó chỉ gọi `fit_transform(X_train)` rồi gọi **`transform(X_test)`** (TUYỆT ĐỐI không `fit` hay `fit_transform` trên `X_test` hay toàn bộ `X`!). Tốt nhất gói trong `sklearn.pipeline.Pipeline`.',
+        '**Chuẩn hóa, Mã hóa & Mất cân bằng:** Dữ liệu có ngoại lai dùng `RobustScaler` (Median/IQR) thay vì `MinMaxScaler`. Cột chữ không có thứ tự (VD tên thành phố) dùng **One-Hot Encoding** cho KNN/tuyến tính. Kỹ thuật sinh mẫu **SMOTE** chỉ chạy trên tập `train` SAU khi tách `test`.',
+        '**Văn bản & Hệ thống AI:** **TF-IDF** hạ điểm từ chung chung và nâng điểm từ khóa đặc trưng; LLM dùng tách mảnh từ **Subword (BPE)** tránh từ lạ. Khi vận hành hệ thống AI: **Idempotency** (chạy lại không trùng dữ liệu), **PySpark** tránh gọi `.collect()` làm tràn RAM Driver, **Exponential Backoff + Jitter** khi retry lỗi `429`, **Circuit Breaker** ngắt tạm khi API treo, **Docker** giữ đồng nhất môi trường và **Mock** cho Unit Test.'
+      ],
+      example: {
+        label: 'So sánh code SAI (lỗi Leakage) và code ĐÚNG trong Scikit-Learn',
+        code: '# SAI (rò rỉ tập test vào mean/std):\nX_s = scaler.fit_transform(X)\nX_tr, X_te = train_test_split(X_s)\n\n# ĐÚNG (học thang đo từ train, áp lên test):\nX_tr, X_te = train_test_split(X)\nX_tr_s = scaler.fit_transform(X_tr)\nX_te_s = scaler.transform(X_te)',
+        walk: 'Hãy coi tập `test` như đề thi thật chưa mở phong bì — tuyệt đối không được lấy trung bình hay độ lệch chuẩn của tập `test` để chuẩn hóa!'
+      },
+      check: {
+        question: 'Thử nhanh: Khi xử lý dữ liệu gian lận lệch lớp bằng SMOTE, thời điểm nào ĐÚNG?',
+        options: ['Chạy SMOTE trên cả bảng trước khi chia train/test', 'Chỉ chạy SMOTE trên tập train SAU khi tách test', 'Chỉ chạy SMOTE trên tập test', 'Chạy SMOTE sau khi đã huấn luyện xong'],
+        answer: 1,
+        feedback: 'Chuẩn không cần chỉnh! Tập test luôn phải giữ nguyên tỷ lệ thật ngoài đời, chỉ sinh mẫu SMOTE trên tập train.'
+      }
     }
   ],
   C: [
     {
-      title: 'Bản đồ nhanh & Công thức các thuật toán Machine Learning cơ bản',
+      step: 'Phần 1',
+      title: 'Hồi quy Tuyến tính (Linear) & Hồi quy Logistic (Phân loại 2 lớp)',
+      intro: 'Hai thuật toán nhập môn quan trọng nhất: **Linear Regression** dự đoán một con số liên tục (giá nhà, doanh thu), còn **Logistic Regression** cho ra xác suất từ `0` đến `1` để phân loại Có/Không (Spam/Không Spam).',
+      videoId: '3dC-_GAs2zI',
       points: [
-        '**Linear Regression** (Hồi quy liên tục): `MAE = (1/n)∑|y - ŷ|`, `MSE = (1/n)∑(y - ŷ)²` (phạt ngoại lai mạnh hơn MAE). **Logistic Regression**: `P(y=1|x) = σ(wx + b)` — nâng ngưỡng phân loại từ `0.5` lên `0.8` thường làm **Precision tăng, Recall giảm**. **Softmax Regression** cho phân loại đa lớp.',
-        '**KNN:** Học lười (lazy learning), phân loại theo đa số `K` láng giềng gần nhất (Euclid/Manhattan), BẮT BUỘC chuẩn hóa đặc trưng. `K = 1` quá nhỏ → dễ Overfitting (nhạy nhiễu); `K` quá lớn → Underfitting.',
-        '**Naive Bayes:** Giả định đặc trưng độc lập có điều kiện theo nhãn; chạy rất nhanh, kết hợp **Laplace Smoothing (+1)** tránh lỗi xác suất 0, làm baseline mạnh cho văn bản/spam.',
-        '**Decision Tree, Random Forest & XGBoost:** Không cần scale dữ liệu. Cây CART chia nhánh theo độ vẩn đục **Gini = 1 - ∑ pᵢ²** (hoặc Entropy). Random Forest (Bagging) giảm Variance; XGBoost/LightGBM (Boosting) giảm Bias, rất mạnh cho dữ liệu bảng.',
-        '**SVM & K-Means & Cross-Validation:** SVM tối đa hóa lề (margin), tham số phạt **`C` càng lớn → lề càng hẹp → dễ Overfitting**; Kernel RBF xử lý phi tuyến; cần scale dữ liệu. K-Means (Unsupervised) cập nhật tâm cụm bằng trung bình cộng tọa độ từng chiều, phải chọn trước `K`, nhạy với ngoại lai & khởi tạo. **K-Fold CV** (VD 5-Fold trên 1.000 mẫu): mỗi lượt train 800, val 200, chạy 5 lần lấy trung bình.'
-      ]
+        '**Linear Regression:** Đo sai số bằng `MAE = (1/n)∑|y - ŷ|` hoặc `MSE = (1/n)∑(y - ŷ)²` (MSE bình phương nên phạt điểm lệch lớn rất mạnh). Hệ số `R² = 1 - SSE/SST` càng gần `1` càng tốt.',
+        '**Logistic Regression:** Đưa `z = wx + b` qua hàm Sigmoid `p = 1/(1 + e⁻ᶻ)` (khi `z = 0` thì `p = 0.5`). Dùng hàm mất mát Binary Cross-Entropy.',
+        '**Đổi ngưỡng phân loại (Threshold):** Nâng ngưỡng từ `0.5` lên `0.7` (khắt khe hơn mới báo dương) → giảm báo nhầm FP (**Precision tăng**), nhưng dễ bỏ sót ca thật (**Recall giảm**). Bài toán đa lớp dùng **Softmax + Categorical Cross-Entropy**.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay MAE / MSE và đổi ngưỡng Threshold',
+        code: 'y_thật = [2, 5, 7, 10],  y_đoán = [3, 3, 7, 9]\nĐộ lệch |y - ŷ| = [1, 2, 0, 1]\n→ MAE = (1 + 2 + 0 + 1) / 4 = 1.0\n→ MSE = (1² + 2² + 0² + 1²) / 4 = 6/4 = 1.5',
+        walk: 'Chỉ cần nhớ `MAE` là cộng thẳng trị tuyệt đối rồi chia đều, còn `MSE` là bình phương từng sai số trước khi chia!'
+      },
+      check: {
+        question: 'Thử nhanh: Nếu tăng ngưỡng phân loại của Logistic Regression từ `0.5` lên `0.8`, điều gì thường xảy ra?',
+        options: ['Precision tăng, Recall giảm', 'Precision giảm, Recall tăng', 'Cả hai đều tăng lên 100%', 'Cả hai không thay đổi'],
+        answer: 0,
+        feedback: 'Chính xác! Yêu cầu chắc chắn trên 80% mới gắn nhãn dương thì ít báo oan hơn (Precision tăng) nhưng sẽ bỏ lọt các ca 55–75% (Recall giảm).'
+      }
     },
     {
-      title: 'Overfitting, Bias–Variance & Regularization',
+      step: 'Phần 2',
+      title: 'KNN, K-Means, Cây quyết định, Random Forest, SVM & Naive Bayes',
+      intro: 'Mỗi thuật toán ML kinh điển có một "tính cách" riêng. Chỉ cần nắm đúng **cách nó ra quyết định** và **có cần chuẩn hóa dữ liệu hay không** là giải gọn 90% câu hỏi!',
+      videoId: '6CmFsdDpwr0',
       points: [
-        'Underfitting (High Bias): Lỗi cao trên cả tập train và tập test → cần tăng độ phức tạp mô hình, thêm đặc trưng có ích, giảm regularization.',
-        'Overfitting (High Variance): Lỗi rất thấp trên train nhưng cao trên test → thêm dữ liệu, giảm độ phức tạp, dùng Cross-Validation, Early Stopping, Dropout (Deep Learning) hoặc Regularization.',
-        'L1 Regularization (Lasso): phạt tổng |w| → đẩy nhiều trọng số về đúng 0 (giúp chọn đặc trưng / sparsity). L2 Regularization (Ridge): phạt tổng w² → co nhỏ đều các trọng số, hiếm khi về đúng 0.'
-      ]
+        '**Nhóm cần chuẩn hóa (Scale) dữ liệu:** **KNN** (hỏi `K` láng giềng gần nhất — `K=1` dễ Overfit nhiễu), **K-Means** (phân cụm không nhãn, cập nhật tâm bằng trung bình tọa độ, chọn `K` trước bằng Elbow/Silhouette), và **SVM** (tìm lề rộng nhất — tăng phạt **`C` càng lớn → lề càng hẹp → dễ Overfit**).',
+        '**Nhóm Cây KHÔNG cần chuẩn hóa:** **Decision Tree** chia nhánh bằng độ lẫn lộn `Gini = 1 - ∑pᵢ²` (hoặc Entropy), chống Overfit bằng cắt tỉa (`max_depth`, `min_samples_leaf`). **Random Forest (Bagging)** chạy nhiều cây song song giảm **Variance**; **XGBoost (Boosting)** chạy nối tiếp cây sau sửa lỗi cây trước giảm **Bias**.',
+        '**Naive Bayes:** Giả định các đặc trưng độc lập khi biết nhãn; chạy siêu nhanh cho văn bản/Spam và dùng **Laplace Smoothing (+1)** để không bị nhân với xác suất `0`.'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay độ lẫn lộn Gini & tâm cụm K-Means',
+        code: '# 1) Gini nút có 8 mẫu lớp 0 và 2 mẫu lớp 1 (tổng 10):\n# p0 = 0.8, p1 = 0.2 → Gini = 1 - (0.8² + 0.2²) = 1 - 0.68 = 0.32\n\n# 2) K-Means cập nhật tâm cụm có 3 điểm (1, 2), (3, 4), (5, 6):\n# x_tâm = (1+3+5)/3 = 3,  y_tâm = (2+4+6)/3 = 4 → Tâm mới (3, 4)',
+        walk: 'Mọi phép tính ML cơ bản trong đề đều là trung bình cộng và bình phương cơ bản — không hề đáng sợ!'
+      },
+      check: {
+        question: 'Thử nhanh: Nhóm thuật toán nào KHÔNG bị ảnh hưởng khi một cột đơn vị là triệu đồng còn cột kia là tuổi (không cần Scale)?',
+        options: ['KNN và K-Means', 'SVM và Logistic Regression', 'Decision Tree, Random Forest và XGBoost', 'Mạng nơ-ron MLP và PCA'],
+        answer: 2,
+        feedback: 'Chuẩn luôn! Các mô hình dựa trên Cây chỉ so sánh lớn hơn/nhỏ hơn từng cột riêng lẻ nên bất biến với đơn vị đo.'
+      }
     },
     {
-      title: 'Recommender Systems, Transformer & LLM (Prompt vs RAG vs Fine-tune)',
+      step: 'Phần 3',
+      title: 'Overfitting, Bias–Variance, Regularization (L1/L2) & Đánh giá mô hình',
+      intro: 'Hiểu nôm na như ôn thi: **Underfitting (High Bias)** là học quá sơ sài nên làm bài ở nhà lẫn đi thi đều điểm kém; **Overfitting (High Variance)** là học thuộc lòng từng chữ bài mẫu ở nhà (train 99%) nhưng vào phòng thi gặp đề lạ bị tụt điểm (test 68%).',
+      videoId: 'mzBR0hbN2Uk',
       points: [
-        'Recommender Systems: Content-based (gợi ý dựa trên đặc điểm sản phẩm user thích, giảm cold-start cho item mới) vs Collaborative Filtering (dựa trên hành vi cộng đồng/Matrix Factorization, gặp vấn đề Cold-start cho user/item mới).',
-        'Transformer dùng cơ chế Self-Attention xử lý song song toàn bộ chuỗi thay vì tuần tự như RNN, giúp nắm bắt phụ thuộc xa rất tốt.',
-        'Temperature trong LLM: càng thấp (gần 0) câu trả lời càng ổn định, ít ngẫu nhiên; càng cao càng sáng tạo nhưng dễ lạc đề/ảo giác.',
-        'Chọn kỹ thuật LLM: Prompting (thử nhanh, rẻ nhất) → RAG (cần tri thức nội bộ cập nhật liên tục, cần trích dẫn nguồn để giảm hallucination) → Fine-tuning (dạy định dạng đầu ra, văn phong hoặc tác vụ chuyên biệt ổn định; KHÔNG dùng làm kho dữ liệu đổi hàng ngày).'
-      ]
+        '**Chẩn đoán & Sửa lỗi:** High Bias (train lỗi cao, val lỗi cao) → dùng mô hình mạnh hơn, thêm đặc trưng tốt, giảm phạt. High Variance (train rất tốt, val tụt mạnh) → thêm dữ liệu, giảm độ sâu cây, dùng **Cross-Validation**, **Dropout**, **Early Stopping** hoặc **Regularization**.',
+        '**L1 (Lasso) vs L2 (Ridge) vs ElasticNet:** L1 phạt `∑|w|` → đẩy nhiều trọng số về **đúng 0** (chọn đặc trưng); L2 phạt `∑w²` → co nhỏ đều trọng số; ElasticNet kết hợp cả L1 + L2 cho nhóm biến tương quan mạnh.',
+        '**Precision vs Recall:** Chọn **Recall** khi bỏ sót gây hậu quả nặng (ung thư, gian lận ngân hàng); chọn **Precision** khi báo oan gây hại lớn (tự động khóa tài khoản khách hàng).'
+      ],
+      example: {
+        label: 'Ví dụ chẩn đoán nhanh từ bảng sai số',
+        code: 'Sai số người giỏi (Human) = 2%\nSai số tập Train = 16%  |  Sai số tập Val = 17%\n→ Chênh Human→Train tới 14% (rất lớn), Train→Val chỉ 1%\n→ Kết luận: High Bias (Underfitting) → Cần tăng sức mạnh mô hình!',
+        walk: 'Mẹo nhìn trong 3 giây: Train đã kém rồi thì là **High Bias**; Train cực tốt mà Val mới kém thì là **High Variance (Overfitting)**.'
+      },
+      check: {
+        question: 'Thử nhanh: Mô hình có 500 biến đầu vào và bạn muốn tự động loại bỏ biến rác bằng cách ép trọng số về ĐÚNG 0. Chọn loại nào?',
+        options: ['L2 Regularization (Ridge)', 'L1 Regularization (Lasso)', 'Tăng tốc độ học Learning Rate', 'Giảm số vòng lặp K-Fold'],
+        answer: 1,
+        feedback: 'Chính xác! Lasso (L1) tạo nghiệm thưa (nhiều trọng số = 0) giúp tự chọn đặc trưng quan trọng.'
+      }
     },
     {
-      title: 'LLM Thực chiến (Chuẩn đề Vin): PEFT/QLoRA, RAG Triad & Model Serving',
+      step: 'Phần 4',
+      title: 'Deep Learning, Transformer, RAG, LoRA/QLoRA & Phục vụ LLM',
+      intro: 'Phần này thường xuất hiện ở dạng tình huống chọn kiến trúc chuẩn trong đề VinUni: khi nào dùng **Prompt**, khi nào dùng **RAG**, khi nào mới **Fine-tune (LoRA/QLoRA)**.',
+      videoId: 'NQOYXmZxqvI',
       points: [
-        'RAG Triad (3 chỉ số chấm RAG): **Context Relevance** (tìm đúng tài liệu chưa — đo Retriever), **Groundedness/Faithfulness** (trả lời có bám tài liệu, không bịa không — đo Generator), và **Answer Relevance** (trả lời có giải quyết đúng câu hỏi không). Kết hợp **Hybrid Search** (BM25 từ khóa + Vector) + Reranker cho mã lỗi/tên riêng.',
-        'PEFT / LoRA & QLoRA: LoRA đóng băng trọng số gốc `W` và chỉ học ma trận adapter hạng thấp `ΔW = B·A`. **QLoRA** lượng tử hóa mô hình nền xuống 4-bit (NF4) kết hợp LoRA giúp fine-tune LLM hàng chục tỷ tham số trên 1 GPU VRAM giới hạn.',
-        'Model Serving & Tối ưu độ trễ: **KV-Cache** lưu vector Key/Value token cũ giúp sinh chữ nhanh hơn (đổi VRAM lấy tốc độ); **Quantization** (FP16 → INT8/INT4) giảm VRAM & chi phí serving; bật **Streaming** và tối ưu **TTFT (Time To First Token)** giúp người dùng cảm nhận chatbot phản hồi tức thì.',
-        'Multi-Agent vs Workflow: Nếu quy trình có các bước cố định rõ ràng, ưu tiên Workflow xác định + Tool thay vì Multi-Agent tự do để giảm chi phí token, độ trễ và dễ debug.'
-      ]
+        '**CNN & PyTorch:** Kích thước ảnh sau lớp `Conv2D`: `⌊(W - K + 2P)/S⌋ + 1`. Khi đưa mô hình ra dự đoán thật BẮT BUỘC gọi `model.eval()` để tắt Dropout và cố định thống kê BatchNorm.',
+        '**Prompting vs RAG vs Fine-tuning:** Thử **Prompt** trước (nhanh, rẻ). Tài liệu công ty đổi liên tục và cần trích dẫn nguồn → dùng **RAG** (kết hợp **Hybrid Search BM25 + Vector**, **Chunk Overlap** và **Reranker** để tránh lỗi *Lost in the Middle*). Dạy định dạng/văn phong đặc thù → **Fine-tuning** (**LoRA** đóng băng trọng số gốc, chỉ học 2 ma trận hạng thấp `ΔW = B·A`; **QLoRA** nén mô hình nền xuống 4-bit).',
+        '**RAG Triad (3 điểm chấm RAG):** *Context Relevance* (tìm đúng tài liệu chưa), *Groundedness* (có bịa ngoài tài liệu không), *Answer Relevance* (có trả lời đúng trọng tâm không).',
+        '**Tối ưu tốc độ & chi phí LLM:** Bật **Streaming** giảm thời gian chờ chữ đầu (**TTFT**), dùng **KV-Cache** tăng tốc sinh chữ, **Quantization** (INT8/INT4) giảm VRAM, và **Model Routing** (việc dễ gọi model nhỏ, việc khó gọi model lớn).'
+      ],
+      example: {
+        label: 'Ví dụ chẩn đoán lỗi RAG trong 5 giây',
+        code: 'Đo RAG Triad: Context Relevance = 0.92 (cao), Groundedness = 0.45 (thấp)\n→ Retriever đã tìm ĐÚNG tài liệu, lỗi nằm ở bước sinh chữ (LLM tự bịa)!\n→ Cách sửa: Siết prompt chỉ trả lời từ ngữ cảnh, hạ temperature ≈ 0–0.2.',
+        walk: 'Chỉ cần nhớ: *Context* thấp → sửa khâu tìm kiếm (Chunking/Hybrid Search); *Groundedness* thấp → sửa khâu LLM sinh chữ!'
+      },
+      check: {
+        question: 'Thử nhanh: Ảnh đầu vào `32×32` đi qua `Conv2D` có bộ lọc `K = 4`, `padding P = 1`, `stride S = 2`. Đầu ra cỡ bao nhiêu?',
+        options: ['14 × 14', '15 × 15', '16 × 16', '32 × 32'],
+        answer: 2,
+        feedback: 'Đúng rồi! `(32 - 4 + 2×1) / 2 + 1 = 30/2 + 1 = 16` → `16 × 16`.'
+      }
     },
     {
-      title: 'Khung 5 bước Tư duy sản phẩm AI & 5 cái bẫy',
+      step: 'Phần 5',
+      title: 'Khung 5 bước Tư duy sản phẩm AI (Bí kíp ăn trọn điểm Tự luận)',
+      intro: 'Hội đồng tuyển sinh VinUni rất thích ứng viên biết **giải bài toán kinh doanh thực tế** chứ không chỉ khoe thuật toán. Gặp bất kỳ đề tình huống nào, cứ viết đủ 5 gạch đầu dòng sau là ăn chắc 8–10 điểm:',
       points: [
-        'Bước 1 (Bài toán & Có cần AI không?): Làm rõ người dùng, nỗi đau và mục tiêu kinh doanh. Kiểm tra xem rule-based (`if-else`/SQL) có giải được 80% không trước khi dùng AI.',
-        'Bước 2 (AI Framing & Dữ liệu): Biến bài toán kinh doanh thành Phân loại/Hồi quy/Xếp hạng/RAG; chỉ rõ nguồn dữ liệu, cách gán nhãn và phương án xử lý Cold-start.',
-        'Bước 3 (2 tầng Metrics + Guardrail): Tách rõ Business Metric (Conversion, Retention, Deflection, CSAT, ROI), Model Metric (Precision vs Recall tùy chi phí FP/FN) và Guardrail Metric (Latency, Cost/query, tỷ lệ khiếu nại).',
-        'Bước 4 (UX khi AI sai & An toàn): Thiết kế Human-in-the-loop cho ca rủi ro cao, ngưỡng tin cậy + fallback an toàn, trích dẫn nguồn và nút feedback để tạo vòng lặp cải thiện dữ liệu.',
-        'Bước 5 (Triển khai MVP & Kiểm chứng): Làm baseline trước, chạy Shadow Mode rồi A/B Testing (5–10% traffic), theo dõi Data Drift sau khi launch.'
-      ]
+        '**1. Có cần AI không?** Xác định rõ người dùng, nỗi đau và mục tiêu. Nếu quy tắc `if-else`/SQL giải được 100% nhanh và rẻ thì **KHÔNG dùng AI**.',
+        '**2. Đóng khung bài toán & Dữ liệu:** Quy về Phân loại / Hồi quy / Gợi ý / RAG; nêu rõ nguồn dữ liệu, cách gán nhãn và cách vượt qua giai đoạn mới mở chưa có dữ liệu (**Cold-start**).',
+        '**3. 2 tầng chỉ số + Rào chắn:** Tách rõ *Business Metric* (tỷ lệ giải quyết trọn vẹn + CSAT, doanh thu tổng — tránh bẫy tăng CTR cục bộ nhưng giảm GMV *Cannibalization*), *Model Metric* (Precision/Recall) và *Guardrail* (độ trễ, chi phí).',
+        '**4. Trải nghiệm khi AI sai (UX & An toàn):** Đặt ngưỡng tin cậy, ca không chắc chắn chuyển người duyệt (**Human-in-the-loop**), hiển thị trích dẫn nguồn và nút góp ý tạo **Vòng lặp dữ liệu (Data Flywheel)**.',
+        '**5. Triển khai từng bước an toàn:** Làm bản đơn giản trước → chạy ngầm (**Shadow Mode**) → thử nhóm nhỏ **A/B Test (5–10%)** → theo dõi lệch dữ liệu (**Data/Concept Drift**) và huấn luyện lại định kỳ.'
+      ],
+      check: {
+        question: 'Thử nhanh: Cửa hàng 300 sản phẩm chỉ cần lọc đúng theo Giá, Màu sắc và Còn hàng. Giải pháp sản phẩm tốt nhất là:',
+        options: ['Huấn luyện mạng Deep Learning đoán sở thích', 'Dùng truy vấn lọc cơ sở dữ liệu (SQL/Rule-based)', 'Gọi API LLM lớn cho mỗi lần khách lọc', 'Xây hệ thống RAG trên kho hàng'],
+        answer: 1,
+        feedback: 'Chuẩn tư duy sản phẩm! Quy tắc rõ ràng 100% thì dùng SQL/Rule-based nhanh, chính xác tuyệt đối và rẻ gần như 0 đồng.'
+      }
     }
   ],
   D: [
     {
-      title: 'Đạo đức AI (AI Ethics), Bảo mật LLM & Pháp lý',
+      step: 'Phần 1',
+      title: 'Tư duy Logic & Phản biện số liệu AI (4 cái bẫy thống kê kinh điển)',
+      intro: 'Module D kiểm tra khả năng nhìn xuyên qua các con số "có vẻ hợp lý nhưng sai logic" khi đánh giá sản phẩm AI.',
       points: [
-        'Thiên vị thuật toán (Bias & Fairness): Ngay cả khi xóa cột "giới tính/độ tuổi", model vẫn có thể học gián tiếp qua biến đại diện (proxy variables như mã vùng, tên trường). Phải kiểm tra công bằng theo từng nhóm con (subgroup metrics).',
-        'Quyền riêng tư (Privacy, PII & DP-SGD): Không gửi PII thẳng qua API công cộng. Khi huấn luyện trên dữ liệu nhạy cảm, **Differential Privacy (DP-SGD)** cắt ngưỡng gradient + cộng nhiễu có kiểm soát để ngăn suy ngược thông tin cá nhân.',
-        'An toàn LLM (LLM Security): Chống **Direct & Indirect Prompt Injection** bằng kiến trúc nhiều lớp — không nhét bí mật vào System Prompt, tách vùng dữ liệu không tin cậy, áp dụng nguyên tắc **Đặc quyền tối thiểu (Least Privilege)** cho Tool/Agent và lớp kiểm chứng chéo (**Verifier**) ở lĩnh vực y tế/tài chính.',
-        'Minh bạch, Bản quyền & Trách nhiệm giải trình: Tuân thủ **Right to be Informed** (báo rõ cho người dùng khi đang chat với AI); dùng **Explainability (SHAP/LIME)** ở lĩnh vực rủi ro cao; giải quyết **Shadow AI** bằng chính sách + cung cấp công cụ AI doanh nghiệp an toàn.'
-      ]
+        '**Nghịch lý Simpson (Simpson\'s Paradox):** Mô hình B thắng A trên TỪNG phân nhóm (Khách mới lẫn Khách cũ), nhưng gộp chung A lại thắng B chỉ vì A nhận phần lớn nhóm dễ mua hơn → A/B test bắt buộc chia nhóm cân bằng.',
+        '**Tương quan ≠ Nhân quả (Biến nhiễu Confounder):** Người bật tính năng AI gia hạn cao gấp 3 lần KHÔNG chứng minh AI gây ra điều đó (có thể người vốn trung thành hay tò mò bật tính năng mới) → muốn chứng minh nhân quả phải chạy A/B test ngẫu nhiên.',
+        '**Thiên vị sống sót (Survivorship Bias):** Chỉ dùng lịch sử trả nợ của người ĐÃ được duyệt vay để dạy AI chấm điểm cho TẤT CẢ người nộp đơn mới sẽ bỏ quên hoàn toàn nhóm từng bị từ chối.',
+        '**Bẫy dừng sớm A/B Test (Peeking Problem):** Canh thấy ngày thứ 3 có `p = 0.04` rồi dừng sớm làm tăng vọt tỷ lệ chốt nhầm (False Positive vượt xa 5%) → phải chờ đủ cỡ mẫu tính trước.'
+      ],
+      check: {
+        question: 'Thử nhanh: Tung bản AI mới cho 10% người dùng (A/B test), hôm sau tổng doanh thu TOÀN SÀN giảm 8%. Hành động đúng tư duy dữ liệu là:',
+        options: ['Gỡ bỏ ngay vì thời điểm trùng khớp 100%', 'So sánh riêng nhóm 10% thử nghiệm vs 90% đối chứng và kiểm tra sự cố toàn cục', 'Mở rộng lên 100% để xem có giảm tiếp không', 'Chờ hết tháng rồi mới xem lại'],
+        answer: 1,
+        feedback: 'Chính xác! Nhóm 10% rất khó tự kéo toàn sàn giảm 8% trừ khi gây lỗi hệ thống chung hoặc có sự cố bên ngoài (cổng thanh toán, hết khuyến mãi).'
+      }
     },
     {
-      title: 'Xử lý sự cố & Quản trị mô hình AI thực chiến',
+      step: 'Phần 2',
+      title: 'Đạo đức AI (Công bằng, Quyền riêng tư) & Bảo mật Chatbot LLM',
+      intro: 'AI mạnh nhưng nếu không có rào chắn an toàn sẽ gây rò rỉ dữ liệu khách hàng, phân biệt đối xử hoặc bị kẻ xấu lợi dụng.',
+      videoId: 'H5Lsrl0lEAY',
       points: [
-        'Khi mô hình AI chưa đạt ngưỡng an toàn sát ngày ra mắt (VD: chatbot ảo giác 12%): Minh bạch báo cáo rủi ro kèm số liệu định lượng, đề xuất phương án giảm rủi ro (fallback luồng nhạy cảm sang nhân viên / shadow mode / human review) thay vì đẩy ẩu lên production.',
-        'Khi phát hiện lỗi Data Leakage hoặc rò rỉ dữ liệu sau khi báo cáo: Chủ động đính chính con số trung thực ngay lập tức kèm nguyên nhân gốc và kế hoạch khắc phục.',
-        'Giao tiếp với Stakeholder không rành kỹ thuật: Dịch chỉ số kỹ thuật (F1, Recall, Latency) sang tác động kinh doanh và thiết kế quy trình xử lý phần sai số thay vì hứa hẹn AI đạt 100%.'
-      ]
+        '**Công bằng & Biến đại diện (Proxy Bias):** Xóa cột "Giới tính" chưa chắc hết thiên vị vì AI có thể đoán gián tiếp qua tên trường, mã vùng. Kiểm tra bằng quy tắc **80% (`Disparate Impact ≥ 0.80`)** và **Cơ hội bình đẳng (`Equal Opportunity`)** — giữ bằng nhau tỷ lệ Recall giữa các nhóm.',
+        '**Bảo mật dữ liệu cá nhân (PII) & Shadow AI:** Tuyệt đối không dán CCCD, SĐT, hợp đồng mật lên công cụ AI công cộng; phải chạy lớp che/thay thế PII cục bộ trước khi gọi API. Chống *Shadow AI* bằng vừa có quy chế vừa cấp công cụ AI nội bộ an toàn.',
+        '**Phòng thủ Prompt Injection:** Không giấu mật khẩu/bí mật trong System Prompt; tách vùng dữ liệu bên ngoài (CV, PDF, email) khỏi chỉ thị hệ thống; cấp **quyền tối thiểu (Least Privilege)** cho Agent và yêu cầu người duyệt trước hành động nhạy cảm.',
+        '**Trách nhiệm giải trình & Xử lý sự cố:** Giữ **Human-in-the-loop** (tránh *Automation Bias* bằng cách hiện bằng chứng gốc), trung thực báo cáo khi phát hiện lỗi (VD Data Leakage) kèm giải pháp, và luôn có **nút ngắt khẩn cấp (Kill Switch)** khi chatbot báo sai công khai.'
+      ],
+      check: {
+        question: 'Thử nhanh: Tỷ lệ được AI duyệt của Nhóm A là 80%, Nhóm B là 60%. Tỷ số công bằng Disparate Impact (DI) bằng bao nhiêu và có đạt ngưỡng 0.80 không?',
+        options: ['DI = 0.75 — Không đạt (< 0.80), cần kiểm tra', 'DI = 1.33 — Đạt chuẩn an toàn', 'DI = 0.20 — Không đạt', 'DI = 0.80 — Đạt chuẩn'],
+        answer: 0,
+        feedback: 'Chuẩn! `60% / 80% = 3/4 = 0.75 < 0.80`, là tín hiệu cảnh báo chênh lệch bất lợi cần kiểm tra lại dữ liệu/mô hình.'
+      }
     }
   ]
 };
