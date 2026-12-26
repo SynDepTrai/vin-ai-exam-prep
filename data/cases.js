@@ -2,6 +2,135 @@ window.EXAM_DATA = window.EXAM_DATA || {};
 
 window.EXAM_DATA.CASES = [
   {
+    id: 'CASE11',
+    module: 'C',
+    priority: true,
+    tag: 'Tủ sát đề thật · Xử lý RAG bị trễ & sai thông tin',
+    title: 'Xử lý hệ thống RAG bị phản hồi chậm (6–8 giây) và hay bịa sai thông tin (Hallucination)',
+    timeLimitSec: 420,
+    prompt: 'Hệ thống Trợ lý Hỏi-Đáp nội bộ dùng RAG của doanh nghiệp phục vụ 5.000 nhân viên đang bị phàn nàn 2 vấn đề lớn: (1) Thời gian phản hồi quá chậm (6–8 giây mới hiện xong câu trả lời), và (2) Thỉnh thoảng bot trích nhầm văn bản đã hết hiệu lực hoặc tự bịa thêm số liệu không có trong tài liệu (Hallucination). Hãy trình bày giải pháp kỹ thuật và tư duy sản phẩm để xử lý triệt để cả 2 vấn đề này.',
+    guidedHints: [
+      '1. Chẩn đoán tách khâu trước khi sửa (Đo riêng độ trễ Retrieval vs Generation; dùng khung RAG Triad tách lỗi tìm nhầm đoạn Context Relevance khỏi lỗi tự bịa Faithfulness)',
+      '2. Tối ưu độ trễ Latency (Bật Streaming giảm TTFT < 1s; Semantic Cache + Prompt Caching; giảm top-k sau Reranker; Model Routing dùng model nhỏ cho câu dễ)',
+      '3. Chữa sai thông tin & Ảo giác (Hybrid Search BM25 + Vector để không trượt mã số/từ khóa; Cross-Encoder Reranker; lọc metadata văn bản hết hạn; temperature 0–0.2 + ép System Prompt trích nguồn & nói "không có thông tin" nếu thiếu)',
+      '4. Chỉ số đo lường (TTFT < 1s, P95 Latency < 3s, Recall@k, Hallucination/Faithfulness Rate, tỷ lệ phản hồi 👍/👎 và chi phí/truy vấn)',
+      '5. Kiểm chứng & Triển khai an toàn (Đo định lượng bằng bộ Golden Dataset gồm cả câu hỏi cố tình không có đáp án để test chống bịa → A/B Testing 10% nhân viên → mở rộng)'
+    ],
+    rubric: [
+      { id: 'r1', points: 2, label: 'Biết chẩn đoán tách khâu trước khi sửa: đo riêng độ trễ Retrieval vs LLM và tách lỗi tìm sai tài liệu (Context Relevance) khỏi lỗi LLM tự bịa (Faithfulness).' },
+      { id: 'r2', points: 2, label: 'Đưa ra được ít nhất 3 giải pháp giảm trễ thực chiến: bật Streaming (giảm TTFT), Semantic/Prompt Caching, rút gọn ngữ cảnh (top-k) hoặc Model Routing sang model nhỏ/nhanh.' },
+      { id: 'r3', points: 2, label: 'Đưa ra được giải pháp trúng gốc để giảm sai thông tin/ảo giác: Hybrid Search (BM25 + Vector) + Reranker, lọc metadata văn bản còn hiệu lực, hạ temperature (0–0.2) và ép trích dẫn nguồn + cơ chế từ chối khi thiếu dữ liệu.' },
+      { id: 'r4', points: 2, label: 'Nêu đủ hệ thống Metrics đo hiệu quả: TTFT & P95 Latency, Recall@k, Faithfulness / Hallucination Rate và mức hài lòng người dùng (👍/👎).' },
+      { id: 'r5', points: 2, label: 'Có bước kiểm thử bằng bộ Golden Evaluation Dataset (có cả câu hỏi bẫy không có trong tài liệu) và chạy A/B Testing nhóm nhỏ trước khi mở toàn công ty.' }
+    ],
+    modelAnswer: `1. Chẩn đoán gốc rễ (Đo tách khâu trước khi tối ưu):
+• Đo log thời gian theo từng bước (Embedding → Tìm kiếm Vector → Rerank → Gọi LLM) để biết chính xác khâu nào đang chiếm phần lớn trong 6–8 giây.
+• Kiểm tra theo bộ ba RAG Triad: phân tách rõ lỗi do tìm sai đoạn tài liệu (Context Relevance thấp) hay tìm đúng rồi nhưng mô hình vẫn tự bịa thêm (Faithfulness/Groundedness thấp).
+
+2. Giải pháp xử lý độ trễ (Latency từ 6–8s xuống < 2–3s):
+• Bật Streaming (SSE): hiển thị chữ ngay lập tức giúp giảm TTFT (Time-To-First-Token) xuống dưới 1 giây — cải thiện mạnh cảm nhận tốc độ của người dùng.
+• Caching 2 tầng: bật Semantic Cache (trả ngay kết quả cho các câu hỏi FAQ đồng nghĩa) và Prompt Caching (tái sử dụng phần System Prompt cố định).
+• Rút gọn ngữ cảnh & Model Routing: chỉ đưa top 3–5 đoạn tinh lọc nhất vào LLM (thay vì nhồi 15–20 đoạn dài vừa chậm vừa gây nhiễu); câu hỏi tra cứu đơn giản đẩy sang model nhỏ/nhanh, chỉ câu phân tích phức tạp mới gọi model lớn.
+
+3. Giải pháp xử lý sai thông tin & Ảo giác (Hallucination):
+• Nâng cấp tầng tìm kiếm (Retrieval): chuyển sang Hybrid Search (kết hợp BM25 bắt chính xác từ khóa/mã văn bản + Vector Search hiểu ngữ nghĩa) rồi xếp hạng lại bằng Cross-Encoder Reranker.
+• Chuẩn hóa kho dữ liệu (Chunking & Metadata): cắt đoạn hợp lý có phần gối đầu (overlap) theo từng đề mục, gắn cứng metadata ngày hiệu lực/trạng thái để bộ lọc loại bỏ hoàn toàn văn bản hết hạn trước khi đưa vào LLM.
+• Siết tầng sinh câu trả lời (Generation): hạ temperature về 0–0.2; ép System Prompt CHỈ trả lời dựa trên ngữ cảnh được cấp, BẮT BUỘC đính kèm tên tài liệu/mục trích dẫn và trả lời "Tôi chưa tìm thấy thông tin trong tài liệu hiện hành" khi không đủ căn cứ.
+
+4. Chỉ số đánh giá (Metrics):
+• Tốc độ: TTFT < 1 giây, P95 tổng thời gian < 3 giây.
+• Độ chính xác RAG: Context Recall@5, Faithfulness / Hallucination Rate (< 2%), tỷ lệ trích dẫn đúng văn bản còn hiệu lực.
+• Sản phẩm & Chi phí: Tỷ lệ đánh giá 👍 của nhân viên, chi phí token mỗi truy vấn.
+
+5. Kiểm chứng & Triển khai:
+• Xây bộ Golden Evaluation Dataset (50–100 câu hỏi thật gồm cả các câu cố tình hỏi ngoài tài liệu để kiểm tra khả năng từ chối bịa) và chấm tự động trước khi cập nhật.
+• Chạy A/B Testing bản cải tiến trên 10% nhân viên trong 1–2 tuần, xác nhận cả Latency và tỷ lệ sai đều giảm rõ rệt rồi mới mở rộng toàn bộ 5.000 người.`
+  },
+  {
+    id: 'CASE12',
+    module: 'C',
+    priority: true,
+    tag: 'Tủ sát đề thật · Triển khai Model (Model Deployment)',
+    title: 'Triển khai mô hình AI từ phòng thí nghiệm ra thực tế (Model Deployment & Production Serving)',
+    timeLimitSec: 420,
+    prompt: 'Nhóm của bạn vừa huấn luyện xong một mô hình AI đạt độ chính xác 94% trên máy thử nghiệm (Jupyter Notebook) và cần triển khai (deploy) lên hệ thống thực tế phục vụ hàng nghìn người dùng đồng thời. Hãy trình bày quy trình triển khai an toàn, cách tối ưu tốc độ/chi phí khi phục vụ và cách giám sát sau khi hệ thống chạy thật.',
+    guidedHints: [
+      '1. Đóng gói & Chống lệch môi trường (Docker, Model Registry quản lý phiên bản, dùng chung 1 pipeline tiền xử lý/Feature Store để tránh Training–Serving Skew, bật model.eval())',
+      '2. Tối ưu Serving (Nén model Quantization FP16/INT8, Dynamic Batching, KV-Cache nếu là LLM, Auto-scaling theo lưu lượng)',
+      '3. Lộ trình mở lưu lượng an toàn (TUYỆT ĐỐI không thay 100% ngay: Shadow Mode chạy ngầm → Canary Release / A-B Testing 5–10% → mở dần 100%)',
+      '4. Giám sát sau triển khai (Hạ tầng: P95 Latency, tỷ lệ lỗi 5xx, GPU/RAM; Chất lượng AI: Data Drift, Concept Drift, kịch bản Retraining định kỳ)',
+      '5. Dự phòng & An toàn vận hành (Rollback 1 chạm về bản cũ, Timeout + Retry Exponential Backoff, Circuit Breaker / Fallback luật cứng và Kill Switch)'
+    ],
+    rubric: [
+      { id: 'r1', points: 2, label: 'Nêu rõ đóng gói tái lập môi trường (Docker, Model Registry) và đảm bảo pipeline tiền xử lý khi chạy thật giống hệt lúc train để tránh Training–Serving Skew.' },
+      { id: 'r2', points: 2, label: 'Đề xuất các kỹ thuật tối ưu suy luận thực chiến: Quantization (FP16/INT8), Dynamic Batching, KV-Cache (với LLM) hoặc Auto-scaling.' },
+      { id: 'r3', points: 2, label: 'Có lộ trình phát hành an toàn theo từng bước: Shadow Mode (chạy ngầm đối chiếu) → Canary Release / A-B Testing 5–10% → mở rộng 100%.' },
+      { id: 'r4', points: 2, label: 'Thiết kế giám sát đủ 2 tầng: hạ tầng (Latency, Error rate, GPU/RAM) và chất lượng mô hình (Data Drift, Concept Drift, lịch Retraining).' },
+      { id: 'r5', points: 2, label: 'Có phương án dự phòng khi model lỗi/quá tải: Rollback nhanh về bản cũ, Timeout/Retry, Fallback sang luồng an toàn và Kill Switch.' }
+    ],
+    modelAnswer: `1. Đóng gói & Tránh lệch giữa lúc học và lúc chạy (Training–Serving Skew):
+• Đóng gói mã nguồn, trọng số mô hình và đúng phiên bản thư viện trong Docker container, lưu vết phiên bản rõ ràng bằng Model Registry (kèm mã commit và bộ dữ liệu đã train).
+• Đưa toàn bộ bước tiền xử lý dữ liệu (chuẩn hóa, điền thiếu, trích xuất đặc trưng) vào chung một Pipeline / Feature Store dùng cho cả Training lẫn Serving để tránh Training–Serving Skew; đảm bảo mô hình chạy ở chế độ suy luận (model.eval(), tắt tính gradient).
+
+2. Tối ưu tốc độ & chi phí phục vụ (Model Serving):
+• Nén mô hình bằng Quantization (FP16/INT8/INT4) hoặc xuất sang runtime tối ưu (ONNX Runtime / TensorRT / vLLM) để giảm VRAM và tăng tốc 2–4 lần mà gần như không rớt độ chính xác.
+• Bật Dynamic Batching (gom nhiều yêu cầu sát nhau chạy song song trên GPU), bật KV-Cache (nếu là LLM), thêm Caching cho đầu vào lặp lại và cấu hình Auto-scaling tự tăng/giảm số máy chủ theo giờ cao điểm.
+
+3. Lộ trình triển khai an toàn (Progressive Rollout):
+• Giai đoạn 1 — Shadow Mode: cho mô hình mới nhận bản sao lưu lượng thật và chạy ngầm 1–2 tuần để kiểm tra độ trễ, tải máy chủ và so sánh kết quả với hệ thống cũ mà chưa ảnh hưởng người dùng.
+• Giai đoạn 2 — Canary / A-B Testing: chỉ mở cho 5–10% người dùng thật, theo dõi đồng thời cả Model Metric lẫn Business Metric; đạt chuẩn ổn định mới tăng dần 25% → 50% → 100%.
+
+4. Giám sát vận hành & Chống suy giảm mô hình (Monitoring & Drift):
+• Giám sát hạ tầng: P95/P99 Latency, Throughput (RPS), tỷ lệ lỗi 4xx/5xx, mức tiêu thụ GPU/CPU/RAM.
+• Giám sát chất lượng AI: phát hiện sớm Data Drift (phân phối dữ liệu đầu vào thay đổi so với lúc train) và Concept Drift (quy luật thực tế thay đổi làm độ chính xác giảm) để kích hoạt quy trình thu thập nhãn mới và Retraining định kỳ.
+
+5. Cơ chế dự phòng & Khôi phục sự cố (Resilience):
+• Luôn giữ sẵn phiên bản ổn định trước đó để Rollback trong vài phút nếu bản mới có lỗi.
+• Bọc lời gọi mô hình bằng Timeout, Retry có Exponential Backoff và Circuit Breaker: khi mô hình quá tải/sập, tự động chuyển sang luồng Fallback an toàn (luật cứng hoặc bản model nhẹ hơn) và có Kill Switch tắt khẩn cấp.`
+  },
+  {
+    id: 'CASE13',
+    module: 'C',
+    priority: true,
+    tag: 'Tủ sát đề thật · Chiến lược Fine-tune Model',
+    title: 'Chiến lược Fine-tuning mô hình AI (Khi nào Fine-tune vs RAG, LoRA/QLoRA & chống Overfitting)',
+    timeLimitSec: 420,
+    prompt: 'Một doanh nghiệp muốn dùng LLM để trích xuất thông tin hợp đồng ra đúng định dạng JSON cố định và viết phản hồi đúng giọng văn thương hiệu, đồng thời dữ liệu bảng giá/chính sách lại thay đổi hàng tuần. Nhóm kỹ thuật đang tranh luận có nên Fine-tune toàn bộ mô hình hay không. Hãy nêu quyết định kiến trúc của bạn và quy trình Fine-tuning chuẩn để tránh lãng phí GPU và lỗi mô hình.',
+    guidedHints: [
+      '1. Quyết định Fine-tune vs RAG vs Prompting (KHÔNG Fine-tune cho bảng giá đổi hàng tuần → dùng RAG/API; chỉ Fine-tune cho định dạng JSON chặt, giọng văn thương hiệu hoặc thu nhỏ model tiết kiệm chi phí sau khi thử Prompting)',
+      '2. Chuẩn bị dữ liệu Fine-tuning (Chất lượng quan trọng hơn số lượng: vài trăm–vài nghìn mẫu sạch do chuyên gia duyệt, lọc trùng, che PII, tách Train/Val/Test chống Data Leakage)',
+      '3. Kỹ thuật tiết kiệm VRAM (Dùng PEFT: LoRA hoặc QLoRA 4-bit thay vì Full Fine-tuning toàn bộ trọng số + Gradient Accumulation)',
+      '4. Phòng tránh 2 bệnh kinh điển khi Fine-tune (Overfitting → Learning Rate nhỏ + Early Stopping theo Val Loss; Catastrophic Forgetting quên kiến thức chung → dùng LoRA + trộn 10–20% dữ liệu tổng quát)',
+      '5. Đánh giá trước khi dùng thật (So sánh trực tiếp với bản gốc + Few-shot Prompting trên tập Golden Test Set về độ đúng JSON, chất lượng nội dung, độ trễ và chi phí)'
+    ],
+    rubric: [
+      { id: 'r1', points: 2, label: 'Tách bạch đúng bài toán: dùng RAG/API cho dữ liệu bảng giá đổi hàng tuần (không dùng Fine-tune để nhớ dữ liệu động); chỉ dùng Fine-tune cho định dạng JSON/văn phong chuyên biệt hoặc tối ưu model nhỏ.' },
+      { id: 'r2', points: 2, label: 'Nhấn mạnh chất lượng dữ liệu Fine-tuning (làm sạch, lọc trùng, che PII, tách Train/Validation/Test chuẩn chống rò rỉ dữ liệu).' },
+      { id: 'r3', points: 2, label: 'Chọn kỹ thuật hiệu quả tham số PEFT (LoRA hoặc QLoRA 4-bit) thay vì Full Fine-tuning để tiết kiệm GPU/VRAM và giữ an toàn trọng số gốc.' },
+      { id: 'r4', points: 2, label: 'Nêu rõ cách chống Overfitting (Early Stopping, LR nhỏ/Warmup) và chống Catastrophic Forgetting (trộn lại một phần dữ liệu tổng quát khi train).' },
+      { id: 'r5', points: 2, label: 'Có bước đánh giá định lượng trên bộ Golden Test Set so sánh với baseline Prompting trước khi quyết định đưa bản Fine-tune lên Production.' }
+    ],
+    modelAnswer: `1. Quyết định kiến trúc (Không Fine-tune mù quáng):
+• Phần bảng giá/chính sách thay đổi hàng tuần: TUYỆT ĐỐI KHÔNG dùng Fine-tuning để nhồi kiến thức mới vì cập nhật chậm, tốn kém và vẫn có thể bịa số → dùng RAG hoặc gọi trực tiếp API cơ sở dữ liệu.
+• Phần định dạng JSON nghiêm ngặt & văn phong thương hiệu: thử Prompt Engineering (Few-shot + Structured Output) làm mốc chuẩn (baseline) trước. Chỉ tiến hành Fine-tuning khi Prompting chưa đủ ổn định, prompt quá dài gây tốn token, hoặc muốn chưng cất sang mô hình nhỏ hơn (VD 7B–8B) chạy nhanh và rẻ hơn.
+
+2. Chuẩn bị dữ liệu Fine-tuning (Chất lượng > Số lượng):
+• Nguyên tắc Garbage In, Garbage Out: ưu tiên 500–2.000 cặp (Input, Output chuẩn) thật sạch, đa dạng ca khó, được chuyên gia kiểm duyệt thay vì gom hàng chục nghìn mẫu rác.
+• Lọc bỏ mẫu trùng lặp, che toàn bộ thông tin cá nhân/mật (PII) và chia tách chặt chẽ tập Train / Validation / Test (theo từng hợp đồng/khách hàng) để tránh Data Leakage.
+
+3. Lựa chọn kỹ thuật Fine-tune tiết kiệm tài nguyên:
+• Thay vì Full Fine-tuning (cập nhật toàn bộ trọng số cực tốn VRAM và tốn dung lượng lưu trữ), sử dụng PEFT — cụ thể là LoRA (đóng băng trọng số gốc, chỉ học thêm cặp ma trận hạng thấp nhỏ gọn) hoặc QLoRA (nén mô hình gốc 4-bit kết hợp LoRA).
+• Nếu GPU ít VRAM, dùng thêm Gradient Accumulation để giữ hiệu quả của batch size lớn mà không bị tràn bộ nhớ (OOM).
+
+4. Kiểm soát Overfitting & Catastrophic Forgetting:
+• Chống học vẹt (Overfitting): dùng Learning Rate nhỏ kèm Warmup, giới hạn số epoch (thường 2–4 epoch) và bật Early Stopping ngay khi Validation Loss ngừng giảm hoặc tăng lại.
+• Chống quên kiến thức nền (Catastrophic Forgetting): giữ trọng số gốc đóng băng nhờ LoRA và trộn thêm khoảng 10–20% dữ liệu hội thoại/hướng dẫn tổng quát vào tập train để mô hình không bị "đơ" ngoài tác vụ trích xuất.
+
+5. Đánh giá định lượng trước khi triển khai:
+• So sánh trực tiếp mô hình sau Fine-tune với mô hình gốc + Prompting trên cùng tập Golden Test Set chưa từng thấy: đo tỷ lệ xuất JSON hợp lệ 100%, F1 theo từng trường thông tin, chấm điểm giọng văn, độ trễ và chi phí trên 1.000 yêu cầu.
+• Chỉ đưa bản Fine-tune lên triển khai (Canary) khi thực sự thắng rõ rệt mốc baseline về độ chính xác hoặc chi phí vận hành.`
+  },
+  {
     id: 'CASE01',
     module: 'C',
     tag: 'Tư duy sản phẩm AI / RAG & CSKH',
@@ -417,5 +546,482 @@ window.EXAM_DATA.CASES = [
 
 5. Triển khai từng bước:
 • Mở thí điểm (Pilot) cho 200 nhân viên đầu tiên (nhóm IT + vài phòng ban) trong 3 tuần để đo chi phí thực tế/user/tháng, tinh chỉnh bộ lọc bảo mật và chất lượng RAG Triad rồi mới nhân rộng theo đợt lên 10.000 nhân viên.`
+  }
+];
+
+// ==================== 30 CÂU TỰ LUẬN NGẮN (ĐIỀN ĐÁP ÁN KHÔNG CÓ A/B/C/D) ====================
+// Bám sát 3 dạng đề tự luận ngắn thực tế của VinUni:
+// 1. Output của 1 đoạn code (10 câu)
+// 2. Kết quả của 1 phép tính (10 câu)
+// 3. Kết quả của 1 phương trình hoặc xác suất (10 câu)
+window.EXAM_DATA.SHORT_ANSWERS = [
+  // ---------- NHÓM 1: OUTPUT CỦA 1 ĐOẠN CODE (10 CÂU) ----------
+  {
+    id: 'SA01',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'Python · List & Vòng lặp',
+    question: 'Đoạn code Python dưới đây in ra kết quả bao nhiêu?',
+    code: `nums = [2, 5, 8, 3, 6]
+res = [x // 2 for x in nums if x % 2 == 0]
+print(sum(res))`,
+    placeholder: 'Nhập 1 số nguyên (VD: 10)',
+    answerType: 'number',
+    numericValue: 8,
+    accepted: ['8'],
+    displayAnswer: '8',
+    explanation: 'Điều kiện x % 2 == 0 lọc ra các số chẵn: [2, 8, 6]. Chia lấy phần nguyên // 2 được [1, 4, 3]. Tổng sum([1, 4, 3]) = 1 + 4 + 3 = 8.'
+  },
+  {
+    id: 'SA02',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'Python · Dictionary đếm từ',
+    question: 'Đoạn code đếm tần suất từ (hay dùng trong tiền xử lý NLP) dưới đây in ra giá trị bao nhiêu?',
+    code: `words = ["ai", "ml", "ai", "rag", "ml", "ai"]
+cnt = {}
+for w in words:
+    cnt[w] = cnt.get(w, 0) + 1
+print(cnt["ai"] - cnt["rag"])`,
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 2,
+    accepted: ['2'],
+    displayAnswer: '2',
+    explanation: 'Sau vòng lặp, cnt = {"ai": 3, "ml": 2, "rag": 1}. Vậy cnt["ai"] - cnt["rag"] = 3 - 1 = 2.'
+  },
+  {
+    id: 'SA03',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · shape & reshape(-1)',
+    question: 'Đoạn code NumPy dưới đây in ra kích thước (shape) nào?',
+    code: `import numpy as np
+a = np.arange(12).reshape(3, -1)
+print(a.shape)`,
+    placeholder: 'VD: (3, 4)',
+    answerType: 'sequence',
+    seqValues: [3, 4],
+    accepted: ['(3, 4)', '(3,4)', '3, 4', '3x4'],
+    displayAnswer: '(3, 4)',
+    explanation: 'np.arange(12) tạo mảng gồm 12 phần tử (0 đến 11). reshape(3, -1) ép thành 3 hàng và tự tính số cột = 12 / 3 = 4. Kết quả in ra: (3, 4).'
+  },
+  {
+    id: 'SA04',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · Cắt mảng 2D (Slicing)',
+    question: 'Đoạn code NumPy cắt mảng 2 chiều dưới đây in ra kết quả bao nhiêu?',
+    code: `import numpy as np
+a = np.array([[1, 2, 3],
+              [4, 5, 6],
+              [7, 8, 9]])
+print(a[1:, :2].sum())`,
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 24,
+    accepted: ['24'],
+    displayAnswer: '24',
+    explanation: 'a[1:, :2] lấy từ hàng chỉ số 1 trở đi (hàng 2 và 3) và 2 cột đầu tiên (chỉ số 0, 1) → [[4, 5], [7, 8]]. Tổng = 4 + 5 + 7 + 8 = 24.'
+  },
+  {
+    id: 'SA05',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · Tổng theo trục axis=0',
+    question: 'Đoạn code tính tổng theo trục axis=0 dưới đây in ra mảng nào?',
+    code: `import numpy as np
+a = np.array([[1, 3, 2],
+              [4, 2, 6]])
+print(a.sum(axis=0))`,
+    placeholder: 'VD: [5 5 8] hoặc [5, 5, 8]',
+    answerType: 'sequence',
+    seqValues: [5, 5, 8],
+    accepted: ['[5 5 8]', '[5, 5, 8]', '5 5 8', '5, 5, 8'],
+    displayAnswer: '[5 5 8]',
+    explanation: 'Mẹo nhớ: axis=0 là "gộp dọc các hàng lại" (cộng từng cột từ trên xuống dưới): cột 0 là 1+4=5, cột 1 là 3+2=5, cột 2 là 2+6=8 → [5 5 8].'
+  },
+  {
+    id: 'SA06',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · np.argmax(axis=1)',
+    question: 'Mảng probs lưu xác suất dự đoán 3 lớp cho 3 mẫu ảnh. Đoạn code lấy nhãn dự đoán in ra mảng nào?',
+    code: `import numpy as np
+probs = np.array([[0.2, 0.7, 0.1],
+                  [0.6, 0.3, 0.1],
+                  [0.1, 0.2, 0.7]])
+print(np.argmax(probs, axis=1))`,
+    placeholder: 'VD: [1 0 2] hoặc [1, 0, 2]',
+    answerType: 'sequence',
+    seqValues: [1, 0, 2],
+    accepted: ['[1 0 2]', '[1, 0, 2]', '1 0 2', '1, 0, 2'],
+    displayAnswer: '[1 0 2]',
+    explanation: 'axis=1 tìm vị trí (index từ 0) của giá trị lớn nhất theo TỪNG HÀNG: hàng 0 lớn nhất là 0.7 (vị trí 1), hàng 1 là 0.6 (vị trí 0), hàng 2 là 0.7 (vị trí 2) → [1 0 2].'
+  },
+  {
+    id: 'SA07',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · Bẫy View vs Copy',
+    question: 'Chú ý bẫy View khi cắt mảng (slicing) trong NumPy! Đoạn code sau in ra số bao nhiêu?',
+    code: `import numpy as np
+a = np.array([10, 20, 30, 40])
+b = a[1:3]
+b[0] = 99
+print(a[1] + a[2])`,
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 129,
+    accepted: ['129'],
+    displayAnswer: '129',
+    explanation: 'Trong NumPy, phép cắt b = a[1:3] tạo ra một VIEW dùng chung vùng nhớ với a (KHÔNG copy). Nên b[0] = 99 sửa thẳng a[1] từ 20 thành 99. Do đó a[1] + a[2] = 99 + 30 = 129.'
+  },
+  {
+    id: 'SA08',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · Boolean Masking (Hàm ReLU)',
+    question: 'Đoạn code mô phỏng hàm kích hoạt ReLU (biến mọi số âm thành 0) dưới đây in ra giá trị bao nhiêu?',
+    code: `import numpy as np
+x = np.array([-3, 4, -1, 5, 0])
+x[x < 0] = 0
+print(x.sum())`,
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 9,
+    accepted: ['9'],
+    displayAnswer: '9',
+    explanation: 'x[x < 0] = 0 thay -3 và -1 bằng 0, mảng trở thành [0, 4, 0, 5, 0]. Tổng các phần tử = 4 + 5 = 9.'
+  },
+  {
+    id: 'SA09',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · Nhân ma trận X @ w + b',
+    question: 'Đoạn code tính lớp tuyến tính (Linear Layer) X @ w + 1 trong mạng nơ-ron in ra mảng nào?',
+    code: `import numpy as np
+X = np.array([[1, 2],
+              [3, 1]])
+w = np.array([2, -1])
+print(X @ w + 1)`,
+    placeholder: 'VD: [1 6] hoặc [1, 6]',
+    answerType: 'sequence',
+    seqValues: [1, 6],
+    accepted: ['[1 6]', '[1, 6]', '1 6', '1, 6'],
+    displayAnswer: '[1 6]',
+    explanation: 'Nhân từng hàng của X với w: hàng 0 là 1·2 + 2·(-1) = 0; hàng 1 là 3·2 + 1·(-1) = 5. Cộng broadcast thêm 1 vào mỗi phần tử → [0+1, 5+1] = [1 6].'
+  },
+  {
+    id: 'SA10',
+    cat: 'code',
+    catLabel: 'Output đoạn code',
+    module: 'B',
+    topic: 'NumPy · Ngưỡng np.where & Accuracy',
+    question: 'Đoạn code áp ngưỡng 0.5 và tính tỷ lệ dự đoán đúng (Accuracy) in ra số nào?',
+    code: `import numpy as np
+scores = np.array([0.8, 0.3, 0.6, 0.4, 0.9])
+y_true = np.array([1,   0,   0,   0,   1])
+y_pred = np.where(scores >= 0.5, 1, 0)
+print(np.mean(y_pred == y_true))`,
+    placeholder: 'VD: 0.8 hoặc 80%',
+    answerType: 'number',
+    numericValue: 0.8,
+    accepted: ['0.8', '80%', '4/5'],
+    displayAnswer: '0.8',
+    explanation: 'y_pred = [1, 0, 1, 0, 1]. So sánh với y_true = [1, 0, 0, 0, 1] thấy đúng 4 trên 5 vị trí (chỉ sai ở vị trí giữa). Trung bình = 4 / 5 = 0.8.'
+  },
+
+  // ---------- NHÓM 2: KẾT QUẢ CỦA 1 PHÉP TÍNH (10 CÂU) ----------
+  {
+    id: 'SA11',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Vector · Chuẩn L2 & Tích vô hướng',
+    question: 'Cho 2 vector u = (3, -4) và v = (2, 1). Tính giá trị biểu thức: ‖u‖₂ + u · v\n(trong đó ‖u‖₂ là độ dài Euclid của u, còn u · v là tích vô hướng).',
+    placeholder: 'Nhập 1 số',
+    answerType: 'number',
+    numericValue: 7,
+    accepted: ['7'],
+    displayAnswer: '7',
+    explanation: 'Độ dài Euclid ‖u‖₂ = √(3² + (-4)²) = √(9 + 16) = √25 = 5. Tích vô hướng u · v = 3·2 + (-4)·1 = 6 - 4 = 2. Cộng lại: 5 + 2 = 7.'
+  },
+  {
+    id: 'SA12',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Ma trận · Định thức 2×2',
+    question: 'Tính định thức det(A) của ma trận 2×2:\nA = [[5, 3],\n     [2, 4]]',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 14,
+    accepted: ['14'],
+    displayAnswer: '14',
+    explanation: 'Quy tắc đường chéo cho ma trận 2×2: det(A) = a·d - b·c = 5·4 - 3·2 = 20 - 6 = 14.'
+  },
+  {
+    id: 'SA13',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Ma trận · Nhân ma trận 2×2',
+    question: 'Cho A = [[2, 1], [0, 3]] và B = [[1, 4], [2, -1]].\nTính phần tử nằm ở HÀNG 1, CỘT 2 của ma trận tích C = A · B.',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 7,
+    accepted: ['7'],
+    displayAnswer: '7',
+    explanation: 'Phần tử (hàng 1, cột 2) của A·B là tích vô hướng của hàng 1 của A là (2, 1) với cột 2 của B là (4, -1): 2·4 + 1·(-1) = 8 - 1 = 7.'
+  },
+  {
+    id: 'SA14',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Ma trận · Định thức 3×3 tam giác',
+    question: 'Tính nhanh định thức det(A) của ma trận tam giác trên 3×3:\nA = [[2, 5, -1],\n     [0, 3,  4],\n     [0, 0, -2]]',
+    placeholder: 'Nhập 1 số nguyên (chú ý dấu âm)',
+    answerType: 'number',
+    numericValue: -12,
+    accepted: ['-12'],
+    displayAnswer: '-12',
+    explanation: 'Định thức của ma trận tam giác (trên hoặc dưới) luôn bằng TÍCH các phần tử trên đường chéo chính: 2 · 3 · (-2) = -12.'
+  },
+  {
+    id: 'SA15',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Đạo hàm · Quy tắc hàm hợp (Chain Rule)',
+    question: 'Cho hàm số f(x) = (2x - 1)³. Tính giá trị đạo hàm f\'(1).',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 6,
+    accepted: ['6'],
+    displayAnswer: '6',
+    explanation: 'Áp dụng đạo hàm hàm hợp (u³)\' = 3u² · u\': f\'(x) = 3(2x - 1)² · 2 = 6(2x - 1)². Thay x = 1 vào: f\'(1) = 6 · (2·1 - 1)² = 6 · 1 = 6.'
+  },
+  {
+    id: 'SA16',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Đạo hàm · Đạo hàm riêng (Gradient)',
+    question: 'Cho hàm mất mát L(w, b) = 2w² + 3wb + b². Tính đạo hàm riêng ∂L/∂w tại điểm (w, b) = (2, -1).',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 5,
+    accepted: ['5'],
+    displayAnswer: '5',
+    explanation: 'Khi lấy đạo hàm riêng theo w, coi b là hằng số: ∂L/∂w = 4w + 3b + 0. Thay w = 2, b = -1: 4(2) + 3(-1) = 8 - 3 = 5.'
+  },
+  {
+    id: 'SA17',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Tích phân · Tích phân đa thức',
+    question: 'Tính giá trị tích phân xác định: I = ∫₀² (3x² + 2x) dx',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 12,
+    accepted: ['12'],
+    displayAnswer: '12',
+    explanation: 'Tìm nguyên hàm: F(x) = x³ + x². Thế cận từ 0 đến 2: F(2) - F(0) = (2³ + 2²) - 0 = (8 + 4) = 12.'
+  },
+  {
+    id: 'SA18',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'A',
+    topic: 'Tích phân · Hàm mũ e^x (tính tay)',
+    question: 'Tính giá trị tích phân xác định: I = ∫₀^(ln 5) eˣ dx\n(Mẹo không cần máy tính: nhớ e^(ln a) = a và e⁰ = 1).',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 4,
+    accepted: ['4'],
+    displayAnswer: '4',
+    explanation: 'Nguyên hàm của eˣ là chính eˣ. Thế cận: e^(ln 5) - e⁰ = 5 - 1 = 4.'
+  },
+  {
+    id: 'SA19',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'C',
+    topic: 'Machine Learning · 1 bước Gradient Descent',
+    question: 'Một trọng số đang có giá trị w = 4, đạo hàm hàm mất mát tại đó là ∂L/∂w = 6, tốc độ học α = 0.25.\nSau 1 bước cập nhật Gradient Descent (w_mới = w - α · ∂L/∂w), giá trị w_mới bằng bao nhiêu?',
+    placeholder: 'VD: 2.5 hoặc 5/2',
+    answerType: 'number',
+    numericValue: 2.5,
+    accepted: ['2.5', '5/2'],
+    displayAnswer: '2.5',
+    explanation: 'Áp dụng công thức cập nhật: w_mới = 4 - 0.25 · 6 = 4 - 1.5 = 2.5.'
+  },
+  {
+    id: 'SA20',
+    cat: 'calc',
+    catLabel: 'Phép tính',
+    module: 'C',
+    topic: 'Deep Learning · Kích thước đầu ra Conv2D',
+    question: 'Ảnh đầu vào vuông kích thước N = 10 đi qua lớp Conv2D có kernel K = 3, đệm viền padding P = 1 và bước nhảy stride S = 2.\nCạnh đầu ra bằng bao nhiêu? (Công thức: ⌊(N - K + 2P) / S⌋ + 1).',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 5,
+    accepted: ['5'],
+    displayAnswer: '5',
+    explanation: 'Thay số: ⌊(10 - 3 + 2·1) / 2⌋ + 1 = ⌊9 / 2⌋ + 1 = 4 + 1 = 5.'
+  },
+
+  // ---------- NHÓM 3: PHƯƠNG TRÌNH & XÁC SUẤT (10 CÂU) ----------
+  {
+    id: 'SA21',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Phương trình Ma trận · det(A) = 0',
+    question: 'Tìm giá trị của k để ma trận A = [[3, 6], [2, k]] KHÔNG khả nghịch (suy biến, tức det(A) = 0).',
+    placeholder: 'Nhập giá trị k',
+    answerType: 'number',
+    numericValue: 4,
+    accepted: ['4'],
+    displayAnswer: '4',
+    explanation: 'Ma trận 2×2 không khả nghịch khi det(A) = 0 ⇔ 3·k - 6·2 = 0 ⇔ 3k = 12 ⇔ k = 4 (lúc đó hàng 2 tỉ lệ với hàng 1).'
+  },
+  {
+    id: 'SA22',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Phương trình Vector · Trực giao u · v = 0',
+    question: 'Tìm giá trị của m để hai vector u = (2, -3, 1) và v = (m, 2, 4) vuông góc (trực giao) với nhau.',
+    placeholder: 'Nhập giá trị m',
+    answerType: 'number',
+    numericValue: 1,
+    accepted: ['1'],
+    displayAnswer: '1',
+    explanation: 'Hai vector vuông góc khi tích vô hướng bằng 0: u · v = 2m + (-3)·2 + 1·4 = 2m - 6 + 4 = 2m - 2 = 0 ⇔ m = 1.'
+  },
+  {
+    id: 'SA23',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Hệ phương trình tuyến tính',
+    question: 'Giải hệ phương trình:\n  x + 2y = 7\n  3x - 2y = 5\nGiá trị của x bằng bao nhiêu?',
+    placeholder: 'Nhập giá trị x',
+    answerType: 'number',
+    numericValue: 3,
+    accepted: ['3'],
+    displayAnswer: '3',
+    explanation: 'Cộng vế theo vế hai phương trình để khử ngay 2y: (x + 3x) + (2y - 2y) = 7 + 5 ⇔ 4x = 12 ⇔ x = 3 (và y = 2).'
+  },
+  {
+    id: 'SA24',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Phương trình tối ưu · Cực tiểu hàm Loss',
+    question: 'Tìm giá trị trọng số w làm cho hàm mất mát L(w) = 3w² - 12w + 7 đạt giá trị nhỏ nhất.',
+    placeholder: 'Nhập giá trị w',
+    answerType: 'number',
+    numericValue: 2,
+    accepted: ['2'],
+    displayAnswer: '2',
+    explanation: 'Hàm bậc hai hệ số a = 3 > 0 (bề lõm hướng lên) đạt cực tiểu tại điểm đạo hàm bằng 0: L\'(w) = 6w - 12 = 0 ⇔ w = 2.'
+  },
+  {
+    id: 'SA25',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Phương trình trị riêng 2×2 (Vi-ét)',
+    question: 'Cho ma trận A = [[4, 1], [2, 3]]. Tìm TRỊ RIÊNG LỚN HƠN (λ_max) của A.\n(Mẹo nhẩm: λ₁ + λ₂ = vết đường chéo trace(A) và λ₁ · λ₂ = det(A)).',
+    placeholder: 'Nhập giá trị λ_max',
+    answerType: 'number',
+    numericValue: 5,
+    accepted: ['5'],
+    displayAnswer: '5',
+    explanation: 'trace(A) = 4 + 3 = 7; det(A) = 4·3 - 1·2 = 10. Hai số có tổng bằng 7 và tích bằng 10 là 5 và 2. Vậy trị riêng lớn hơn là 5.'
+  },
+  {
+    id: 'SA26',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Xác suất có điều kiện · Precision',
+    question: 'Một bộ lọc thư rác kiểm tra 100 email thu được bảng kết quả: TP = 16 (bắt đúng rác), FP = 4 (bắt nhầm thư thường), FN = 4 (bỏ sót rác), TN = 76.\nTính Precision = P(Rác thật | Bị gắn nhãn rác).',
+    placeholder: 'VD: 0.8 hoặc 80% hoặc 4/5',
+    answerType: 'number',
+    numericValue: 0.8,
+    accepted: ['0.8', '80%', '4/5'],
+    displayAnswer: '0.8 (hoặc 80%)',
+    explanation: 'Precision = TP / (TP + FP) = 16 / (16 + 4) = 16 / 20 = 0.8 (tức 80%).'
+  },
+  {
+    id: 'SA27',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Định lý Bayes · Mẹo 1.000 mẫu',
+    question: 'Có 10% tài khoản là bot. Mô hình bắt trúng 90% bot (độ nhạy) và báo nhầm 10% tài khoản người thật.\nNếu một tài khoản bị hệ thống gắn cờ là bot, xác suất nó THỰC SỰ là bot bằng bao nhiêu?',
+    placeholder: 'VD: 0.5 hoặc 50% hoặc 1/2',
+    answerType: 'number',
+    numericValue: 0.5,
+    accepted: ['0.5', '50%', '1/2'],
+    displayAnswer: '0.5 (hoặc 50%)',
+    explanation: 'Mẹo quy về 1.000 tài khoản: có 100 bot → bắt trúng 90; có 900 người thật → báo nhầm 10% = 90. Tổng bị gắn cờ = 90 + 90 = 180. Xác suất là bot thật = 90 / 180 = 0.5 (50%).'
+  },
+  {
+    id: 'SA28',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Xác suất biến cố độc lập',
+    question: 'Hai cảm biến báo cháy hoạt động độc lập nhau, mỗi cảm biến có xác suất phát hiện đúng là 0.8 (bỏ sót 0.2).\nTính xác suất để ÍT NHẤT MỘT trong hai cảm biến phát hiện được cháy.',
+    placeholder: 'VD: 0.96 hoặc 96%',
+    answerType: 'number',
+    numericValue: 0.96,
+    accepted: ['0.96', '96%', '24/25'],
+    displayAnswer: '0.96 (hoặc 96%)',
+    explanation: 'Dùng biến cố đối (cả hai cùng bỏ sót): P(cả 2 bỏ sót) = 0.2 · 0.2 = 0.04. Vậy P(ít nhất 1 cái phát hiện) = 1 - 0.04 = 0.96 (96%).'
+  },
+  {
+    id: 'SA29',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Phân phối Nhị thức · Độ lệch chuẩn',
+    question: 'Một mô hình AI phân loại đúng từng ảnh độc lập với xác suất p = 0.9. Khi chấm ngẫu nhiên n = 100 ảnh, tính ĐỘ LỆCH CHUẨN σ = √(n·p·(1-p)) của số ảnh đoán đúng.',
+    placeholder: 'Nhập 1 số nguyên',
+    answerType: 'number',
+    numericValue: 3,
+    accepted: ['3'],
+    displayAnswer: '3',
+    explanation: 'Phương sai Var = n·p·(1 - p) = 100 · 0.9 · 0.1 = 9. Độ lệch chuẩn σ = √9 = 3.'
+  },
+  {
+    id: 'SA30',
+    cat: 'eq_prob',
+    catLabel: 'Phương trình & Xác suất',
+    module: 'A',
+    topic: 'Tích phân xác suất · Hằng số PDF',
+    question: 'Biến ngẫu nhiên liên tục X có hàm mật độ xác suất f(x) = c · x trên đoạn [0, 2] (và bằng 0 ngoài đoạn này).\nTìm hằng số c để tổng xác suất ∫₀² f(x) dx = 1.',
+    placeholder: 'VD: 0.5 hoặc 1/2',
+    answerType: 'number',
+    numericValue: 0.5,
+    accepted: ['0.5', '1/2', '50%'],
+    displayAnswer: '0.5 (hoặc 1/2)',
+    explanation: 'Ta có ∫₀² c·x dx = c · [x²/2]₀² = c · (4/2 - 0) = 2c. Để tổng xác suất bằng 1 thì 2c = 1 ⇔ c = 0.5 (hay 1/2).'
   }
 ];

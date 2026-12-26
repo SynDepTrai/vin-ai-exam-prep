@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vin AI Thực chiến — Phòng ôn thi 4 Module</title>
-  <meta name="description" content="Hệ thống ôn thi năng lực đầu vào 90 phút 100% trọng tâm AI gồm 216 câu hỏi 4 Module chuẩn hóa đề thật (30 Ma trận, 23 Xác suất AI, 28 Đạo hàm & Tích phân, 24 NumPy/Pandas/Sklearn Trace Code, 27 ML cơ bản, LLM/RAG, Tư duy sản phẩm, Logic & Đạo đức AI), 33 video ngắn gọn xếp đúng lộ trình Bước 1 → cuối, 10 tình huống AI và thi thử 90 phút." />
+  <meta name="description" content="Hệ thống ôn thi năng lực đầu vào 90 phút 100% trọng tâm AI gồm 216 câu trắc nghiệm 4 Module, 30 câu tự luận điền đáp án ngắn không có A/B/C/D (Output code, Phép tính, Phương trình & Xác suất), 13 tình huống AI (có 3 đề tủ RAG trễ/ảo giác, Triển khai Model, Fine-tune), 33 video giảng viên ngắn gọn và thi thử 90 phút." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261226a" />
+  <link rel="stylesheet" href="styles.css?v=20261226b" />
 </head>
 <body>
   <header class="topbar" role="banner">
@@ -49,7 +49,7 @@
         </button>
         <button class="nav-tab" data-nav="cases">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span>Tự luận tình huống</span>
+          <span>Tự luận &amp; Điền ngắn</span>
         </button>
         <button class="nav-tab" data-nav="exam">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -82,15 +82,17 @@
           </div>
           <h1>Phòng luyện thi AI Thực chiến</h1>
           <p class="lead">
-            Kho bài tập chuẩn hóa đề thi thật 100% AI gồm 216 câu trắc nghiệm &amp; thực tính (tối ưu tính tay không cần máy tính: 30 Ma trận, 23 Xác suất, 28 Đạo hàm &amp; Tích phân, 24 Trace Code NumPy/Pandas, 27 ML cơ bản...), bài giảng từng bước có ví dụ &amp; câu tự kiểm tra hiểu ngay tại chỗ, 33 video ngắn gọn xếp theo lộ trình Bước 1 → cuối, 38 flashcard, 3 phòng Lab và 10 tình huống thực chiến.
+            Kho ôn thi chuẩn hóa đề thật 100% AI gồm <strong>216 câu trắc nghiệm</strong> (tối ưu tính tay không máy tính: 30 Ma trận, 23 Xác suất, 28 Đạo hàm &amp; Tích phân, 24 Trace Code, 27 ML cơ bản...), <strong>30 câu tự luận điền đáp án ngắn</strong> không có A/B/C/D (Output code, Phép tính, Phương trình &amp; Xác suất), <strong>13 đề tình huống</strong> (3 đề tủ: RAG trễ/sai thông tin, Triển khai Model, Fine-tune), 33 video giảng viên ngắn gọn, 38 flashcard và 3 phòng Lab.
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" id="hero-start-weak">Luyện ngay Module A</button>
             <button class="btn btn-secondary" data-nav="exam">Vào thi thử 90 phút</button>
-            <button class="btn btn-ghost" data-nav="cases">Luyện tình huống 7 phút</button>
+            <button class="btn btn-ghost" id="hero-open-essay">Luyện 3 đề tủ RAG / Deploy / Fine-tune</button>
           </div>
           <div class="quick-tracks">
             <span class="quick-tracks-label">Ôn nhanh đúng trọng tâm:</span>
+            <button class="quick-chip quick-chip-hot" id="quick-short-ans">Điền đáp án ngắn không A/B/C/D (30 câu)</button>
+            <button class="quick-chip quick-chip-hot" id="quick-hot-cases">3 đề tủ: RAG / Triển khai / Fine-tune</button>
             <button class="quick-chip" id="quick-matrix">Tính toán Ma trận (30 câu)</button>
             <button class="quick-chip" id="quick-prob">Xác suất cho AI (23 câu)</button>
             <button class="quick-chip" id="quick-calc">Đạo hàm &amp; Tích phân (28 câu)</button>
@@ -132,8 +134,8 @@
               <dd class="mono" id="stat-accuracy">--</dd>
             </div>
             <div>
-              <dt>Tình huống đã luyện</dt>
-              <dd class="mono" id="stat-cases">0 / 10</dd>
+              <dt>Điền ngắn · Tình huống</dt>
+              <dd class="mono" id="stat-cases">0/30 · 0/13</dd>
             </div>
             <div>
               <dt>Lần thi thử</dt>
@@ -459,13 +461,41 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: TỰ LUẬN TÌNH HUỐNG ==================== -->
-    <section class="view" id="view-cases" aria-label="Luyện tự luận ngắn và tình huống">
+    <!-- ==================== VIEW 4: TỰ LUẬN & ĐIỀN ĐÁP ÁN NGẮN ==================== -->
+    <section class="view" id="view-cases" aria-label="Luyện tự luận ngắn và điền đáp án">
       <div class="workspace-grid">
         <aside class="side-rail">
           <div class="rail-block">
-            <h2 class="rail-title">10 đề tình huống AI thực chiến</h2>
-            <p class="muted small-note">100% xoay quanh Tư duy sản phẩm AI, RAG, Fraud, Xe điện, Nhà máy thông minh, Camera AI (VinSOC) và Bảo mật / Bias AI. Mỗi đề luyện gọn trong 7 phút.</p>
+            <h2 class="rail-title">Chế độ tự luận</h2>
+            <div class="segmented-vertical" id="cases-mode-tabs">
+              <button class="seg-btn is-active" data-cases-mode="short">Điền đáp án ngắn (30 câu)</button>
+              <button class="seg-btn" data-cases-mode="essay">Tình huống viết (13 đề)</button>
+            </div>
+          </div>
+
+          <div class="rail-block" id="short-filter-block">
+            <h2 class="rail-title">3 dạng điền đáp án sát đề thật</h2>
+            <div class="segmented-vertical" id="short-cat-filters">
+              <button class="seg-btn is-active" data-short-cat="all">Tất cả (30 câu)</button>
+              <button class="seg-btn" data-short-cat="code">Output đoạn code (10)</button>
+              <button class="seg-btn" data-short-cat="calc">Kết quả phép tính (10)</button>
+              <button class="seg-btn" data-short-cat="eq_prob">Phương trình &amp; Xác suất (10)</button>
+            </div>
+          </div>
+
+          <div class="rail-block" id="short-grid-block">
+            <div class="rail-head-inline">
+              <h2 class="rail-title">Danh sách câu</h2>
+              <span class="mono muted" style="font-size:0.78rem;" id="short-progress-mini">0/30 đúng</span>
+            </div>
+            <div class="q-mini-grid" id="short-q-grid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="rail-block" id="essay-list-block" hidden>
+            <h2 class="rail-title">13 đề tình huống AI (3 đề tủ trên đầu)</h2>
+            <p class="muted small-note">Ưu tiên học kỹ 3 đề tủ trên đầu: Xử lý RAG trễ &amp; sai thông tin, Triển khai Model (Deployment) và Fine-tune Model. Mỗi đề luyện gọn trong 7 phút.</p>
             <div class="case-nav-list" id="case-nav-list">
               <!-- Rendered by JS -->
             </div>
@@ -500,15 +530,15 @@
     </div>
   </div>
 
-  <script src="data/study-notes.js?v=20261226a"></script>
-  <script src="data/videos.js?v=20261226a"></script>
-  <script src="data/questions-ab.js?v=20261226a"></script>
-  <script src="data/questions-cd.js?v=20261226a"></script>
-  <script src="data/questions-vin-sets.js?v=20261226a"></script>
-  <script src="data/questions-core-drill.js?v=20261226a"></script>
-  <script src="data/questions-drill-ma-prob.js?v=20261226a"></script>
-  <script src="data/questions-drill-bcd.js?v=20261226a"></script>
-  <script src="data/cases.js?v=20261226a"></script>
-  <script src="app.js?v=20261226a"></script>
+  <script src="data/study-notes.js?v=20261226b"></script>
+  <script src="data/videos.js?v=20261226b"></script>
+  <script src="data/questions-ab.js?v=20261226b"></script>
+  <script src="data/questions-cd.js?v=20261226b"></script>
+  <script src="data/questions-vin-sets.js?v=20261226b"></script>
+  <script src="data/questions-core-drill.js?v=20261226b"></script>
+  <script src="data/questions-drill-ma-prob.js?v=20261226b"></script>
+  <script src="data/questions-drill-bcd.js?v=20261226b"></script>
+  <script src="data/cases.js?v=20261226b"></script>
+  <script src="app.js?v=20261226b"></script>
 </body>
 </html>

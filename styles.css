@@ -1809,6 +1809,92 @@ select:focus-visible {
   border-color: var(--rule);
 }
 
+.case-nav-item.is-priority {
+  border-left: 3px solid var(--amber);
+  background: var(--paper);
+}
+
+.case-nav-item.is-priority.is-active {
+  background: var(--cobalt-soft);
+  border-left-color: var(--amber);
+}
+
+.quick-chip-hot {
+  border-color: var(--amber) !important;
+  background: var(--amber-soft) !important;
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.quick-chip-hot:hover {
+  border-color: var(--cobalt) !important;
+  background: var(--cobalt-soft) !important;
+  color: var(--cobalt) !important;
+}
+
+/* ==================== SHORT ANSWER FILL-IN DRILL ==================== */
+.short-tip-banner {
+  background: var(--cobalt-soft);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--cobalt);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  line-height: 1.52;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+.short-answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.short-input-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.short-answer-input {
+  flex: 1 1 260px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.short-answer-input:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-soft);
+}
+
+.short-answer-input.is-correct {
+  border-color: var(--pass);
+  background: var(--pass-soft);
+}
+
+.short-answer-input.is-wrong {
+  border-color: var(--fail);
+  background: var(--fail-soft);
+}
+
+.short-answer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 .case-nav-top {
   display: flex;
   justify-content: space-between;

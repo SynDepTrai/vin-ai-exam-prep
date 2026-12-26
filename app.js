@@ -19,6 +19,8 @@
   const MODULES_BY_ID = Object.fromEntries(MODULES.map((m) => [m.id, m]));
   const CASES = DATA.CASES;
   const CASES_BY_ID = Object.fromEntries(CASES.map((c) => [c.id, c]));
+  const SHORT_ANSWERS = DATA.SHORT_ANSWERS || [];
+  const SHORT_BY_ID = Object.fromEntries(SHORT_ANSWERS.map((s) => [s.id, s]));
   const VIDEOS = DATA.VIDEOS || [];
   const VIDEOS_BY_ID = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
 
@@ -26,6 +28,7 @@
     bankVersion: BANK_VERSION,
     theme: 'light',
     answers: {},        // { [qId]: { selected: number, isCorrect: boolean } }
+    shortAnswers: {},   // { [saId]: { input: string, isCorrect: boolean, revealed: boolean } }
     flagged: {},        // { [qId]: boolean }
     masteredCards: {},  // { [fcId]: boolean }
     watchedVideos: {},  // { [videoId]: boolean }
@@ -55,6 +58,9 @@
       });
       Object.keys(parsed.caseDrafts).forEach((id) => {
         if (!CASES_BY_ID[id]) delete parsed.caseDrafts[id];
+      });
+      Object.keys(parsed.shortAnswers || {}).forEach((id) => {
+        if (!SHORT_BY_ID[id]) delete parsed.shortAnswers[id];
       });
       Object.keys(parsed.watchedVideos).forEach((id) => {
         if (!VIDEOS_BY_ID[id]) delete parsed.watchedVideos[id];
@@ -97,6 +103,9 @@
     practiceOrder: ALL_QUESTIONS.map((q) => q.id),
     practiceIndex: 0,
     practiceRetrying: {},
+    casesMode: 'short',
+    shortCat: 'all',
+    shortIndex: 0,
     caseId: CASES[0].id,
     caseShowHints: true,
     caseShowModel: false,
@@ -332,6 +341,7 @@
       const d = state.caseDrafts[c.id];
       return d && (countWords(d.text) >= 15 || getCaseScore(c.id) !== null);
     }).length;
+    const shortCorrect = SHORT_ANSWERS.filter((s) => state.shortAnswers[s.id]?.isCorrect).length;
 
     document.getElementById('overall-completion-pct').textContent = `${pct}%`;
     const bar = document.getElementById('overall-completion-bar');
@@ -358,7 +368,7 @@
 
     document.getElementById('stat-correct').textContent = `${correct} / ${totalQ}`;
     document.getElementById('stat-accuracy').textContent = acc;
-    document.getElementById('stat-cases').textContent = `${practicedCases} / ${CASES.length}`;
+    document.getElementById('stat-cases').textContent = `${shortCorrect}/${SHORT_ANSWERS.length} · ${practicedCases}/${CASES.length}`;
     document.getElementById('stat-exams').textContent = String(state.examHistory.length);
 
     const weakestId = getWeakestModuleId();
@@ -1273,7 +1283,67 @@
     renderPractice();
   }
 
-  // ==================== VIEW 4: CASE STUDY STUDIO ====================
+  // ==================== VIEW 4: SHORT ANSWERS & CASE STUDY STUDIO ====================
+  function parseScalarToken(str) {
+    let s = String(str || '').trim().toLowerCase();
+    if (!s) return null;
+    s = s.replace(/[−–—]/g, '-').replace(/\s+/g, '');
+    // Strip leading variable assignment like "x=", "k=", "m=", "w=", "c=", "det=", "i="
+    s = s.replace(/^[a-zλ_][a-z0-9_']*=/i, '');
+    s = s.replace(/,/g, '.');
+    if (s.endsWith('%')) {
+      const num = Number(s.slice(0, -1));
+      return Number.isFinite(num) ? num / 100 : null;
+    }
+    if (/^-?\d+(?:\.\d+)?\/-?\d+(?:\.\d+)?$/.test(s)) {
+      const [a, b] = s.split('/').map(Number);
+      return b !== 0 && Number.isFinite(a) && Number.isFinite(b) ? a / b : null;
+    }
+    const num = Number(s);
+    return Number.isFinite(num) ? num : null;
+  }
+
+  function parseSequenceToken(str) {
+    let s = String(str || '').trim().toLowerCase();
+    if (!s) return null;
+    s = s.replace(/[−–—]/g, '-');
+    s = s.replace(/^[a-z_][a-z0-9_]*\s*=\s*/i, '');
+    const stripped = s.replace(/^[\[\(\s]+|[\]\)\s]+$/g, '');
+    if (!stripped) return null;
+    const parts = stripped.split(/[\s,;x×]+/).filter(Boolean);
+    if (parts.length === 0) return null;
+    const nums = parts.map((p) => Number(p));
+    if (nums.some((n) => !Number.isFinite(n))) return null;
+    return nums;
+  }
+
+  function checkShortAnswer(rawInput, item) {
+    const trimmed = String(rawInput || '').trim();
+    if (!trimmed) return false;
+    const normRaw = trimmed.toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+    if ((item.accepted || []).some((a) => a.toLowerCase().replace(/\s+/g, ' ') === normRaw)) {
+      return true;
+    }
+    if (item.answerType === 'number' && typeof item.numericValue === 'number') {
+      const parsed = parseScalarToken(trimmed);
+      if (parsed !== null && Math.abs(parsed - item.numericValue) <= 1e-6) {
+        return true;
+      }
+    }
+    if (item.answerType === 'sequence' && Array.isArray(item.seqValues)) {
+      const seq = parseSequenceToken(trimmed);
+      if (seq && seq.length === item.seqValues.length) {
+        return seq.every((v, idx) => Math.abs(v - item.seqValues[idx]) <= 1e-6);
+      }
+    }
+    return false;
+  }
+
+  function getFilteredShortAnswers() {
+    if (ui.shortCat === 'all') return SHORT_ANSWERS;
+    return SHORT_ANSWERS.filter((s) => s.cat === ui.shortCat);
+  }
+
   function stopCaseTimer() {
     if (ui.caseTimerHandle) {
       clearInterval(ui.caseTimerHandle);
@@ -1283,6 +1353,178 @@
   }
 
   function renderCases() {
+    document.querySelectorAll('#cases-mode-tabs [data-cases-mode]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.casesMode === ui.casesMode);
+    });
+    const isShort = ui.casesMode === 'short';
+    const shortFilterEl = document.getElementById('short-filter-block');
+    const shortGridEl = document.getElementById('short-grid-block');
+    const essayListEl = document.getElementById('essay-list-block');
+    if (shortFilterEl) shortFilterEl.hidden = !isShort;
+    if (shortGridEl) shortGridEl.hidden = !isShort;
+    if (essayListEl) essayListEl.hidden = isShort;
+
+    if (isShort) {
+      stopCaseTimer();
+      renderShortAnswers();
+    } else {
+      renderEssayCases();
+    }
+  }
+
+  function renderShortAnswers() {
+    document.querySelectorAll('#short-cat-filters [data-short-cat]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.shortCat === ui.shortCat);
+    });
+
+    const totalCorrect = SHORT_ANSWERS.filter((s) => state.shortAnswers[s.id]?.isCorrect).length;
+    const progEl = document.getElementById('short-progress-mini');
+    if (progEl) progEl.textContent = `${totalCorrect}/${SHORT_ANSWERS.length} đúng`;
+
+    const list = getFilteredShortAnswers();
+    if (ui.shortIndex >= list.length) ui.shortIndex = list.length - 1;
+    if (ui.shortIndex < 0) ui.shortIndex = 0;
+
+    const grid = document.getElementById('short-q-grid');
+    grid.innerHTML = list.map((s, idx) => {
+      const rec = state.shortAnswers[s.id];
+      const cls = ['q-dot'];
+      if (idx === ui.shortIndex) cls.push('is-current');
+      if (rec) {
+        if (rec.isCorrect) cls.push('is-correct');
+        else if (rec.input || rec.revealed) cls.push('is-wrong');
+      }
+      return `<button class="${cls.join(' ')}" data-sa-idx="${idx}" title="Câu ${idx + 1} (${s.id})">${idx + 1}</button>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-sa-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.shortIndex = Number(btn.dataset.saIdx);
+        renderShortAnswers();
+      });
+    });
+
+    const item = list[ui.shortIndex];
+    const rec = state.shortAnswers[item.id] || null;
+    const stage = document.getElementById('case-stage');
+    const progressPct = Math.round(((ui.shortIndex + 1) / list.length) * 100);
+    const inputCls = ['short-answer-input'];
+    if (rec && !rec.revealed) {
+      inputCls.push(rec.isCorrect ? 'is-correct' : 'is-wrong');
+    }
+
+    stage.innerHTML = `
+      <div class="sheet-top-progress" aria-hidden="true"><span style="width:${progressPct}%"></span></div>
+      <div class="short-tip-banner">
+        <strong>Đúng dạng tự luận ngắn trong đề thi thật VinUni:</strong> Không có phương án A/B/C/D — tự nhẩm ra giấy rồi gõ kết quả vào ô. Máy tự chấm thông minh (chấp nhận cả <code>0.5</code>, <code>0,5</code>, <code>1/2</code>, <code>50%</code> hay <code>[5, 5, 8]</code>, <code>[5 5 8]</code>).
+      </div>
+
+      <div class="q-header">
+        <div class="q-badges">
+          <span class="pill pill-cobalt">Câu ${ui.shortIndex + 1} / ${list.length}</span>
+          <span class="pill pill-amber">${escapeHtml(item.catLabel)}</span>
+          <span class="pill pill-${modClass(item.module)}">Module ${item.module}</span>
+          <span class="pill">${escapeHtml(item.topic)}</span>
+        </div>
+        <span class="mono muted" style="font-size:0.82rem;">${item.id}</span>
+      </div>
+
+      <div class="q-body">
+        <div class="q-prompt">${formatInlineCode(item.question)}</div>
+        ${item.code ? `<pre class="code-block"><code>${escapeHtml(item.code)}</code></pre>` : ''}
+
+        <form class="short-answer-form" id="short-answer-form" autocomplete="off">
+          <div class="short-input-row">
+            <input
+              type="text"
+              class="${inputCls.join(' ')}"
+              id="short-answer-input"
+              value="${escapeHtml(rec?.input || '')}"
+              placeholder="${escapeHtml(item.placeholder || 'Nhập đáp án của bạn...')}"
+              aria-label="Nhập đáp án ngắn"
+            />
+            <button class="btn btn-primary" type="submit" id="short-check-btn">Kiểm tra đáp án</button>
+          </div>
+          <div class="short-answer-actions">
+            <button class="btn btn-secondary btn-sm" type="button" id="short-reveal-btn">Xem đáp án &amp; cách tính</button>
+            ${rec ? '<button class="btn btn-ghost btn-sm" type="button" id="short-clear-btn">Xóa làm lại</button>' : ''}
+          </div>
+        </form>
+
+        ${rec ? `
+          <div class="explanation-box ${rec.isCorrect ? 'is-pass' : 'is-fail'}">
+            <div class="explanation-title">
+              ${rec.isCorrect
+                ? `Chính xác! Đáp án chuẩn: ${escapeHtml(item.displayAnswer)}`
+                : (rec.revealed
+                  ? `Đáp án chuẩn: ${escapeHtml(item.displayAnswer)}`
+                  : `Chưa đúng (bạn nhập: "${escapeHtml(rec.input)}"). Hãy kiểm tra lại bước tính hoặc bấm "Xem đáp án & cách tính".`)}
+            </div>
+            ${(rec.isCorrect || rec.revealed) ? `<p>${formatInlineCode(item.explanation)}</p>` : ''}
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="q-footer">
+        <button class="btn btn-secondary" id="short-prev-btn" type="button" ${ui.shortIndex === 0 ? 'disabled' : ''}>Câu trước</button>
+        <span class="shortcut-hint">Nhấn Enter để chấm ngay • Đã làm đúng ${totalCorrect}/${SHORT_ANSWERS.length} câu</span>
+        <button class="btn btn-primary" id="short-next-btn" type="button" ${ui.shortIndex === list.length - 1 ? 'disabled' : ''}>Câu tiếp theo</button>
+      </div>
+    `;
+
+    const inputEl = document.getElementById('short-answer-input');
+    document.getElementById('short-answer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = inputEl.value.trim();
+      if (!val) {
+        showToast('Bạn hãy gõ đáp án trước khi kiểm tra nhé');
+        inputEl.focus();
+        return;
+      }
+      const ok = checkShortAnswer(val, item);
+      state.shortAnswers[item.id] = { input: val, isCorrect: ok, revealed: false };
+      saveState();
+      renderShortAnswers();
+    });
+
+    document.getElementById('short-reveal-btn').addEventListener('click', () => {
+      const prev = state.shortAnswers[item.id];
+      state.shortAnswers[item.id] = {
+        input: inputEl.value.trim() || prev?.input || '',
+        isCorrect: prev?.isCorrect || false,
+        revealed: true
+      };
+      saveState();
+      renderShortAnswers();
+    });
+
+    const clearBtn = document.getElementById('short-clear-btn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        delete state.shortAnswers[item.id];
+        saveState();
+        renderShortAnswers();
+        const freshInput = document.getElementById('short-answer-input');
+        if (freshInput) freshInput.focus();
+      });
+    }
+
+    document.getElementById('short-prev-btn').addEventListener('click', () => {
+      if (ui.shortIndex > 0) {
+        ui.shortIndex -= 1;
+        renderShortAnswers();
+      }
+    });
+
+    document.getElementById('short-next-btn').addEventListener('click', () => {
+      if (ui.shortIndex < list.length - 1) {
+        ui.shortIndex += 1;
+        renderShortAnswers();
+      }
+    });
+  }
+
+  function renderEssayCases() {
     const nav = document.getElementById('case-nav-list');
     nav.innerHTML = CASES.map((c, idx) => {
       const score = getCaseScore(c.id);
@@ -1290,9 +1532,9 @@
       const hasText = draft && countWords(draft.text) >= 15;
       const badge = score !== null
         ? `<span class="pill pill-pass">${score}/10</span>`
-        : (hasText ? '<span class="pill pill-cobalt">Đã viết</span>' : '<span class="muted">Chưa làm</span>');
+        : (hasText ? '<span class="pill pill-cobalt">Đã viết</span>' : (c.priority ? '<span class="pill pill-amber">Đề tủ</span>' : '<span class="muted">Chưa làm</span>'));
       return `
-        <button class="case-nav-item ${ui.caseId === c.id ? 'is-active' : ''}" data-case-id="${c.id}">
+        <button class="case-nav-item ${c.priority ? 'is-priority' : ''} ${ui.caseId === c.id ? 'is-active' : ''}" data-case-id="${c.id}">
           <div class="case-nav-top">
             <span>Tình huống ${idx + 1} (Module ${c.module})</span>
             ${badge}
@@ -1324,7 +1566,10 @@
     stage.innerHTML = `
       <div class="sheet-head">
         <div>
-          <span class="module-tag">Module ${c.module} — ${escapeHtml(c.tag)}</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="module-tag" style="margin-bottom:0;">Module ${c.module} — ${escapeHtml(c.tag)}</span>
+            ${c.priority ? '<span class="pill pill-amber">Đề tủ sát thi thật</span>' : ''}
+          </div>
           <h1>${escapeHtml(c.title)}</h1>
         </div>
       </div>
@@ -1465,7 +1710,7 @@
           const hasText = countWords(state.caseDrafts[c.id].text) >= 15;
           const badgeHtml = savedScore !== null
             ? `<span class="pill pill-pass">${savedScore}/10</span>`
-            : (hasText ? '<span class="pill pill-cobalt">Đã viết</span>' : '<span class="muted">Chưa làm</span>');
+            : (hasText ? '<span class="pill pill-cobalt">Đã viết</span>' : (c.priority ? '<span class="pill pill-amber">Đề tủ</span>' : '<span class="muted">Chưa làm</span>'));
           const idxNum = CASES.findIndex((item) => item.id === c.id) + 1;
           navBtn.innerHTML = `<span>Tình huống ${idxNum} (Module ${c.module})</span>${badgeHtml}`;
         }
@@ -1553,12 +1798,12 @@
 
     let pickedCases;
     if (mode === 'vin-sfia') {
-      const vinPool = shuffleArray(['CASE07', 'CASE08', 'CASE09', 'CASE10', 'CASE03', 'CASE01'].filter((id) => CASES_BY_ID[id]));
+      const vinPool = shuffleArray(['CASE11', 'CASE12', 'CASE13', 'CASE07', 'CASE08', 'CASE10', 'CASE01'].filter((id) => CASES_BY_ID[id]));
       pickedCases = vinPool.slice(0, 2);
     } else {
-      const cCases = shuffleArray(CASES.filter((c) => c.module === 'C'));
+      const hotC = shuffleArray(['CASE11', 'CASE12', 'CASE13'].filter((id) => CASES_BY_ID[id]));
       const dCases = shuffleArray(CASES.filter((c) => c.module === 'D'));
-      pickedCases = [cCases[0].id, dCases[0].id];
+      pickedCases = [hotC[0] || CASES[0].id, dCases[0].id];
     }
 
     const now = Date.now();
@@ -2167,6 +2412,42 @@
     });
 
     // Overview quick track shortcuts
+    const qShortAns = document.getElementById('quick-short-ans');
+    if (qShortAns) {
+      qShortAns.addEventListener('click', () => {
+        ui.casesMode = 'short';
+        ui.shortCat = 'all';
+        ui.shortIndex = 0;
+        navigate('cases');
+      });
+    }
+    const openHotCases = () => {
+      ui.casesMode = 'essay';
+      ui.caseId = 'CASE11';
+      ui.caseTimerSec = CASES_BY_ID[ui.caseId].timeLimitSec;
+      ui.caseShowModel = false;
+      navigate('cases');
+    };
+    const qHotCases = document.getElementById('quick-hot-cases');
+    if (qHotCases) qHotCases.addEventListener('click', openHotCases);
+    const heroOpenEssay = document.getElementById('hero-open-essay');
+    if (heroOpenEssay) heroOpenEssay.addEventListener('click', openHotCases);
+
+    // View 4 mode & category controls
+    document.querySelectorAll('#cases-mode-tabs [data-cases-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.casesMode = btn.dataset.casesMode;
+        renderCases();
+      });
+    });
+    document.querySelectorAll('#short-cat-filters [data-short-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.shortCat = btn.dataset.shortCat;
+        ui.shortIndex = 0;
+        renderShortAnswers();
+      });
+    });
+
     document.getElementById('quick-matrix').addEventListener('click', () => {
       ui.practiceModule = 'A';
       ui.practiceTopic = 'CORE_MATRIX';
