@@ -116,7 +116,7 @@
     caseId: CASES[0].id,
     caseShowHints: true,
     caseShowModel: false,
-    caseTimerSec: CASES[0].timeLimitSec,
+    caseTimerSec: 180,
     caseTimerRunning: false,
     caseTimerHandle: null,
     examTimerHandle: null,
@@ -1749,7 +1749,7 @@
       btn.addEventListener('click', () => {
         stopCaseTimer();
         ui.caseId = btn.dataset.caseId;
-        ui.caseTimerSec = CASES_BY_ID[ui.caseId].timeLimitSec;
+        ui.caseTimerSec = 180;
         ui.caseShowModel = false;
         renderCases();
       });
@@ -1777,12 +1777,12 @@
 
       <div class="case-timer-bar">
         <div>
-          <span class="muted" style="font-size:0.82rem; display:block;">Đồng hồ bấm giờ tự luận ngắn (mục tiêu 7 phút)</span>
-          <span class="timer-display mono ${ui.caseTimerSec <= 60 ? 'is-urgent' : ''}" id="case-timer-val">${formatMMSS(ui.caseTimerSec)}</span>
+          <span class="muted" style="font-size:0.82rem; display:block;">Đồng hồ bấm giờ điền nhanh (đề 90 phút chỉ nên dành 2–3 phút/câu)</span>
+          <span class="timer-display mono ${ui.caseTimerSec <= 45 ? 'is-urgent' : ''}" id="case-timer-val">${formatMMSS(ui.caseTimerSec)}</span>
         </div>
         <div class="inline-controls" style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" id="case-timer-toggle">${ui.caseTimerRunning ? 'Tạm dừng' : 'Bắt đầu bấm giờ'}</button>
-          <button class="btn btn-secondary btn-sm" id="case-timer-reset">Đặt lại 07:00</button>
+          <button class="btn btn-secondary btn-sm" id="case-timer-reset">Đặt lại 03:00</button>
         </div>
       </div>
 
@@ -1794,11 +1794,11 @@
       <div class="case-editor-head">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button class="btn btn-ghost btn-sm" id="case-toggle-hints">
-            ${ui.caseShowHints ? 'Ẩn gợi ý 5 bước (thử tự nhớ)' : 'Hiện gợi ý khung 5 bước'}
+            ${ui.caseShowHints ? 'Ẩn gợi ý ý chính' : 'Hiện gợi ý ý chính'}
           </button>
-          <button class="btn btn-ghost btn-sm" id="case-insert-template">Chèn sẵn 5 gạch đầu dòng</button>
+          <button class="btn btn-ghost btn-sm" id="case-insert-template">Chèn 4 gạch đầu dòng đi thi nhanh</button>
         </div>
-        <span class="mono muted" style="font-size:0.82rem;" id="case-word-count">${words} từ (gợi ý 150–250 từ)</span>
+        <span class="mono muted" style="font-size:0.82rem;" id="case-word-count">${words} từ (đi thi chỉ cần 60–90 từ)</span>
       </div>
 
       ${ui.caseShowHints ? `
@@ -1832,14 +1832,26 @@
 
       <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-secondary" id="case-toggle-model">
-          ${ui.caseShowModel ? 'Ẩn bài mẫu chuẩn' : 'Xem bài mẫu chuẩn điểm cao'}
+          ${ui.caseShowModel ? 'Ẩn bài mẫu điền nhanh' : 'Xem bài mẫu ngắn gọn đi thi (gõ 2 phút)'}
         </button>
       </div>
 
       ${ui.caseShowModel ? `
-        <div class="model-answer-box">
-          <strong>Bài mẫu dễ hiểu (đủ ý 10/10):</strong>\n\n${escapeHtml(c.modelAnswer)}
-        </div>
+        ${c.quickAnswer ? `
+          <div class="model-answer-box quick-answer-box">
+            <div class="quick-answer-head">
+              <strong>Bản điền nhanh trong phòng thi (4 gạch đầu dòng · gõ ~2 phút là đủ 10/10):</strong>
+              <span class="pill pill-pass mono">${countWords(c.quickAnswer)} từ</span>
+            </div>
+            <div style="margin-top:8px;">${escapeHtml(c.quickAnswer)}</div>
+          </div>
+        ` : ''}
+        <details class="model-detail-toggle">
+          <summary class="link-btn">Mở xem bản giải thích chi tiết hơn (để hiểu sâu khi ôn)</summary>
+          <div class="model-answer-box" style="margin-top:10px;">
+            <strong>Bản giải thích đầy đủ:</strong>\n\n${escapeHtml(c.modelAnswer)}
+          </div>
+        </details>
         ${buildCaseGlossaryHtml(c, true)}
       ` : ''}
     `;
@@ -1870,7 +1882,7 @@
 
     document.getElementById('case-timer-reset').addEventListener('click', () => {
       stopCaseTimer();
-      ui.caseTimerSec = c.timeLimitSec;
+      ui.caseTimerSec = 180;
       renderCases();
     });
 
@@ -1881,18 +1893,18 @@
 
     document.getElementById('case-insert-template').addEventListener('click', () => {
       const ta = document.getElementById('case-textarea');
-      const tmpl = '1. Bài toán & Có cần AI không:\n- \n\n2. Giải pháp AI & Dữ liệu:\n- \n\n3. Chỉ số đo lường (Business / Model / Guardrail):\n- \n\n4. Xử lý khi AI sai & Bảo mật / Đạo đức:\n- \n\n5. Lộ trình triển khai & Kiểm chứng (MVP / A-B Test):\n- ';
+      const tmpl = '• Chẩn đoán / Bài toán:\n• Giải pháp kỹ thuật:\n• Chỉ số đo (Metrics):\n• An toàn & Triển khai:';
       ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${tmpl}` : tmpl;
       state.caseDrafts[c.id].text = ta.value;
       saveState();
-      document.getElementById('case-word-count').textContent = `${countWords(ta.value)} từ (gợi ý 150–250 từ)`;
-      showToast('Đã chèn khung 5 bước trả lời');
+      document.getElementById('case-word-count').textContent = `${countWords(ta.value)} từ (đi thi chỉ cần 60–90 từ)`;
+      showToast('Đã chèn 4 gạch đầu dòng đi thi nhanh');
     });
 
     document.getElementById('case-textarea').addEventListener('input', (e) => {
       state.caseDrafts[c.id].text = e.target.value;
       saveState();
-      document.getElementById('case-word-count').textContent = `${countWords(e.target.value)} từ (gợi ý 150–250 từ)`;
+      document.getElementById('case-word-count').textContent = `${countWords(e.target.value)} từ (đi thi chỉ cần 60–90 từ)`;
     });
 
     stage.querySelectorAll('[data-rubric-id]').forEach((cb) => {
@@ -2497,8 +2509,8 @@
                 `).join('')}
               </div>
               <details style="margin-top:12px;">
-                <summary class="link-btn">Mở xem bài mẫu chuẩn &amp; giải thích viết tắt cho tình huống ${ci + 1}</summary>
-                <div class="model-answer-box">${escapeHtml(c.modelAnswer)}</div>
+                <summary class="link-btn">Mở xem bài mẫu điền nhanh &amp; giải thích viết tắt cho tình huống ${ci + 1}</summary>
+                <div class="model-answer-box quick-answer-box"><strong>Bản điền nhanh 2 phút:</strong>\n\n${escapeHtml(c.quickAnswer || c.modelAnswer)}</div>
                 ${buildCaseGlossaryHtml(c, false)}
               </details>
             </div>
@@ -2636,7 +2648,7 @@
     const openHotCases = () => {
       ui.casesMode = 'essay';
       ui.caseId = 'CASE11';
-      ui.caseTimerSec = CASES_BY_ID[ui.caseId].timeLimitSec;
+      ui.caseTimerSec = 180;
       ui.caseShowModel = false;
       navigate('cases');
     };

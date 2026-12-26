@@ -24,6 +24,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có bước kiểm thử bằng bộ Golden Evaluation Dataset (có cả câu hỏi bẫy không có trong tài liệu) và chạy A/B Testing nhóm nhỏ trước khi mở toàn công ty.' }
     ],
     glossaryKeys: ['RAG', 'LLM', 'TTFT', 'SSE', 'BM25', 'P95 / P99', 'Recall@k', 'Hallucination', 'Faithfulness', 'Chunking', 'Metadata', 'Golden Dataset', 'A/B Testing', 'FAQ'],
+    quickAnswer: `• Chẩn đoán: đo riêng độ trễ từng khâu và tách lỗi tìm sai tài liệu (Retrieval) khỏi lỗi AI tự bịa (Hallucination).
+• Giảm trễ (Latency): bật Streaming/SSE (TTFT < 1s), Semantic Cache + Prompt Caching, giảm top-k còn 3–5 đoạn, Model Routing (câu dễ dùng model nhỏ).
+• Chữa sai/bịa: dùng Hybrid Search (BM25 + Vector) + Reranker, lọc Metadata bỏ văn bản cũ, hạ temperature (0–0.2), ép prompt trích nguồn & từ chối nếu thiếu thông tin.
+• Đo & triển khai: đo P95 < 3s, Recall@k, Faithfulness; chấm bằng Golden Dataset rồi A/B Testing 10% trước khi mở rộng.`,
     modelAnswer: `1. Bước 1 — Tìm đúng chỗ sai trước khi sửa (Đo tách từng khâu):
 • Tách thời gian chạy ra từng bước (tìm tài liệu mất mấy giây, AI viết câu trả lời mất mấy giây) để biết chính xác khâu nào làm chậm 6–8 giây.
 • Tách rõ 2 nguyên nhân trả lời sai: (a) Hệ thống tìm nhầm trang tài liệu (lỗi tìm kiếm) hay (b) Đã mở đúng trang rồi nhưng AI vẫn tự bịa thêm số liệu (lỗi Hallucination — ảo giác).
@@ -70,6 +74,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có phương án dự phòng khi model lỗi/quá tải: Rollback nhanh về bản cũ, Timeout/Retry, Fallback sang luồng an toàn và Kill Switch.' }
     ],
     glossaryKeys: ['Docker', 'Feature Store', 'Training–Serving Skew', 'Quantization', 'FP16 / INT8 / INT4', 'Dynamic Batching', 'KV-Cache', 'LLM', 'VRAM', 'Shadow Mode', 'Canary Release', 'A/B Testing', 'P95 / P99', 'RPS', '4xx / 5xx', 'Data Drift', 'Concept Drift', 'Rollback', 'Kill Switch'],
+    quickAnswer: `• Đóng gói & đồng bộ: gói bằng Docker + Model Registry, dùng chung 1 Pipeline/Feature Store tránh Training–Serving Skew, bật model.eval().
+• Tối ưu tốc độ: nén Quantization (FP16/INT8), bật Dynamic Batching, KV-Cache (nếu là LLM) và Auto-scaling theo tải.
+• Mở lưu lượng an toàn: chạy ngầm Shadow Mode 1–2 tuần → Canary Release / A/B Test 5–10% → mở dần 100%.
+• Giám sát & dự phòng: theo dõi P95 Latency, lỗi 5xx, Data/Concept Drift để Retrain; luôn có Rollback 1 chạm, Timeout/Retry, Fallback và Kill Switch.`,
     modelAnswer: `1. Bước 1 — Đóng gói giống hệt lúc thử nghiệm (tránh chạy máy mình ngon, lên máy chủ lỗi):
 • Đóng gói code, mô hình và đúng phiên bản thư viện vào một "thùng chứa chuẩn" (Docker) và đánh số phiên bản rõ ràng (Model Registry) để dễ quản lý.
 • Dùng CHUNG một quy trình xử lý dữ liệu (Pipeline / Feature Store) cho cả lúc học lẫn lúc chạy thật để dữ liệu không bị tính sai khác nhau (tránh lỗi Training–Serving Skew). Khi chạy thật nhớ bật chế độ suy luận (model.eval()) để tắt các lớp chỉ dùng lúc học.
@@ -113,6 +121,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có bước đánh giá định lượng trên bộ Golden Test Set so sánh với baseline Prompting trước khi quyết định đưa bản Fine-tune lên Production.' }
     ],
     glossaryKeys: ['Fine-tuning', 'RAG', 'API', 'LLM', 'JSON', 'Few-shot', 'PII', 'Data Leakage', 'PEFT', 'LoRA / QLoRA', 'VRAM', 'OOM', 'Gradient Accumulation', 'Overfitting', 'Early Stopping', 'Catastrophic Forgetting', 'Golden Dataset', 'F1-Score', 'Canary Release'],
+    quickAnswer: `• Chọn đúng công cụ: bảng giá đổi hàng tuần → dùng RAG/API (KHÔNG Fine-tune); chỉ Fine-tune cho định dạng JSON/văn phong sau khi thử Few-shot Prompting.
+• Dữ liệu sạch: 500–2.000 mẫu chuẩn đã lọc trùng, che PII, chia rõ Train/Val/Test tránh Data Leakage.
+• Kỹ thuật nhẹ GPU: dùng PEFT (LoRA / QLoRA 4-bit) + Gradient Accumulation thay vì Full Fine-tuning để tránh OOM.
+• Tránh lỗi & đánh giá: chống Overfitting (LR nhỏ + Early Stopping), chống quên kiến thức cũ (trộn 10–20% dữ liệu tổng quát); so với bản gốc trên Golden Dataset trước khi Canary.`,
     modelAnswer: `1. Bước 1 — Chọn đúng việc nào nên Fine-tune, việc nào KHÔNG:
 • Bảng giá/chính sách đổi hàng tuần: TUYỆT ĐỐI KHÔNG dùng Fine-tuning (huấn luyện lại model) vì rất tốn công mà tuần sau lại lỗi thời → dùng RAG (tra tài liệu tại chỗ) hoặc gọi thẳng API lấy giá mới nhất.
 • Định dạng JSON cố định & giọng văn thương hiệu: thử viết câu lệnh kèm vài ví dụ mẫu (Few-shot Prompting) trước làm mốc chuẩn. Chỉ cần Fine-tune khi viết lệnh chưa đủ ổn định, lệnh quá dài tốn tiền, hoặc muốn dạy một mô hình nhỏ hơn (7B–8B) làm giỏi việc này để chạy nhanh và rẻ.
@@ -155,6 +167,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có lộ trình triển khai an toàn: Agent Assist (Human-in-the-loop) / Shadow Mode → A/B testing nhóm nhỏ → Feedback loop.' }
     ],
     glossaryKeys: ['MVP', 'RAG', 'Fine-tuning', 'API', 'LLM', 'CSAT', 'Faithfulness', 'Hallucination', 'Recall@k', 'PII', 'HITL', 'A/B Testing'],
+    quickAnswer: `• MVP: làm trước nhóm câu hỏi lặp nhiều (tra vận đơn, đổi trả); ca nhạy cảm/hoàn tiền lớn chuyển thẳng nhân viên.
+• Kiến trúc: dùng RAG cho chính sách (dễ cập nhật, trích nguồn) + gọi API tra vận đơn chính xác 100% (không Fine-tune).
+• Chỉ số: Deflection Rate & CSAT (kinh doanh), Faithfulness & Recall@k (AI), độ trễ < 3s & chi phí/phiên (Guardrail).
+• An toàn & triển khai: thiếu thông tin thì chuyển nhân viên kèm tóm tắt, che PII; chạy Agent Assist (HITL) → A/B Test 5–10% rồi mở rộng.`,
     modelAnswer: `1. Bài toán & Chọn việc dễ làm trước (MVP):
 • Xem lại nhật ký 40.000 câu hỏi/ngày để chọn nhóm hỏi lặp lại nhiều nhất làm trước (tra vận đơn, phí giao hàng, chính sách đổi trả — chiếm phần lớn khối lượng).
 • Không để AI tự xử lý ca nhạy cảm (lừa đảo, hoàn tiền số tiền lớn) — chuyển thẳng sang nhân viên thật.
@@ -198,6 +214,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có Shadow Mode trước khi bật chặn thật, ghi nhận nhãn trễ (chargeback) và lịch retraining đối phó Concept Drift.' }
     ],
     glossaryKeys: ['PR-AUC', 'FPR', 'P95 / P99', 'UX', 'OTP', 'HITL', 'Shadow Mode', 'Concept Drift', 'Data Leakage'],
+    quickAnswer: `• Kiến trúc & dữ liệu: kết hợp Luật cứng (chặn thẻ mất) + ML (XGBoost) trên hành vi tức thời; chia train/test theo thời gian tránh Data Leakage.
+• Chỉ số (dữ liệu lệch 0.2%): BỎ Accuracy, dùng PR-AUC & Recall @ 1% FPR, tiền gian lận chặn được và P99 Latency < 150ms.
+• UX 3 mức tin cậy: rủi ro thấp → duyệt ngay; trung bình → hỏi OTP/FaceID; rất cao → tạm chặn + xác nhận 1 chạm/nhân viên (HITL).
+• Triển khai: Shadow Mode 2–4 tuần rồi mở dần, theo dõi Concept Drift & nhãn khiếu nại trễ để Retrain định kỳ.`,
     modelAnswer: `1. Bài toán & Kết hợp Luật cứng + AI:
 • Mục tiêu: chặn mất tiền do lừa đảo NHƯNG không khóa nhầm thẻ của 99.8% khách thật đang thanh toán.
 • Dùng 2 lớp bảo vệ: (a) Luật cứng chặn ngay trong vài mili-giây các ca rõ ràng (thẻ báo mất, tài khoản danh sách đen), và (b) Mô hình AI (như XGBoost/LightGBM) để bắt các hành vi lừa đảo tinh vi.
@@ -242,6 +262,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Lộ trình triển khai: chạy thử trên đội xe nội bộ / Shadow Mode cho trung tâm giám sát kỹ thuật trước khi bật cảnh báo tự động tới người dùng cuối.' }
     ],
     glossaryKeys: ['SoH', 'UX', 'HITL', 'PII', 'Shadow Mode', 'Data Leakage'],
+    quickAnswer: `• Bài toán & dữ liệu: dự báo lỗi pin/linh kiện trước 7–14 ngày bằng Anomaly Detection + phân loại chuỗi thời gian (nhiệt độ, điện áp, SoH); chia train/test theo từng xe & thời gian.
+• Chỉ số: giảm ca cứu hộ & chi phí bảo hành (kinh doanh), ưu tiên Recall cao cho lỗi an toàn nhưng giữ Precision tốt tránh báo giả mất niềm tin.
+• UX an toàn: không bật popup gây giật mình khi đang lái, báo nhẹ trên app kèm đặt lịch xưởng; giai đoạn đầu kỹ sư duyệt log trước khi gọi khách (HITL), ẩn PII.
+• Triển khai: Shadow Mode đối chiếu lịch sử xưởng → thí điểm đội xe nội bộ rồi mở rộng.`,
     modelAnswer: `1. Bài toán & Lợi ích cho cả hai phía:
 • Bảo dưỡng định kỳ theo số km cố định không biết được xe nào hay sạc nhanh, chạy nắng nóng dễ xuống pin sớm.
 • AI dự báo sớm trước 7–14 ngày giúp chủ xe an toàn (không hỏng giữa đường) và giúp hãng giảm chi phí cứu hộ/bảo hành, sắp xếp lịch xưởng chủ động.
@@ -285,6 +309,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có kế hoạch kiểm chứng: chạy song song với HR (Shadow Mode), lấy mẫu ngẫu nhiên cả nhóm điểm thấp để kiểm tra tỷ lệ bỏ sót nhân tài (False Negative).' }
     ],
     glossaryKeys: ['CV', 'JD', 'HITL', 'Proxy Variable', 'PII', 'Disparate Impact', 'Shadow Mode'],
+    quickAnswer: `• Rủi ro: KHÔNG để AI tự loại dưới 60 điểm vì dễ học thiên vị lịch sử (kể cả khi xóa giới tính/tuổi vẫn lộ qua Proxy Variable) và bỏ sót nhân tài.
+• Đổi thiết kế (HITL): AI chỉ tóm tắt CV, đối chiếu tiêu chí JD và gợi ý xếp hạng; HR giữ quyền quyết định cuối cùng.
+• Minh bạch & bảo mật: giải thích rõ khớp/thiếu kỹ năng nào thay vì 1 con số hộp đen, mã hóa PII, không gửi lên API lưu dữ liệu.
+• Đo & kiểm toán: đo thời gian lọc + chỉ số công bằng (Disparate Impact ≥ 0.8), chạy Shadow Mode và lấy mẫu ngẫu nhiên nhóm điểm thấp kiểm tra định kỳ.`,
     modelAnswer: `1. Tại sao KHÔNG NÊN để AI tự động loại hồ sơ dưới 60 điểm:
 • Tuyển dụng ảnh hưởng trực tiếp tới cơ hội việc làm của con người. Nếu dữ liệu cũ của công ty từng tuyển nhiều nam hoặc chỉ tuyển vài trường quen, AI sẽ học theo định kiến đó — kể cả khi đã xóa cột giới tính/tuổi (vì nó đoán gián tiếp qua các biến đại diện — Proxy Variable).
 • Dễ bị qua mặt bằng cách nhồi từ khóa, hoặc loại oan ứng viên giỏi nhưng trình bày CV khác mẫu quen thuộc.
@@ -327,6 +355,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Đề xuất A/B Testing so sánh với baseline trang chủ phổ biến trước khi nhân rộng.' }
     ],
     glossaryKeys: ['MVP', 'CTR', 'D7 Retention', 'NDCG@k', 'Recall@k', 'UX', 'A/B Testing'],
+    quickAnswer: `• Chẩn đoán & xử lý Cold-start: tháng đầu ít dữ liệu → chưa dùng Deep Learning nặng; hỏi 2–3 câu onboarding (mục tiêu, trình độ) + Content-based (embedding mô tả khóa), đủ dữ liệu mới nâng lên Hybrid.
+• Chỉ số: đo tỷ lệ học xong bài đầu (Activation) & D7 Retention (tránh bẫy chỉ tối ưu CTR câu view), kèm NDCG@k và độ trễ < 200ms.
+• UX tạo dữ liệu: hiển thị lý do gợi ý, nút "Không quan tâm" và chèn 10–15% chủ đề mới (Exploration).
+• Kiểm chứng: A/B Testing 2 tuần so với trang chủ phổ biến mặc định trước khi mở rộng.`,
     modelAnswer: `1. Chẩn đoán vấn đề & Bắt đầu gọn nhẹ (MVP):
 • 65% người mới mở app rồi thoát trong 2 phút đầu vì có tới 1.200 khóa học khiến họ bị rối, không biết học gì trước.
 • Vì app mới chạy 1 tháng (lịch sử tương tác rất ít — gọi là bài toán khởi đầu lạnh Cold-start), KHÔNG nên xây ngay mạng Deep Learning phức tạp vì chưa đủ dữ liệu để học.
@@ -369,6 +401,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Cập nhật lại bộ test chuẩn (slice-based evaluation cho nhóm tiếng lóng/châm biếm) và chốt lịch retraining + theo dõi chỉ số thực tế.' }
     ],
     glossaryKeys: ['F1-Score', 'Data Drift', 'Data Leakage', 'BoW / TF-IDF', 'LLM', 'Few-shot', 'HITL', 'Active Learning', 'Golden Dataset'],
+    quickAnswer: `• Ứng xử & chẩn đoán: lắng nghe đội Vận hành (không lấy F1 = 0.91 ra cãi), lấy 100–200 mẫu sai phân tích lỗi — kiểm tra Data Drift (thiếu tiếng lóng/châm biếm), lỗi xóa emoji hoặc Data Leakage.
+• Giảm tải ngay: tách 3 mức (chắc chắn tiêu cực / tích cực / mơ hồ) để đội Vận hành chỉ duyệt nhóm mơ hồ; đổi từ BoW/TF-IDF sang model hiểu ngữ cảnh tiếng Việt (PhoBERT/LLM Few-shot).
+• Cải thiện lâu dài: gắn nút sửa nhãn 1 chạm (HITL) gom ca sai về Retrain định kỳ (Active Learning).
+• Kiểm thử mới: tạo Golden Dataset có nhóm tiếng lóng/châm biếm và đo trực tiếp thời gian rà soát của đội Vận hành.`,
     modelAnswer: `1. Ứng xử chuyên nghiệp với đội Vận hành:
 • Lắng nghe và nhận trách nhiệm ngay: điểm trên giấy F1-Score = 0.91 là của dữ liệu cũ, không thể lấy ra để cãi khi công cụ đang làm đội Vận hành vất vả hơn ngoài đời thật.
 • Ngồi cùng đội Vận hành lấy 100–200 bình luận bị gắn sai tiêu biểu để thống nhất lại cách hiểu thế nào là bình luận tiêu cực (nhất là câu châm biếm, mỉa mai).
@@ -409,6 +445,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Có lộ trình triển khai an toàn: thí điểm nhóm nhỏ camera đa dạng điều kiện thời tiết/ánh sáng (ngày, đêm, mưa) trước khi mở rộng toàn khu đô thị.' }
     ],
     glossaryKeys: ['MVP', 'Edge AI', 'Quantization', 'FP16 / INT8 / INT4', 'HITL'],
+    quickAnswer: `• MVP: làm trước 2 sự cố rủi ro cao nhất (đột nhập vùng cấm ban đêm, khói/lửa sớm).
+• Kiến trúc Edge + Cloud: không đẩy 2.000 luồng Full-HD lên Cloud; chạy model nhẹ nén Quantization (INT8) tại Edge lọc khung hình nghi ngờ, chỉ gửi clip sự kiện lên Server xác minh (giảm 95% băng thông).
+• Chỉ số: thời gian bảo vệ phản ứng, Recall rất cao cho cháy/té ngã nhưng khống chế báo giả (chống Alert Fatigue), độ trễ < 3 giây.
+• HITL & riêng tư: gửi clip 10s cho trực ban xác nhận (không tự hú còi), gắn biển báo, tự xóa video đúng hạn & làm mờ mặt/biển số khi retrain; thí điểm 30–50 camera đủ ngày/đêm/mưa trước khi nhân rộng.`,
     modelAnswer: `1. Bài toán & Chọn việc ưu tiên trước (MVP):
 • Một bảo vệ không thể căng mắt nhìn hàng trăm màn hình camera cùng lúc nên rất dễ bỏ sót sự cố.
 • Giai đoạn đầu (MVP) chỉ làm thật chuẩn 2 tình huống nguy hiểm và rõ ràng nhất: (a) Người đột nhập vùng cấm ban đêm và (b) Khói/lửa sớm — không ôm đồm quá nhiều hành vi cùng lúc.
@@ -454,6 +494,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Thiết lập quy trình giám sát công bằng định kỳ (Fairness Audit) sau triển khai và cơ chế quyền khiếu nại/thẩm định lại bởi con người cho khách hàng.' }
     ],
     glossaryKeys: ['HITL', 'Proxy Variable', 'DTI / CIC / NPL', 'SHAP / LIME', 'Disparate Impact', 'Shadow Mode'],
+    quickAnswer: `• Xử lý khẩn: tạm dừng tự động từ chối nhóm bị lệch, chuyển sang chuyên viên duyệt thủ công (HITL) và báo cáo quản trị rủi ro.
+• Kiểm toán dữ liệu: xóa cột Địa chỉ là CHƯA ĐỦ vì còn Proxy Variable (chi nhánh, thiết bị); bổ sung dữ liệu đại diện cân bằng.
+• Sửa model & giải thích: chỉ dùng đặc trưng tài chính minh bạch (DTI, thu nhập, CIC) + dùng SHAP/LIME xuất 3 lý do tài chính rõ ràng cho mọi hồ sơ từ chối.
+• Giám sát: theo dõi song song nợ xấu (NPL) & công bằng (Disparate Impact ≥ 0.8), chạy Shadow Mode và mở quyền yêu cầu con người thẩm định lại.`,
     modelAnswer: `1. Chặn thiệt hại ngay lập tức:
 • Tạm dừng cơ chế AI tự động từ chối hồ sơ vay ở các khu vực đang bị phân biệt đối xử, chuyển sang chuyên viên tín dụng thẩm định trực tiếp (HITL).
 • Báo cáo trung thực lên Ban quản trị rủi ro và bộ phận Pháp chế kèm số liệu chứng minh hai nhóm cùng mức thu nhập nhưng tỷ lệ duyệt bị lệch.
@@ -496,6 +540,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Lộ trình triển khai an toàn: chạy Shadow Mode đối chiếu với QC trên 1 dây chuyền thí điểm trước khi nhân rộng, có giám sát drift khi đổi lô vật liệu hoặc đèn chiếu.' }
     ],
     glossaryKeys: ['AOI / QC', 'Quantization', 'FP16 / INT8 / INT4', 'Edge AI', 'HITL', 'Active Learning', 'Shadow Mode', 'Data Drift'],
+    quickAnswer: `• Chuẩn hóa đầu vào: cố định buồng chiếu sáng & góc camera công nghiệp trước (giúp model nhẹ vẫn chính xác cao ở tốc độ 1 sp/giây).
+• Xử lý lỗi hiếm 0.5%: kết hợp Anomaly Detection (học từ ảnh sản phẩm tốt) + mô hình nhận diện lỗi quen (Data Augmentation); nén Quantization (INT8) chạy tại Edge AI trong xưởng.
+• Chỉ số: giảm tỷ lệ lỗi lọt (Escape Rate), Recall gần 99%+ cho lỗi an toàn, giữ báo giả thấp, độ trễ < 200ms/sp.
+• HITL & triển khai: gạt sp nghi lỗi kèm ảnh khoanh đỏ để QC xác nhận 1 chạm (Active Learning); chạy Shadow Mode 2–4 tuần trên 1 dây chuyền & theo dõi Data Drift (đèn mờ, bụi kính).`,
     modelAnswer: `1. Chuẩn hóa ánh sáng & góc chụp trước khi chọn mô hình:
 • Băng chuyền chạy 60 sản phẩm/phút (1 giây/sản phẩm), công nhân soi mắt ca đêm dễ mỏi và bỏ sót lỗi.
 • Bước quan trọng nhất: làm buồng đèn chiếu sáng đều (chống chói/bóng đổ) và cố định góc camera công nghiệp — ảnh chụp rõ và đồng đều giúp mô hình gọn nhẹ vẫn bắt lỗi cực chính xác.
@@ -539,6 +587,10 @@ window.EXAM_DATA.CASES = [
       { id: 'r5', points: 2, label: 'Lộ trình triển khai an toàn theo giai đoạn: thí điểm 200 nhân viên kèm đo chi phí/user và kiểm thử bảo mật trước khi mở toàn tập đoàn 10.000 người.' }
     ],
     glossaryKeys: ['RAG', 'RBAC / ACL', 'BM25', 'LLM', 'Prompt Injection', 'HITL', 'PII', 'API', 'FAQ', 'Kill Switch'],
+    quickAnswer: `• Bảo mật RAG: lọc phân quyền RBAC/ACL CỨNG ngay tại kho tìm kiếm Vector/BM25 (tuyệt đối không đưa tài liệu mật vào prompt rồi dặn AI giấu).
+• Chống Prompt Injection & PII: tách dữ liệu file tải lên khỏi lệnh hệ thống, dùng Guardrail, che PII nội bộ trước khi gọi API và bắt nhân viên xác nhận (HITL) trước khi gửi email/tạo ticket.
+• Kiểm soát chi phí: Model Routing (80% câu dễ dùng model nhỏ), Prompt/Semantic Caching (chỉ cho FAQ công khai) và Token Quota theo phòng ban.
+• Vận hành: Audit Log, Red-teaming định kỳ, Kill Switch tắt nóng từng tool; thí điểm 200 nhân viên trước khi mở 10.000 người.`,
     modelAnswer: `1. Chặn rò rỉ tài liệu nội bộ ngay từ khâu tìm kiếm (quan trọng nhất!):
 • Nguyên tắc sống còn: lọc quyền xem tài liệu (RBAC / ACL theo phòng ban, chức vụ) CỨNG ngay tại kho tìm kiếm (Vector / BM25) trước khi lấy văn bản ra. TUYỆT ĐỐI không nhét tài liệu mật của phòng khác vào prompt rồi dặn AI "đừng nói ra" (rất dễ bị lừa!).
 

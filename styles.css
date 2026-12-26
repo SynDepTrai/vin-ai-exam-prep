@@ -2095,6 +2095,23 @@ select:focus-visible {
   width: 100%;
 }
 
+.quick-answer-box {
+  background: var(--pass-soft);
+  border-color: var(--pass);
+}
+
+.quick-answer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.model-detail-toggle {
+  margin-top: 12px;
+}
+
 /* ==================== ACRONYM GLOSSARY (CASE & ALL-IN-ONE) ==================== */
 .case-glossary-box {
   margin-top: 14px;
