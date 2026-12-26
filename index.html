@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261226c" />
+  <link rel="stylesheet" href="styles.css?v=20261226d" />
 </head>
 <body>
   <header class="topbar" role="banner">
@@ -100,7 +100,7 @@
             <button class="quick-chip" id="quick-numpy">NumPy &amp; Trace Code (24 câu)</button>
             <button class="quick-chip" id="quick-ml-basic">Thuật toán ML cơ bản (27 câu)</button>
             <button class="quick-chip" id="quick-vin-sfia">32 câu sát đề Vin SFIA</button>
-            <button class="quick-chip" id="quick-videos">Video theo lộ trình (33 bài · 7–30p)</button>
+            <button class="quick-chip" id="quick-videos">Video &amp; Tóm tắt nhanh (7 bài ML cốt lõi)</button>
             <button class="quick-chip" id="quick-labs">Lab Ma trận 2×2 &amp; Confusion Matrix</button>
           </div>
         </div>
@@ -218,13 +218,21 @@
             <div class="sheet-head">
               <div>
                 <span class="module-tag" id="video-module-badge">Module C</span>
-                <h1 id="video-heading">Video bài giảng theo lộ trình Bước 1 → cuối (7–27 phút/bài)</h1>
-                <p class="muted">Đã xếp lại đúng thứ tự từ nền tảng đến bài tập (VD NumPy học đủ Tạo mảng → Cắt mảng → Reshape → Broadcasting rồi mới làm Bài tập), 100% giảng viên người thật giảng trực tiếp.</p>
+                <h1 id="video-heading">Video bài giảng rút gọn &amp; Tóm tắt 1 phút mỗi bài</h1>
+                <p class="muted">Mỗi bài giảng đã được tóm tắt 3 ý cốt lõi + 1 mẹo đi thi để bạn đọc lướt hiểu ngay mà không phải cày 5 tiếng video. Riêng Machine Learning đã rút gọn còn 7 bài cốt lõi nhất (~1g33p khi xem 1.5x).</p>
               </div>
-              <div class="inline-controls">
+              <div class="inline-controls video-toolbar">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="video-only-core" checked />
+                  <span>Ôn gấp: Chỉ hiện bài cốt lõi</span>
+                </label>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="video-show-summaries" checked />
+                  <span>Hiện sẵn tóm tắt từng video</span>
+                </label>
                 <label class="checkbox-inline">
                   <input type="checkbox" id="video-show-all" />
-                  <span>Hiện cả 4 Module (33 bài)</span>
+                  <span>Hiện cả 4 Module</span>
                 </label>
               </div>
             </div>
@@ -544,15 +552,15 @@
     </div>
   </div>
 
-  <script src="data/study-notes.js?v=20261226c"></script>
-  <script src="data/videos.js?v=20261226c"></script>
-  <script src="data/questions-ab.js?v=20261226c"></script>
-  <script src="data/questions-cd.js?v=20261226c"></script>
-  <script src="data/questions-vin-sets.js?v=20261226c"></script>
-  <script src="data/questions-core-drill.js?v=20261226c"></script>
-  <script src="data/questions-drill-ma-prob.js?v=20261226c"></script>
-  <script src="data/questions-drill-bcd.js?v=20261226c"></script>
-  <script src="data/cases.js?v=20261226c"></script>
-  <script src="app.js?v=20261226c"></script>
+  <script src="data/study-notes.js?v=20261226d"></script>
+  <script src="data/videos.js?v=20261226d"></script>
+  <script src="data/questions-ab.js?v=20261226d"></script>
+  <script src="data/questions-cd.js?v=20261226d"></script>
+  <script src="data/questions-vin-sets.js?v=20261226d"></script>
+  <script src="data/questions-core-drill.js?v=20261226d"></script>
+  <script src="data/questions-drill-ma-prob.js?v=20261226d"></script>
+  <script src="data/questions-drill-bcd.js?v=20261226d"></script>
+  <script src="data/cases.js?v=20261226d"></script>
+  <script src="app.js?v=20261226d"></script>
 </body>
 </html>

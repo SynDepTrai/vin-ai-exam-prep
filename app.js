@@ -95,6 +95,9 @@
     studyMode: 'notes',
     noteChecks: {},
     videoShowAll: false,
+    videoOnlyCore: true,
+    videoShowSummaries: true,
+    videoOpenSummaryIds: {},
     activeVideoId: null,
     fcIndex: 0,
     fcFlipped: false,
@@ -485,7 +488,7 @@
     rail.innerHTML = MODULES.map((m) => {
       let countBadge = '';
       if (ui.studyMode === 'videos') {
-        const vList = VIDEOS.filter((v) => v.module === m.id);
+        const vList = VIDEOS.filter((v) => v.module === m.id && (!ui.videoOnlyCore || v.priority !== 'bonus'));
         const vMin = Math.round(vList.reduce((sum, v) => sum + (v.seconds || 0), 0) / 60);
         const vDur = vMin >= 60 ? `${Math.floor(vMin / 60)}g${String(vMin % 60).padStart(2, '0')}p` : `${vMin}p`;
         countBadge = `${vList.length} (${vDur})`;
@@ -556,20 +559,34 @@
     const badge = document.getElementById('video-module-badge');
     const heading = document.getElementById('video-heading');
     const showAllCb = document.getElementById('video-show-all');
+    const onlyCoreCb = document.getElementById('video-only-core');
+    const showSumCb = document.getElementById('video-show-summaries');
     if (showAllCb) showAllCb.checked = ui.videoShowAll;
+    if (onlyCoreCb) onlyCoreCb.checked = ui.videoOnlyCore;
+    if (showSumCb) showSumCb.checked = ui.videoShowSummaries;
 
-    const list = ui.videoShowAll
+    const fullScope = ui.videoShowAll
       ? VIDEOS
       : VIDEOS.filter((v) => v.module === ui.studyModule);
+    const list = ui.videoOnlyCore
+      ? fullScope.filter((v) => v.priority !== 'bonus')
+      : fullScope;
+    const hiddenBonus = ui.videoOnlyCore
+      ? fullScope.filter((v) => v.priority === 'bonus')
+      : [];
 
     if (ui.videoShowAll) {
-      badge.textContent = 'Cả 4 Module';
+      badge.textContent = ui.videoOnlyCore ? 'Cả 4 Module · Ôn gấp' : 'Cả 4 Module';
       badge.className = 'module-tag';
-      heading.textContent = `Tất cả ${VIDEOS.length} bài giảng ngắn gọn (7–27 phút/bài)`;
+      heading.textContent = ui.videoOnlyCore
+        ? `${list.length} bài giảng CỐT LÕI nhất (đã rút gọn từ ${VIDEOS.length} bài)`
+        : `Tất cả ${VIDEOS.length} bài giảng kèm tóm tắt 1 phút`;
     } else {
       badge.textContent = mod.code;
       badge.className = `module-tag ${modClass(mod.id)}`;
-      heading.textContent = `Video bài giảng ${mod.code}: ${mod.shortTitle}`;
+      heading.textContent = ui.videoOnlyCore && hiddenBonus.length > 0
+        ? `${mod.code} (Ôn gấp): ${list.length} bài cốt lõi nhất + Tóm tắt nhanh`
+        : `Video & Tóm tắt ${mod.code}: ${mod.shortTitle}`;
     }
 
     // Active embedded player
@@ -596,6 +613,13 @@
             <button class="btn btn-ghost btn-sm" id="close-video-player" type="button">Đóng trình phát</button>
           </div>
         </div>
+        ${Array.isArray(activeVid.summary) && activeVid.summary.length > 0 ? `
+          <div class="video-player-summary">
+            <strong>Tóm tắt cốt lõi của bài đang xem:</strong>
+            <ul>${activeVid.summary.map((pt) => `<li>${formatInlineCode(pt)}</li>`).join('')}</ul>
+            ${activeVid.examTip ? `<div class="video-exam-tip"><strong>Đi thi hay hỏi:</strong> ${formatInlineCode(activeVid.examTip)}</div>` : ''}
+          </div>
+        ` : ''}
       `;
       const nextBtn = document.getElementById('next-video-btn');
       if (nextBtn && nextVid) {
@@ -623,26 +647,39 @@
     const fastSecs = Math.round(totalSecs / 1.5);
     const summaryHtml = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem; color:var(--ink-secondary); flex-wrap:wrap; gap:8px;">
-        <span>Học theo đúng thứ tự Bước 1 → cuối • Đã xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài • Tổng: <strong class="mono">${formatDurationHours(totalSecs)}</strong> (1.5x ≈ <strong class="mono">${formatDurationHours(fastSecs)}</strong>)</span>
+        <span>Đã xem <strong class="mono">${watchedCount} / ${list.length}</strong> bài • Tổng thời lượng: <strong class="mono">${formatDurationHours(totalSecs)}</strong> (xem tốc độ 1.5x ≈ <strong class="mono">${formatDurationHours(fastSecs)}</strong> — hoặc chỉ đọc tóm tắt mất ~${Math.max(2, list.length)} phút!)</span>
         <a class="link-btn" href="https://www.youtube.com/@thanquangkhoat4070/videos" target="_blank" rel="noopener noreferrer">Kênh PGS.TS Thân Quang Khoát (HUST)</a>
       </div>
     `;
+
+    const bonusBannerHtml = hiddenBonus.length > 0 ? `
+      <div class="video-bonus-banner">
+        <div>
+          <strong>Đã ẩn ${hiddenBonus.length} bài bổ trợ (${formatDurationHours(hiddenBonus.reduce((s, v) => s + (v.seconds || 0), 0))})</strong> để bạn tập trung ôn gấp các bài cốt lõi nhất.
+          Muốn đọc lướt <strong>tóm tắt 1 phút</strong> của ${hiddenBonus.length} bài còn lại (không cần xem hết video)?
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" id="video-show-bonus-btn">Hiện thêm ${hiddenBonus.length} bài &amp; tóm tắt</button>
+      </div>
+    ` : '';
 
     listEl.innerHTML = summaryHtml + list.map((v) => {
       const mc = modClass(v.module);
       const isWatched = !!state.watchedVideos[v.id];
       const isPlaying = ui.activeVideoId === v.id;
       const ytUrl = `https://www.youtube.com/watch?v=${v.id}`;
+      const isBonus = v.priority === 'bonus';
       const isExercise = v.kind === 'Bài tập';
+      const showCardSummary = ui.videoShowSummaries || !!ui.videoOpenSummaryIds[v.id];
       return `
         <article class="video-row ${mc} ${isWatched ? 'is-watched' : ''} ${isPlaying ? 'is-playing' : ''}">
-          <label class="video-check" title="Đánh dấu đã xem xong">
+          <label class="video-check" title="Đánh dấu đã xem / đã đọc tóm tắt">
             <input type="checkbox" data-watch-vid="${v.id}" ${isWatched ? 'checked' : ''} />
           </label>
           <div class="video-info">
             <div class="video-top-pills">
               ${v.step ? `<span class="pill pill-${mc}">${escapeHtml(v.step)}</span>` : `<span class="pill pill-${mc}">Module ${v.module}</span>`}
-              ${v.kind ? `<span class="pill ${isExercise ? 'pill-amber' : ''}">${escapeHtml(v.kind)}</span>` : ''}
+              ${isBonus ? '<span class="pill pill-amber">Đọc tóm tắt 1p là đủ</span>' : '<span class="pill pill-pass">Cốt lõi ưu tiên</span>'}
+              ${isExercise ? '<span class="pill pill-amber">Bài tập</span>' : ''}
               <span class="pill">${escapeHtml(v.tag)}</span>
               ${v.duration ? `<span class="pill pill-dur mono">${escapeHtml(v.duration)}</span>` : ''}
             </div>
@@ -651,14 +688,24 @@
             ${v.goal ? `<div class="video-goal">Bạn sẽ hiểu: ${escapeHtml(v.goal)}</div>` : ''}
           </div>
           <div class="video-actions">
+            ${!ui.videoShowSummaries ? `<button class="btn btn-ghost btn-sm" type="button" data-toggle-vsum="${v.id}">${showCardSummary ? 'Ẩn tóm tắt' : 'Tóm tắt 1p'}</button>` : ''}
             <button class="btn btn-primary btn-sm" type="button" data-play-vid="${v.id}">
-              ${isPlaying ? 'Đang mở' : 'Xem tại đây'}
+              ${isPlaying ? 'Đang mở' : 'Xem video'}
             </button>
             <a class="btn btn-secondary btn-sm" href="${ytUrl}" target="_blank" rel="noopener noreferrer">YouTube</a>
           </div>
+          ${showCardSummary && Array.isArray(v.summary) && v.summary.length > 0 ? `
+            <div class="video-summary-box">
+              <strong>Tóm tắt cốt lõi (đọc 1 phút):</strong>
+              <ul>
+                ${v.summary.map((pt) => `<li>${formatInlineCode(pt)}</li>`).join('')}
+              </ul>
+              ${v.examTip ? `<div class="video-exam-tip"><strong>Đi thi hay hỏi:</strong> ${formatInlineCode(v.examTip)}</div>` : ''}
+            </div>
+          ` : ''}
         </article>
       `;
-    }).join('');
+    }).join('') + bonusBannerHtml;
 
     listEl.querySelectorAll('[data-play-vid]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -669,6 +716,14 @@
       });
     });
 
+    listEl.querySelectorAll('[data-toggle-vsum]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.toggleVsum;
+        ui.videoOpenSummaryIds[id] = !ui.videoOpenSummaryIds[id];
+        renderLecturerVideos();
+      });
+    });
+
     listEl.querySelectorAll('[data-watch-vid]').forEach((cb) => {
       cb.addEventListener('change', () => {
         state.watchedVideos[cb.dataset.watchVid] = cb.checked;
@@ -676,6 +731,14 @@
         renderLecturerVideos();
       });
     });
+
+    const bonusBtn = document.getElementById('video-show-bonus-btn');
+    if (bonusBtn) {
+      bonusBtn.addEventListener('click', () => {
+        ui.videoOnlyCore = false;
+        renderStudy();
+      });
+    }
   }
 
   function renderStudyNotes() {
@@ -760,6 +823,7 @@
         if (!vid) return;
         ui.studyModule = vid.module;
         ui.videoShowAll = false;
+        if (vid.priority === 'bonus') ui.videoOnlyCore = false;
         ui.activeVideoId = vid.id;
         ui.studyMode = 'videos';
         renderStudy();
@@ -2673,6 +2737,20 @@
       ui.videoShowAll = e.target.checked;
       renderLecturerVideos();
     });
+    const onlyCoreEl = document.getElementById('video-only-core');
+    if (onlyCoreEl) {
+      onlyCoreEl.addEventListener('change', (e) => {
+        ui.videoOnlyCore = e.target.checked;
+        renderStudy();
+      });
+    }
+    const showSumEl = document.getElementById('video-show-summaries');
+    if (showSumEl) {
+      showSumEl.addEventListener('change', (e) => {
+        ui.videoShowSummaries = e.target.checked;
+        renderLecturerVideos();
+      });
+    }
 
     // Study mode sub-tabs
     document.querySelectorAll('#study-mode-tabs [data-study-mode]').forEach((btn) => {
