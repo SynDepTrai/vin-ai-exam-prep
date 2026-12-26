@@ -995,6 +995,12 @@
     'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
     'PA01', 'PA02', 'PA03', 'PA04', 'PA05', 'PA06', 'PA07', 'PA08', 'PA09', 'PA10'
   ]);
+  const CALC_IDS = new Set([
+    'A06', 'A07', 'A25', 'A26', 'A27', 'A28', 'A29', 'A30',
+    'CA01', 'CA02', 'CA03', 'CA04',
+    'CALC01', 'CALC02', 'CALC03', 'CALC04', 'CALC05', 'CALC06', 'CALC07', 'CALC08',
+    'CALC09', 'CALC10', 'CALC11', 'CALC12', 'CALC13', 'CALC14', 'CALC15', 'CALC16'
+  ]);
   const ML_BASIC_IDS = new Set([
     'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07',
     'ML01', 'ML02', 'ML03', 'ML04', 'ML05', 'ML06', 'ML07',
@@ -1029,6 +1035,8 @@
         if (!MATRIX_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic === 'CORE_PROB') {
         if (!PROB_IDS.has(q.id)) return false;
+      } else if (ui.practiceTopic === 'CORE_CALC') {
+        if (!CALC_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic === 'CORE_ML') {
         if (!ML_BASIC_IDS.has(q.id)) return false;
       } else if (ui.practiceTopic === 'CORE_NUMPY') {
@@ -1087,6 +1095,7 @@
     const vinCountInScope = scopeQs.filter((q) => q.source === 'vin-sfia').length;
     const matrixCount = scopeQs.filter((q) => MATRIX_IDS.has(q.id)).length;
     const probCount = scopeQs.filter((q) => PROB_IDS.has(q.id)).length;
+    const calcCount = scopeQs.filter((q) => CALC_IDS.has(q.id)).length;
     const mlCount = scopeQs.filter((q) => ML_BASIC_IDS.has(q.id)).length;
     const numpyCount = scopeQs.filter((q) => NUMPY_IDS.has(q.id)).length;
     const codeCount = scopeQs.filter((q) => CODE_TRACE_IDS.has(q.id)).length;
@@ -1097,6 +1106,7 @@
       ${ui.practiceModule === 'ALL' ? `<option value="CORE_3">3 mảng cốt lõi: Ma trận + Xác suất + ML (${core3Count} câu)</option>` : ''}
       ${matrixCount > 0 ? `<option value="CORE_MATRIX">Tính toán Ma trận (${matrixCount} câu)</option>` : ''}
       ${probCount > 0 ? `<option value="CORE_PROB">Xác suất cho AI (${probCount} câu)</option>` : ''}
+      ${calcCount > 0 ? `<option value="CORE_CALC">Đạo hàm &amp; Tích phân (${calcCount} câu)</option>` : ''}
       ${numpyCount > 0 ? `<option value="CORE_NUMPY">NumPy cho AI (${numpyCount} câu)</option>` : ''}
       ${codeCount > 0 ? `<option value="CORE_CODE">Trace Code Python / NumPy / Pandas (${codeCount} câu)</option>` : ''}
       ${mlCount > 0 ? `<option value="CORE_ML">Thuật toán ML cơ bản (${mlCount} câu)</option>` : ''}
@@ -1514,8 +1524,8 @@
       pickedMcqs.push(
         ...pickStratified(modA, [
           [(q) => MATRIX_IDS.has(q.id), 4],
-          [(q) => PROB_IDS.has(q.id), 4],
-          [(q) => !MATRIX_IDS.has(q.id) && !PROB_IDS.has(q.id), 2]
+          [(q) => PROB_IDS.has(q.id), 3],
+          [(q) => CALC_IDS.has(q.id), 3]
         ]),
         ...pickStratified(modB, [
           [(q) => NUMPY_IDS.has(q.id), 4],
@@ -1673,13 +1683,13 @@
         </div>
 
         <ul class="exam-rules">
-          <li><strong>Phân bổ đúng ma trận đề thật:</strong> Rút cân bằng 10 câu mỗi Module (A: 4 Ma trận + 4 Xác suất + 2 Giải tích; B: 4 NumPy + 3 Pandas/Leakage + 3 Hệ thống AI; C: 5 ML cơ bản + 3 DL/LLM/RAG + 2 Sản phẩm; D: 3 Logic AI + 4 Đạo đức/SJT + 3 Bảo mật LLM) và <strong>tự xáo trộn phương án A/B/C/D</strong> ở mỗi lần thi.</li>
+          <li><strong>Phân bổ đúng ma trận đề thật:</strong> Rút cân bằng 10 câu mỗi Module (A: 4 Ma trận + 3 Xác suất + 3 Đạo hàm/Tích phân; B: 4 NumPy + 3 Pandas/Leakage + 3 Hệ thống AI; C: 5 ML cơ bản + 3 DL/LLM/RAG + 2 Sản phẩm; D: 3 Logic AI + 4 Đạo đức/SJT + 3 Bảo mật LLM) và <strong>tự xáo trộn phương án A/B/C/D</strong> ở mỗi lần thi.</li>
           <li><strong>Không hiện đáp án giữa giờ:</strong> Toàn bộ lời giải và báo cáo điểm theo từng Module chỉ mở sau khi bạn bấm nộp bài (hoặc hết 90 phút).</li>
           <li><strong>Chấm phần tự luận:</strong> Sau khi nộp bài, bạn dùng bảng Rubric 10 điểm/câu kèm bài mẫu chuẩn để cộng điểm phần tự luận vào tổng điểm 100.</li>
         </ul>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="start-mock-exam-btn">Thi đề chuẩn ma trận 4 Module (200 câu AI · 90 phút)</button>
+          <button class="btn btn-primary" id="start-mock-exam-btn">Thi đề chuẩn ma trận 4 Module (216 câu AI · 90 phút)</button>
           <button class="btn btn-secondary" id="start-mock-vin-btn">Thi bộ sát chuẩn VinUni SFIA (90 phút)</button>
           <button class="btn btn-ghost" data-nav="practice">Quay lại luyện từng câu</button>
         </div>
@@ -2171,6 +2181,16 @@
       ui.practiceIndex = 0;
       navigate('practice');
     });
+    const qCalc = document.getElementById('quick-calc');
+    if (qCalc) {
+      qCalc.addEventListener('click', () => {
+        ui.practiceModule = 'A';
+        ui.practiceTopic = 'CORE_CALC';
+        ui.practiceStatus = 'all';
+        ui.practiceIndex = 0;
+        navigate('practice');
+      });
+    }
     document.getElementById('quick-ml-basic').addEventListener('click', () => {
       ui.practiceModule = 'C';
       ui.practiceTopic = 'CORE_ML';

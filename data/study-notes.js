@@ -42,7 +42,7 @@ window.EXAM_DATA.SPRINT_PLAN = [
     tasks: [
       { id: 'd1-t1', text: 'Đọc bảng mẹo tính nhẩm không cần máy tính + học xong Phần 1–4 Ôn trọng tâm Module A (làm hết các câu Thử nhanh)' },
       { id: 'd1-t2', text: 'Xem các video ngắn còn hổng ở Module A (Ma trận, Định thức, Nghịch đảo, Trị riêng, Bayes)' },
-      { id: 'd1-t3', text: 'Luyện bộ 70 câu Module A (trọng tâm 30 câu Tính toán Ma trận + 23 câu Xác suất) và dùng Lab Ma trận 2×2' }
+      { id: 'd1-t3', text: 'Luyện bộ 86 câu Module A (30 Ma trận + 23 Xác suất + 28 Đạo hàm & Tích phân) và dùng Lab Ma trận 2×2' }
     ]
   },
   {
@@ -166,24 +166,47 @@ window.EXAM_DATA.STUDY_NOTES = {
     },
     {
       step: 'Phần 4',
-      title: 'Giải tích cho AI: Đạo hàm, Gradient Descent, Hàm lồi & Hessian',
-      intro: 'Huấn luyện AI thực chất là bài toán **tìm điểm thấp nhất của hàm sai số (Loss)** bằng đạo hàm Toán lớp 12: đạo hàm dương thì lùi lại, đạo hàm âm thì tiến lên!',
+      title: 'Đạo hàm lớp 11–12 → Đạo hàm riêng, Chain Rule & Gradient Descent cho AI',
+      intro: 'Huấn luyện AI thực chất là **tìm đáy cực tiểu của hàm sai số (Loss)** bằng đạo hàm Toán lớp 11–12: đạo hàm dương thì lùi lại, đạo hàm âm thì tiến lên!',
+      videoId: '_asFoYTDQPs',
       points: [
-        '**Gradient Descent:** Công thức cập nhật `w_mới = w_cũ - η · f\'(w_cũ)` (`η` là tốc độ học — bước nhảy). `η` quá lớn → nhảy lố qua đáy (phân kỳ); `η` quá nhỏ → bò rất chậm.',
-        '**Quy tắc dây chuyền (Chain Rule — đạo hàm hàm hợp lớp 11–12):** `∂y/∂w = (∂y/∂z) · (∂z/∂w)`. Với hàm Sigmoid `σ(z) = 1/(1 + e⁻ᶻ)` có đạo hàm đẹp `σ\'(z) = σ(z)(1 - σ(z))`, lớn nhất là `0.25` tại `z = 0`.',
-        '**Xét cực trị bằng Hessian (giống xét dấu `f\'\'(x)` lớp 12):** Tại điểm dừng `∇f = 0`, mọi trị riêng của Hessian đều dương → cực tiểu; đều âm → cực đại; **có cả dương lẫn âm → điểm yên ngựa (Saddle Point)**.',
-        '**Hàm lồi & Đánh giá:** Linear Regression (MSE) và Logistic Regression (BCE) là hàm lồi (chỉ có 1 đáy duy nhất); mạng nơ-ron sâu là không lồi. Trên dữ liệu mất cân bằng cực độ, dùng **PR-AUC** (không bị che mờ bởi TN khổng lồ) và **Focal Loss**.'
+        '**Bảng đạo hàm bắt buộc thuộc (tính tay không cần máy):** `(xⁿ)\' = n·xⁿ⁻¹`; `(eˣ)\' = eˣ`; `(ln x)\' = 1/x`; `(u·v)\' = u\'v + uv\'`; hàm hợp **`f(g(x))\' = f\'(g(x)) · g\'(x)`** (Chain Rule — hay quên nhân `g\'(x)` nhất!).',
+        '**Đạo hàm riêng (`∂f/∂x`, `∂f/∂y`) & Gradient `∇f`:** Khi lấy đạo hàm theo `x`, cứ coi mọi biến `y` như **số cố định (hằng số)** rồi đạo hàm như lớp 11 bình thường! Gradient Descent cập nhật: `w_mới = w_cũ - η · f\'(w_cũ)`.',
+        '**Đạo hàm các hàm kích hoạt AI:** Sigmoid `σ\'(z) = σ(z)(1 - σ(z))` (lớn nhất `0.25` tại `z = 0`); ReLU bằng `1` khi `z > 0`, `0` khi `z < 0`; LeakyReLU có độ dốc nhỏ `0.1` ở nhánh âm để tránh chết nơ-ron.',
+        '**Xét cực trị bằng Hessian (giống xét dấu `f\'\'(x)` lớp 12):** Tại điểm dừng `∇f = 0`, mọi trị riêng Hessian dương → cực tiểu; đều âm → cực đại; **có cả dương lẫn âm → điểm yên ngựa (Saddle Point)**.'
       ],
       example: {
-        label: 'Ví dụ chạy tay 1 bước Gradient Descent',
-        code: 'Cho hàm lỗi f(w) = (w - 3)² + 5. Đang đứng ở w = 5, tốc độ học η = 0.25.\nBước 1: Tính đạo hàm f\'(w) = 2(w - 3)\nBước 2: Thay w = 5 → f\'(5) = 2 × (5 - 3) = 4\nBước 3: Cập nhật w_mới = 5 - 0.25 × 4 = 5 - 1 = 4.0',
-        walk: 'Thấy ngay `w` dịch từ `5` về `4.0`, tiến sát đáy thật là `w = 3`!'
+        label: 'Ví dụ chạy tay: Đạo hàm hàm hợp & Đạo hàm riêng',
+        code: '1) f(x) = (2x - 1)³  →  f\'(x) = 3(2x - 1)² · 2 = 6(2x - 1)²\n   Tại x = 1: f\'(1) = 6 × 1² = 6\n\n2) f(x, y) = x²y + 3y² - 2x\n   • Theo x (coi y là hằng): ∂f/∂x = 2xy - 2\n   • Theo y (coi x là hằng): ∂f/∂y = x² + 6y\n   Tại (2, 1): ∇f(2, 1) = (2, 10)',
+        walk: 'Chỉ cần nhớ đúng 2 việc: gặp hàm hợp luôn nhân thêm `u\'`, gặp hàm nhiều biến thì khóa các biến còn lại thành số cố định!'
       },
       check: {
-        question: 'Thử nhanh: Tại điểm dừng `∇f = 0`, ma trận Hessian có 2 trị riêng là `λ₁ = 5` và `λ₂ = -3`. Điểm đó là:',
-        options: ['Cực tiểu cục bộ', 'Cực đại cục bộ', 'Điểm yên ngựa (Saddle Point)', 'Cực tiểu toàn cục'],
-        answer: 2,
-        feedback: 'Chính xác! Một hướng cong lên (`+5`), một hướng cong xuống (`-3`) giống yên con ngựa → Điểm yên ngựa!'
+        question: 'Thử nhanh trước khi sang Phần 5 (Tích phân): Cho hàm lỗi `L(w) = 3w² - 12w + 7`. Giá trị `w*` làm `L(w)` đạt nhỏ nhất là:',
+        options: ['w* = 4', 'w* = 2', 'w* = -2', 'w* = 3'],
+        answer: 1,
+        feedback: 'Đúng rồi! `L\'(w) = 6w - 12 = 0 → w* = 2` (vì `L\'\'(w) = 6 > 0` nên chắc chắn là cực tiểu).'
+      }
+    },
+    {
+      step: 'Phần 5',
+      title: 'Tích phân lớp 12 → Đổi biến, Diện tích (ROC-AUC) & Hàm mật độ xác suất (PDF)',
+      intro: 'Tích phân `∫ₐᵇ f(x) dx` chính là **diện tích nằm dưới đồ thị `f(x)` từ `a` đến `b`**. Trong AI, tích phân xuất hiện ở đúng 3 chỗ: tính xác suất biến liên tục (`PDF`), tính kỳ vọng `E[X]`, và tính diện tích `ROC-AUC`!',
+      videoId: 'Obtqu52y7yE',
+      points: [
+        '**Bảng nguyên hàm cơ bản (Toán 12):** `∫ xⁿ dx = xⁿ⁺¹/(n+1)` (`n ≠ -1`); `∫ (1/x) dx = ln|x|`; `∫ eˣ dx = eˣ`. Khi tính `∫ₐᵇ f(x) dx = F(b) - F(a)` (cận trên trừ cận dưới).',
+        '**Đổi biến số & Định lý cơ bản:** Gặp `∫ g\'(x)·f(g(x)) dx` → đặt `u = g(x)`, nhớ **đổi luôn cả 2 cận** theo `u` để khỏi thay ngược lại `x`! Ngoài ra, đạo hàm của tích phân cận trên `x`: `(∫₀ˣ f(t) dt)\' = f(x)`.',
+        '**Ứng dụng Xác suất liên tục (PDF):** Hàm `f(x) ≥ 0` hợp lệ khi **`∫ f(x) dx = 1`**; xác suất `P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx`; kỳ vọng **`E[X] = ∫ x·f(x) dx`**. Với đường gấp khúc ROC, tính `ROC-AUC` bằng cộng diện tích tam giác / hình thang!'
+      ],
+      example: {
+        label: 'Ví dụ chạy tay: Tích phân đổi biến & Tìm hằng số hàm mật độ PDF',
+        code: '1) Đổi biến: I = ∫₀¹ 3x²(x³ + 1) dx\n   Đặt u = x³ + 1 → du = 3x² dx; x=0 ⇒ u=1, x=1 ⇒ u=2\n   → I = ∫₁² u du = [u²/2]₁² = (4 - 1)/2 = 1.5\n\n2) PDF: f(x) = c·x² trên [0, 2] có tổng xác suất = 1\n   → ∫₀² c·x² dx = c·[x³/3]₀² = 8c/3 = 1  ⇒  c = 3/8',
+        walk: 'Mọi câu tích phân thi tay đều có cận đẹp (`0`, `1`, `2`, `ln 5`, `e²`) để nhẩm gọn trong 20 giây!'
+      },
+      check: {
+        question: 'Thử nhanh: Giá trị của tích phân `∫₀^(ln 5) eˣ dx` bằng bao nhiêu?',
+        options: ['5', '4', 'ln 5', '6'],
+        answer: 1,
+        feedback: 'Chính xác! `[eˣ]₀^(ln 5) = e^(ln 5) - e⁰ = 5 - 1 = 4`. Giờ bạn đã sẵn sàng luyện bộ 28 câu Đạo hàm & Tích phân!'
       }
     }
   ],

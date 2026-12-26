@@ -426,5 +426,262 @@ window.EXAM_DATA.QUESTIONS_DRILL_A = [
     ],
     answer: 0,
     explanation: 'Nếu dùng MSE kết hợp Sigmoid, đạo hàm bị nhân thêm σ\'(z) = p̂(1-p̂) rất nhỏ khi p̂ gần 0 hoặc 1 (kể cả khi đoán hoàn toàn sai!), khiến mô hình học cực chậm. BCE triệt tiêu đúng thừa số σ\'(z) cho ra gradient sạch p̂ - y.'
+  },
+  // ==================== +16 BÀI TẬP THỰC TÍNH ĐẠO HÀM & TÍCH PHÂN (KHÔNG CẦN MÁY TÍNH) ====================
+  {
+    id: 'CALC01',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm: Hàm hợp đa thức (Toán 11–12)',
+    difficulty: 'Cơ bản',
+    question: 'Cho hàm số `f(x) = (2x - 1)³`. Áp dụng quy tắc đạo hàm hàm hợp `(uⁿ)\' = n·uⁿ⁻¹·u\'`, giá trị đạo hàm `f\'(1)` bằng bao nhiêu?',
+    options: [
+      '6',
+      '3',
+      '12',
+      '2'
+    ],
+    answer: 0,
+    explanation: 'Tính tay: `f\'(x) = 3(2x - 1)² · (2x - 1)\' = 3(2x - 1)² · 2 = 6(2x - 1)²`. Thay `x = 1`: `f\'(1) = 6 · (2×1 - 1)² = 6 · 1² = 6`. (Rất hay quên nhân thêm hệ số `u\' = 2` ra đáp án nhiễu 3!).'
+  },
+  {
+    id: 'CALC02',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm: Hàm Logarit tự nhiên ln(u)',
+    difficulty: 'Cơ bản',
+    question: 'Cho hàm số `f(x) = ln(x² + 1)` (dùng công thức lớp 12: `(ln u)\' = u\' / u`). Giá trị đạo hàm `f\'(1)` bằng bao nhiêu?',
+    options: [
+      '0.5',
+      '1',
+      '2',
+      '0'
+    ],
+    answer: 1,
+    explanation: 'Tính tay: `f\'(x) = (x² + 1)\' / (x² + 1) = 2x / (x² + 1)`. Thay `x = 1`: `f\'(1) = (2 × 1) / (1² + 1) = 2 / 2 = 1`.'
+  },
+  {
+    id: 'CALC03',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm: Quy tắc tích & Hàm mũ e^x',
+    difficulty: 'Trung bình',
+    question: 'Cho hàm số `f(x) = x · e^(x - 1)`. Áp dụng quy tắc đạo hàm của tích `(u·v)\' = u\'v + uv\'` (nhớ `e⁰ = 1`), giá trị `f\'(1)` bằng bao nhiêu?',
+    options: [
+      '1',
+      'e',
+      '2',
+      '0'
+    ],
+    answer: 2,
+    explanation: 'Tính tay: `f\'(x) = 1 · e^(x - 1) + x · e^(x - 1) = (1 + x) · e^(x - 1)`. Thay `x = 1`: `f\'(1) = (1 + 1) · e⁰ = 2 × 1 = 2`.'
+  },
+  {
+    id: 'CALC04',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm: Tìm điểm cực tiểu hàm lỗi L(w)',
+    difficulty: 'Cơ bản',
+    question: 'Hàm mất mát (Loss) một biến có dạng `L(w) = 3w² - 12w + 7`. Trọng số `w*` làm `L(w)` đạt giá trị nhỏ nhất và giá trị nhỏ nhất `L(w*)` lần lượt là:',
+    options: [
+      'w* = 4 và L(w*) = 7',
+      'w* = -2 và L(w*) = 43',
+      'w* = 2 và L(w*) = 5',
+      'w* = 2 và L(w*) = -5'
+    ],
+    answer: 3,
+    explanation: 'Giải phương trình đạo hàm bằng 0: `L\'(w) = 6w - 12 = 0 → w* = 2`. Vì `L\'\'(w) = 6 > 0` nên `w* = 2` chắc chắn là cực tiểu toàn cục. Thay vào: `L(2) = 3(4) - 12(2) + 7 = 12 - 24 + 7 = -5`.'
+  },
+  {
+    id: 'CALC05',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm riêng & Vector Gradient ∇f',
+    difficulty: 'Cơ bản',
+    question: 'Cho hàm hai biến `f(x, y) = x²y + 3y² - 2x`. Tính đạo hàm riêng theo `x` (coi `y` là hằng số) và theo `y` (coi `x` là hằng số) để tìm vector Gradient `∇f(2, 1)`:',
+    options: [
+      '(2, 10)',
+      '(4, 10)',
+      '(2, 6)',
+      '(6, 8)'
+    ],
+    answer: 0,
+    explanation: '`∂f/∂x = 2xy - 2` → tại `(2, 1)` bằng `2(2)(1) - 2 = 2`. `∂f/∂y = x² + 6y` → tại `(2, 1)` bằng `2² + 6(1) = 4 + 6 = 10`. Vậy `∇f(2, 1) = (2, 10)`.'
+  },
+  {
+    id: 'CALC06',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm: Chain Rule (Lan truyền ngược 2 tầng)',
+    difficulty: 'Trung bình',
+    question: 'Xét chuỗi tính toán 2 bước giống mạng nơ-ron: `u = 2x + 1` và `y = u³`. Áp dụng quy tắc dây chuyền `dy/dx = (dy/du) · (du/dx)`, giá trị `dy/dx` tại `x = 1` bằng bao nhiêu?',
+    options: [
+      '27',
+      '54',
+      '18',
+      '12'
+    ],
+    answer: 1,
+    explanation: 'Tại `x = 1` ta có `u = 2(1) + 1 = 3`. Tính từng mắt xích: `dy/du = 3u² = 3 × 3² = 27` và `du/dx = 2`. Nhân lại: `dy/dx = 27 × 2 = 54`.'
+  },
+  {
+    id: 'CALC07',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm hàm kích hoạt Leaky ReLU',
+    difficulty: 'Cơ bản',
+    question: 'Hàm kích hoạt `LeakyReLU(z)` được định nghĩa bằng `z` nếu `z ≥ 0` và bằng `0.1z` nếu `z < 0`. Giá trị đạo hàm tại `z = -5` và `z = 3` lần lượt là:',
+    options: [
+      '0 và 1',
+      '-0.5 và 3',
+      '0.1 và 1',
+      '-0.1 và 1'
+    ],
+    answer: 2,
+    explanation: 'Ở nhánh âm `z < 0`: `(0.1z)\' = 0.1` (khác 0, giúp khắc phục lỗi "chết nơ-ron" Dying ReLU). Ở nhánh dương `z > 0`: `(z)\' = 1`. Vậy đạo hàm tại `-5` và `3` là `0.1` và `1`.'
+  },
+  {
+    id: 'CALC08',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Đạo hàm riêng của hàm mất mát Hồi quy (w, b)',
+    difficulty: 'Trung bình',
+    question: 'Với 1 mẫu dữ liệu `(x = 3, y = 10)` và hàm sai số bình phương `L(w, b) = (w·x + b - y)²`. Tại điểm `w = 2, b = 1`, cặp đạo hàm riêng `(∂L/∂w, ∂L/∂b)` bằng bao nhiêu?',
+    options: [
+      '(-9, -3)',
+      '(18, 6)',
+      '(-6, -18)',
+      '(-18, -6)'
+    ],
+    answer: 3,
+    explanation: 'Tính dự đoán `ŷ = 2×3 + 1 = 7` → sai số `e = ŷ - y = 7 - 10 = -3`. Theo Chain Rule: `∂L/∂b = 2·e = 2(-3) = -6`; `∂L/∂w = 2·e·x = 2(-3)(3) = -18`. Vậy `(∂L/∂w, ∂L/∂b) = (-18, -6)`.'
+  },
+  {
+    id: 'CALC09',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân xác định đa thức (Toán 12)',
+    difficulty: 'Cơ bản',
+    question: 'Tính tay giá trị tích phân xác định `I = ∫₀² (3x² + 2x) dx`:',
+    options: [
+      '12',
+      '10',
+      '16',
+      '8'
+    ],
+    answer: 0,
+    explanation: 'Tìm nguyên hàm: `∫(3x² + 2x) dx = x³ + x²`. Thế cận từ `0` đến `2`: `(2³ + 2²) - (0³ + 0²) = (8 + 4) - 0 = 12`.'
+  },
+  {
+    id: 'CALC10',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân hàm phân thức 1/x (Toán 12)',
+    difficulty: 'Cơ bản',
+    question: 'Biết nguyên hàm của `1/x` là `ln|x|` (với `x > 0`), giá trị tích phân `I = ∫₁^(e²) (1/x) dx` bằng bao nhiêu?',
+    options: [
+      'e² - 1',
+      '2',
+      '1',
+      '2e'
+    ],
+    answer: 1,
+    explanation: 'Thế cận: `I = [ln(x)]₁^(e²) = ln(e²) - ln(1) = 2 - 0 = 2` (nhớ kiến thức lớp 12: `ln(eᵏ) = k` và `ln(1) = 0`).'
+  },
+  {
+    id: 'CALC11',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân phương pháp đổi biến số (Toán 12)',
+    difficulty: 'Trung bình',
+    question: 'Tính giá trị tích phân `I = ∫₀¹ 3x² · (x³ + 1) dx` bằng cách đặt ẩn phụ `u = x³ + 1`:',
+    options: [
+      '1.0',
+      '2.0',
+      '1.5',
+      '3.0'
+    ],
+    answer: 2,
+    explanation: 'Đặt `u = x³ + 1` → `du = 3x² dx`. Đổi cận: `x = 0 → u = 1`; `x = 1 → u = 2`. Tích phân thành `∫₁² u du = [u² / 2]₁² = (2² - 1²) / 2 = 3 / 2 = 1.5`.'
+  },
+  {
+    id: 'CALC12',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân hàm mũ e^x (Toán 12)',
+    difficulty: 'Cơ bản',
+    question: 'Tính nhẩm giá trị tích phân `I = ∫₀^(ln 5) eˣ dx` (nhớ `e^(ln a) = a` và `e⁰ = 1`):',
+    options: [
+      '5',
+      'ln 5',
+      '6',
+      '4'
+    ],
+    answer: 3,
+    explanation: 'Nguyên hàm của `eˣ` là chính `eˣ`. Thế cận: `[eˣ]₀^(ln 5) = e^(ln 5) - e⁰ = 5 - 1 = 4`.'
+  },
+  {
+    id: 'CALC13',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân diện tích dưới đường cong (Tính tay ROC-AUC)',
+    difficulty: 'Trung bình',
+    question: 'Chỉ số ROC-AUC trong đánh giá mô hình AI chính là tích phân (diện tích) nằm dưới đường cong ROC trên đoạn `x ∈ [0, 1]`. Giả sử đường ROC là đường gấp khúc nối 3 điểm `(0, 0) → (0.5, 1) → (1, 1)`. Giá trị ROC-AUC bằng bao nhiêu?',
+    options: [
+      '0.75',
+      '0.50',
+      '0.85',
+      '1.00'
+    ],
+    answer: 0,
+    explanation: 'Chia vùng dưới đường gấp khúc thành 2 hình phẳng cơ bản: đoạn `[0, 0.5]` là tam giác vuông có diện tích `½ × 0.5 × 1 = 0.25`; đoạn `[0.5, 1]` là hình chữ nhật có diện tích `0.5 × 1 = 0.50`. Cộng lại: `ROC-AUC = 0.25 + 0.50 = 0.75`.'
+  },
+  {
+    id: 'CALC14',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân xác suất: Tìm hằng số hàm mật độ (PDF)',
+    difficulty: 'Trung bình',
+    question: 'Biến ngẫu nhiên liên tục `X` có hàm mật độ xác suất `f(x) = c · x²` trên đoạn `[0, 2]` (và `f(x) = 0` ngoài đoạn đó). Để `f(x)` là hàm mật độ hợp lệ (`∫ f(x) dx = 1`), hằng số `c` phải bằng bao nhiêu?',
+    options: [
+      '1/8',
+      '3/8',
+      '3/4',
+      '1/4'
+    ],
+    answer: 1,
+    explanation: 'Tính tích phân toàn phần: `∫₀² c·x² dx = c · [x³/3]₀² = c · (8/3) = 1`. Suy ra `c = 3/8`.'
+  },
+  {
+    id: 'CALC15',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Tích phân xác suất: Kỳ vọng E[X] của phân phối đều',
+    difficulty: 'Cơ bản',
+    question: 'Biến ngẫu nhiên `X` có hàm mật độ đều `f(x) = 1/4` trên đoạn `[0, 4]` (bằng `0` ngoài đoạn đó). Dùng tích phân `E[X] = ∫₀⁴ x·f(x) dx` và `P(1 ≤ X ≤ 3) = ∫₁³ f(x) dx`, cặp giá trị `(E[X], P(1 ≤ X ≤ 3))` là:',
+    options: [
+      '(4, 0.5)',
+      '(2, 0.25)',
+      '(2, 0.5)',
+      '(1, 0.75)'
+    ],
+    answer: 2,
+    explanation: 'Kỳ vọng `E[X] = ∫₀⁴ (x / 4) dx = [x² / 8]₀⁴ = 16 / 8 = 2` (đúng là trung điểm đoạn `[0, 4]`). Xác suất `P(1 ≤ X ≤ 3) = ∫₁³ (1/4) dx = (3 - 1) / 4 = 2/4 = 0.5`.'
+  },
+  {
+    id: 'CALC16',
+    module: 'A',
+    coreGroup: 'calculus',
+    topic: 'Định lý cơ bản Giải tích: Đạo hàm của Tích phân',
+    difficulty: 'Trung bình',
+    question: 'Cho hàm tích phân `F(x) = ∫₀ˣ (4t + 1) dt`. Giá trị đạo hàm `F\'(2)` và giá trị hàm `F(2)` lần lượt bằng bao nhiêu?',
+    options: [
+      'F\'(2) = 10 và F(2) = 9',
+      'F\'(2) = 8 và F(2) = 10',
+      'F\'(2) = 9 và F(2) = 8',
+      'F\'(2) = 9 và F(2) = 10'
+    ],
+    answer: 3,
+    explanation: 'Theo Định lý cơ bản của Giải tích, đạo hàm của tích phân cận trên `x` trả lại đúng hàm dưới dấu tích phân: `F\'(x) = 4x + 1 → F\'(2) = 4(2) + 1 = 9`. Tính trực tiếp: `F(2) = [2t² + t]₀² = 2(4) + 2 = 10`.'
   }
 ];

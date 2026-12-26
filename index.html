@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vin AI Thực chiến — Phòng ôn thi 4 Module</title>
-  <meta name="description" content="Hệ thống ôn thi năng lực đầu vào 90 phút 100% trọng tâm AI gồm 200 câu hỏi 4 Module chuẩn hóa đề thật (30 câu Ma trận, 23 câu Xác suất AI, 24 câu NumPy/Pandas/Sklearn Trace Code, 27 câu ML cơ bản, LLM/RAG, Tư duy sản phẩm, Logic & Đạo đức AI), 30 video ngắn gọn xếp đúng lộ trình Bước 1 → cuối, 10 tình huống AI và thi thử 90 phút." />
+  <meta name="description" content="Hệ thống ôn thi năng lực đầu vào 90 phút 100% trọng tâm AI gồm 216 câu hỏi 4 Module chuẩn hóa đề thật (30 Ma trận, 23 Xác suất AI, 28 Đạo hàm & Tích phân, 24 NumPy/Pandas/Sklearn Trace Code, 27 ML cơ bản, LLM/RAG, Tư duy sản phẩm, Logic & Đạo đức AI), 33 video ngắn gọn xếp đúng lộ trình Bước 1 → cuối, 10 tình huống AI và thi thử 90 phút." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261224a" />
+  <link rel="stylesheet" href="styles.css?v=20261226a" />
 </head>
 <body>
   <header class="topbar" role="banner">
@@ -82,7 +82,7 @@
           </div>
           <h1>Phòng luyện thi AI Thực chiến</h1>
           <p class="lead">
-            Kho bài tập chuẩn hóa đề thi thật 100% AI gồm 200 câu trắc nghiệm &amp; thực tính (tối ưu tính tay không cần máy tính), bài giảng từng bước có ví dụ &amp; câu tự kiểm tra hiểu ngay tại chỗ, 30 video ngắn gọn xếp theo lộ trình Bước 1 → cuối, 38 flashcard, 3 phòng Lab và 10 tình huống thực chiến.
+            Kho bài tập chuẩn hóa đề thi thật 100% AI gồm 216 câu trắc nghiệm &amp; thực tính (tối ưu tính tay không cần máy tính: 30 Ma trận, 23 Xác suất, 28 Đạo hàm &amp; Tích phân, 24 Trace Code NumPy/Pandas, 27 ML cơ bản...), bài giảng từng bước có ví dụ &amp; câu tự kiểm tra hiểu ngay tại chỗ, 33 video ngắn gọn xếp theo lộ trình Bước 1 → cuối, 38 flashcard, 3 phòng Lab và 10 tình huống thực chiến.
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" id="hero-start-weak">Luyện ngay Module A</button>
@@ -93,10 +93,11 @@
             <span class="quick-tracks-label">Ôn nhanh đúng trọng tâm:</span>
             <button class="quick-chip" id="quick-matrix">Tính toán Ma trận (30 câu)</button>
             <button class="quick-chip" id="quick-prob">Xác suất cho AI (23 câu)</button>
+            <button class="quick-chip" id="quick-calc">Đạo hàm &amp; Tích phân (28 câu)</button>
             <button class="quick-chip" id="quick-numpy">NumPy &amp; Trace Code (24 câu)</button>
             <button class="quick-chip" id="quick-ml-basic">Thuật toán ML cơ bản (27 câu)</button>
             <button class="quick-chip" id="quick-vin-sfia">32 câu sát đề Vin SFIA</button>
-            <button class="quick-chip" id="quick-videos">Video theo lộ trình (30 bài · 7–27p)</button>
+            <button class="quick-chip" id="quick-videos">Video theo lộ trình (33 bài · 7–30p)</button>
             <button class="quick-chip" id="quick-labs">Lab Ma trận 2×2 &amp; Confusion Matrix</button>
           </div>
         </div>
@@ -124,7 +125,7 @@
           <dl class="readiness-stats">
             <div>
               <dt>Câu đã làm đúng</dt>
-              <dd class="mono" id="stat-correct">0 / 200</dd>
+              <dd class="mono" id="stat-correct">0 / 216</dd>
             </div>
             <div>
               <dt>Tỷ lệ chính xác</dt>
@@ -220,7 +221,7 @@
               <div class="inline-controls">
                 <label class="checkbox-inline">
                   <input type="checkbox" id="video-show-all" />
-                  <span>Hiện cả 4 Module (30 bài)</span>
+                  <span>Hiện cả 4 Module (33 bài)</span>
                 </label>
               </div>
             </div>
@@ -499,15 +500,15 @@
     </div>
   </div>
 
-  <script src="data/study-notes.js?v=20261224a"></script>
-  <script src="data/videos.js?v=20261224a"></script>
-  <script src="data/questions-ab.js?v=20261224a"></script>
-  <script src="data/questions-cd.js?v=20261224a"></script>
-  <script src="data/questions-vin-sets.js?v=20261224a"></script>
-  <script src="data/questions-core-drill.js?v=20261224a"></script>
-  <script src="data/questions-drill-ma-prob.js?v=20261224a"></script>
-  <script src="data/questions-drill-bcd.js?v=20261224a"></script>
-  <script src="data/cases.js?v=20261224a"></script>
-  <script src="app.js?v=20261224a"></script>
+  <script src="data/study-notes.js?v=20261226a"></script>
+  <script src="data/videos.js?v=20261226a"></script>
+  <script src="data/questions-ab.js?v=20261226a"></script>
+  <script src="data/questions-cd.js?v=20261226a"></script>
+  <script src="data/questions-vin-sets.js?v=20261226a"></script>
+  <script src="data/questions-core-drill.js?v=20261226a"></script>
+  <script src="data/questions-drill-ma-prob.js?v=20261226a"></script>
+  <script src="data/questions-drill-bcd.js?v=20261226a"></script>
+  <script src="data/cases.js?v=20261226a"></script>
+  <script src="app.js?v=20261226a"></script>
 </body>
 </html>

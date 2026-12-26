@@ -1,8 +1,8 @@
 window.EXAM_DATA = window.EXAM_DATA || {};
 
-// 30 video bài giảng tiếng Việt NGẮN GỌN (7–27 phút/bài) xếp đúng thứ tự từ Dễ → Nền tảng → Bài tập
+// 33 video bài giảng tiếng Việt NGẮN GỌN (7–30 phút/bài) xếp đúng thứ tự từ Dễ → Nền tảng → Bài tập
 window.EXAM_DATA.VIDEOS = [
-  // ==================== MODULE A: MA TRẬN & XÁC SUẤT (8 VIDEO · ~2g 27p) ====================
+  // ==================== MODULE A: MA TRẬN, XÁC SUẤT & ĐẠO HÀM/TÍCH PHÂN (11 VIDEO · ~3g 32p) ====================
   {
     id: 'uLVYqucHrrc',
     module: 'A',
@@ -98,6 +98,42 @@ window.EXAM_DATA.VIDEOS = [
     teacher: 'Thầy Nguyễn Thành Nam',
     title: 'XSTK0204 – Phân phối Nhị thức và Phân phối Poisson',
     goal: 'Biết tính xác suất, kỳ vọng np và phương sai np(1-p) của phân phối Nhị thức.'
+  },
+  {
+    id: '_asFoYTDQPs',
+    module: 'A',
+    step: 'Bước 9',
+    kind: 'Lý thuyết',
+    tag: 'Đạo hàm & Giải tích',
+    duration: '19:13',
+    seconds: 1153,
+    teacher: 'Cô Giang Lê',
+    title: 'Giải tích 2 – Đạo hàm hàm 2 biến & Đạo hàm riêng (Phần 1)',
+    goal: 'Biết lấy đạo hàm riêng ∂f/∂x, ∂f/∂y — nền tảng trực tiếp để tính Gradient trong AI.'
+  },
+  {
+    id: 'XYAj12V8FRk',
+    module: 'A',
+    step: 'Bước 10',
+    kind: 'Lý thuyết',
+    tag: 'Đạo hàm & Giải tích',
+    duration: '15:53',
+    seconds: 953,
+    teacher: 'Cô Giang Lê',
+    title: 'Giải tích 2 – Đạo hàm hàm hợp nhiều biến / Chain Rule (Phần 2)',
+    goal: 'Hiểu quy tắc đạo hàm hàm hợp (Chain Rule) — gốc rễ của lan truyền ngược Backpropagation.'
+  },
+  {
+    id: 'Obtqu52y7yE',
+    module: 'A',
+    step: 'Bước 11',
+    kind: 'Lý thuyết',
+    tag: 'Tích phân',
+    duration: '29:51',
+    seconds: 1791,
+    teacher: 'Thầy Nguyễn Tiến Đạt',
+    title: 'Toán 12 – Hiểu ngay Nguyên hàm & Tích phân cơ bản',
+    goal: 'Ôn trọn bảng công thức nguyên hàm, tính tích phân xác định và đổi biến bằng tay.'
   },
 
   // ==================== MODULE B: NUMPY TỪ SỐ 0 → BÀI TẬP → PANDAS → TIỀN XỬ LÝ (7 VIDEO · ~1g 43p) ====================
