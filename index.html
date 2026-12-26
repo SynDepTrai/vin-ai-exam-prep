@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261226b" />
+  <link rel="stylesheet" href="styles.css?v=20261226c" />
 </head>
 <body>
   <header class="topbar" role="banner">
@@ -93,6 +93,7 @@
             <span class="quick-tracks-label">Ôn nhanh đúng trọng tâm:</span>
             <button class="quick-chip quick-chip-hot" id="quick-short-ans">Điền đáp án ngắn không A/B/C/D (30 câu)</button>
             <button class="quick-chip quick-chip-hot" id="quick-hot-cases">3 đề tủ: RAG / Triển khai / Fine-tune</button>
+            <button class="quick-chip quick-chip-hot" id="quick-glossary">Từ điển viết tắt tự luận (1 chỗ)</button>
             <button class="quick-chip" id="quick-matrix">Tính toán Ma trận (30 câu)</button>
             <button class="quick-chip" id="quick-prob">Xác suất cho AI (23 câu)</button>
             <button class="quick-chip" id="quick-calc">Đạo hàm &amp; Tích phân (28 câu)</button>
@@ -470,6 +471,19 @@
             <div class="segmented-vertical" id="cases-mode-tabs">
               <button class="seg-btn is-active" data-cases-mode="short">Điền đáp án ngắn (30 câu)</button>
               <button class="seg-btn" data-cases-mode="essay">Tình huống viết (13 đề)</button>
+              <button class="seg-btn" data-cases-mode="glossary">Từ điển viết tắt (1 chỗ)</button>
+            </div>
+          </div>
+
+          <div class="rail-block" id="glossary-filter-block" hidden>
+            <h2 class="rail-title">Nhóm thuật ngữ viết tắt</h2>
+            <div class="segmented-vertical" id="glossary-group-filters">
+              <button class="seg-btn is-active" data-gloss-group="all">Tất cả nhóm</button>
+              <button class="seg-btn" data-gloss-group="rag">RAG &amp; Mô hình ngôn ngữ</button>
+              <button class="seg-btn" data-gloss-group="deploy">Triển khai &amp; Tốc độ</button>
+              <button class="seg-btn" data-gloss-group="train">Fine-tune &amp; Huấn luyện AI</button>
+              <button class="seg-btn" data-gloss-group="metrics">Chỉ số đo &amp; Sản phẩm AI</button>
+              <button class="seg-btn" data-gloss-group="sec">Bảo mật, Công bằng &amp; Nghiệp vụ</button>
             </div>
           </div>
 
@@ -530,15 +544,15 @@
     </div>
   </div>
 
-  <script src="data/study-notes.js?v=20261226b"></script>
-  <script src="data/videos.js?v=20261226b"></script>
-  <script src="data/questions-ab.js?v=20261226b"></script>
-  <script src="data/questions-cd.js?v=20261226b"></script>
-  <script src="data/questions-vin-sets.js?v=20261226b"></script>
-  <script src="data/questions-core-drill.js?v=20261226b"></script>
-  <script src="data/questions-drill-ma-prob.js?v=20261226b"></script>
-  <script src="data/questions-drill-bcd.js?v=20261226b"></script>
-  <script src="data/cases.js?v=20261226b"></script>
-  <script src="app.js?v=20261226b"></script>
+  <script src="data/study-notes.js?v=20261226c"></script>
+  <script src="data/videos.js?v=20261226c"></script>
+  <script src="data/questions-ab.js?v=20261226c"></script>
+  <script src="data/questions-cd.js?v=20261226c"></script>
+  <script src="data/questions-vin-sets.js?v=20261226c"></script>
+  <script src="data/questions-core-drill.js?v=20261226c"></script>
+  <script src="data/questions-drill-ma-prob.js?v=20261226c"></script>
+  <script src="data/questions-drill-bcd.js?v=20261226c"></script>
+  <script src="data/cases.js?v=20261226c"></script>
+  <script src="app.js?v=20261226c"></script>
 </body>
 </html>

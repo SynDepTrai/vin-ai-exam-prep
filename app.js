@@ -21,6 +21,8 @@
   const CASES_BY_ID = Object.fromEntries(CASES.map((c) => [c.id, c]));
   const SHORT_ANSWERS = DATA.SHORT_ANSWERS || [];
   const SHORT_BY_ID = Object.fromEntries(SHORT_ANSWERS.map((s) => [s.id, s]));
+  const GLOSSARY = DATA.ACRONYM_GLOSSARY || [];
+  const GLOSSARY_BY_KEY = Object.fromEntries(GLOSSARY.map((g) => [g.key, g]));
   const VIDEOS = DATA.VIDEOS || [];
   const VIDEOS_BY_ID = Object.fromEntries(VIDEOS.map((v) => [v.id, v]));
 
@@ -106,6 +108,8 @@
     casesMode: 'short',
     shortCat: 'all',
     shortIndex: 0,
+    glossaryGroup: 'all',
+    glossaryQuery: '',
     caseId: CASES[0].id,
     caseShowHints: true,
     caseShowModel: false,
@@ -1352,24 +1356,157 @@
     ui.caseTimerRunning = false;
   }
 
+  function buildCaseGlossaryHtml(caseObj, showFullLink = true) {
+    const keys = caseObj.glossaryKeys || [];
+    const items = keys.map((k) => GLOSSARY_BY_KEY[k]).filter(Boolean);
+    if (items.length === 0) return '';
+    return `
+      <div class="case-glossary-box">
+        <div class="case-glossary-head">
+          <h4>Giải thích tất cả từ viết tắt &amp; thuật ngữ trong bài này (${items.length} từ)</h4>
+          ${showFullLink ? `<button class="btn btn-ghost btn-sm" type="button" data-open-full-glossary="1">Mở toàn bộ ${GLOSSARY.length} từ viết tắt ở 1 chỗ</button>` : ''}
+        </div>
+        <div class="glossary-grid">
+          ${items.map((g) => `
+            <div class="glossary-card">
+              <div class="glossary-card-top">
+                <span class="glossary-abbr">${escapeHtml(g.key)}</span>
+                <span class="glossary-full">${escapeHtml(g.full)}</span>
+              </div>
+              <p class="glossary-meaning">${escapeHtml(g.meaning)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   function renderCases() {
     document.querySelectorAll('#cases-mode-tabs [data-cases-mode]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.casesMode === ui.casesMode);
     });
     const isShort = ui.casesMode === 'short';
+    const isEssay = ui.casesMode === 'essay';
+    const isGlossary = ui.casesMode === 'glossary';
     const shortFilterEl = document.getElementById('short-filter-block');
     const shortGridEl = document.getElementById('short-grid-block');
     const essayListEl = document.getElementById('essay-list-block');
+    const glossaryFilterEl = document.getElementById('glossary-filter-block');
     if (shortFilterEl) shortFilterEl.hidden = !isShort;
     if (shortGridEl) shortGridEl.hidden = !isShort;
-    if (essayListEl) essayListEl.hidden = isShort;
+    if (essayListEl) essayListEl.hidden = !isEssay;
+    if (glossaryFilterEl) glossaryFilterEl.hidden = !isGlossary;
 
     if (isShort) {
       stopCaseTimer();
       renderShortAnswers();
+    } else if (isGlossary) {
+      stopCaseTimer();
+      renderGlossaryDirectory();
     } else {
       renderEssayCases();
     }
+  }
+
+  function renderGlossaryDirectory() {
+    document.querySelectorAll('#glossary-group-filters [data-gloss-group]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.glossGroup === ui.glossaryGroup);
+    });
+
+    const q = (ui.glossaryQuery || '').trim().toLowerCase();
+    const filtered = GLOSSARY.filter((g) => {
+      if (ui.glossaryGroup !== 'all' && g.group !== ui.glossaryGroup) return false;
+      if (!q) return true;
+      return (
+        g.key.toLowerCase().includes(q) ||
+        g.full.toLowerCase().includes(q) ||
+        g.meaning.toLowerCase().includes(q)
+      );
+    });
+
+    const groupsOrder = [
+      { id: 'rag', label: '1. RAG & Mô hình ngôn ngữ (LLM)' },
+      { id: 'deploy', label: '2. Triển khai & Tốc độ (Deployment)' },
+      { id: 'train', label: '3. Fine-tune & Huấn luyện AI' },
+      { id: 'metrics', label: '4. Chỉ số đo & Tư duy sản phẩm AI' },
+      { id: 'sec', label: '5. Bảo mật, Công bằng & Nghiệp vụ' }
+    ];
+
+    const groupsHtml = groupsOrder
+      .map((grp) => {
+        const items = filtered.filter((g) => g.group === grp.id);
+        if (items.length === 0) return '';
+        return `
+          <div class="glossary-group-block">
+            <h3 class="glossary-group-title">${escapeHtml(grp.label)} (${items.length} từ)</h3>
+            <div class="glossary-grid">
+              ${items.map((g) => `
+                <div class="glossary-card">
+                  <div class="glossary-card-top">
+                    <span class="glossary-abbr">${escapeHtml(g.key)}</span>
+                    <span class="glossary-full">${escapeHtml(g.full)}</span>
+                  </div>
+                  <p class="glossary-meaning">${escapeHtml(g.meaning)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const stage = document.getElementById('case-stage');
+    stage.innerHTML = `
+      <div class="sheet-head">
+        <div>
+          <span class="module-tag">Gom toàn bộ ${GLOSSARY.length} từ viết tắt vào 1 chỗ</span>
+          <h1>Từ điển viết tắt &amp; Thuật ngữ AI cho phần tự luận</h1>
+          <p class="muted">Giải thích ngắn gọn bằng tiếng Việt đời thường cho toàn bộ từ viết tắt xuất hiện trong 13 đề tự luận. Gõ từ khóa để tra nhanh hoặc đọc lướt theo 5 nhóm.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" id="glossary-back-essay">Quay lại 13 đề tình huống</button>
+      </div>
+
+      <div class="glossary-search-bar">
+        <input
+          type="text"
+          class="glossary-search-input"
+          id="glossary-search-input"
+          value="${escapeHtml(ui.glossaryQuery)}"
+          placeholder="Gõ từ viết tắt cần tra (VD: RAG, TTFT, LoRA, PII, P95, HITL, MVP...)"
+          aria-label="Tìm kiếm từ viết tắt"
+        />
+        ${ui.glossaryQuery ? '<button class="btn btn-ghost btn-sm" type="button" id="glossary-clear-search">Xóa lọc</button>' : ''}
+      </div>
+
+      <div id="glossary-results-host">
+        ${groupsHtml || '<div class="empty-state"><p>Không tìm thấy từ viết tắt nào khớp với từ khóa vừa gõ.</p></div>'}
+      </div>
+    `;
+
+    const searchInput = document.getElementById('glossary-search-input');
+    searchInput.addEventListener('input', (e) => {
+      ui.glossaryQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      renderGlossaryDirectory();
+      const el = document.getElementById('glossary-search-input');
+      if (el) {
+        el.focus();
+        el.setSelectionRange(pos, pos);
+      }
+    });
+
+    const clearBtn = document.getElementById('glossary-clear-search');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        ui.glossaryQuery = '';
+        renderGlossaryDirectory();
+      });
+    }
+
+    document.getElementById('glossary-back-essay').addEventListener('click', () => {
+      ui.casesMode = 'essay';
+      renderCases();
+    });
   }
 
   function renderShortAnswers() {
@@ -1637,8 +1774,9 @@
 
       ${ui.caseShowModel ? `
         <div class="model-answer-box">
-          <strong>Bài mẫu tham khảo (10/10):</strong>\n\n${escapeHtml(c.modelAnswer)}
+          <strong>Bài mẫu dễ hiểu (đủ ý 10/10):</strong>\n\n${escapeHtml(c.modelAnswer)}
         </div>
+        ${buildCaseGlossaryHtml(c, true)}
       ` : ''}
     `;
 
@@ -1720,6 +1858,15 @@
     document.getElementById('case-toggle-model').addEventListener('click', () => {
       ui.caseShowModel = !ui.caseShowModel;
       renderCases();
+    });
+
+    stage.querySelectorAll('[data-open-full-glossary]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.casesMode = 'glossary';
+        ui.glossaryGroup = 'all';
+        ui.glossaryQuery = '';
+        renderCases();
+      });
     });
   }
 
@@ -2286,8 +2433,9 @@
                 `).join('')}
               </div>
               <details style="margin-top:12px;">
-                <summary class="link-btn">Mở xem bài mẫu chuẩn cho tình huống ${ci + 1}</summary>
+                <summary class="link-btn">Mở xem bài mẫu chuẩn &amp; giải thích viết tắt cho tình huống ${ci + 1}</summary>
                 <div class="model-answer-box">${escapeHtml(c.modelAnswer)}</div>
+                ${buildCaseGlossaryHtml(c, false)}
               </details>
             </div>
           `;
@@ -2432,6 +2580,15 @@
     if (qHotCases) qHotCases.addEventListener('click', openHotCases);
     const heroOpenEssay = document.getElementById('hero-open-essay');
     if (heroOpenEssay) heroOpenEssay.addEventListener('click', openHotCases);
+    const qGlossary = document.getElementById('quick-glossary');
+    if (qGlossary) {
+      qGlossary.addEventListener('click', () => {
+        ui.casesMode = 'glossary';
+        ui.glossaryGroup = 'all';
+        ui.glossaryQuery = '';
+        navigate('cases');
+      });
+    }
 
     // View 4 mode & category controls
     document.querySelectorAll('#cases-mode-tabs [data-cases-mode]').forEach((btn) => {
@@ -2445,6 +2602,12 @@
         ui.shortCat = btn.dataset.shortCat;
         ui.shortIndex = 0;
         renderShortAnswers();
+      });
+    });
+    document.querySelectorAll('#glossary-group-filters [data-gloss-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.glossaryGroup = btn.dataset.glossGroup;
+        renderGlossaryDirectory();
       });
     });
 
